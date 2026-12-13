@@ -1,6 +1,6 @@
 # llm-proofs
 
-A small collection of math and economics proofs I have worked out while playing with LLMs.
+A small collection of finance and economics proofs I am working through while experimenting with how to teach finance with LLMs.
 
 ## Contents
 
