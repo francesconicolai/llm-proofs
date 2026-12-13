@@ -67,7 +67,7 @@ $$
 V_U = 0.32 q_U = \frac{5}{17}\big[0.08 + 0.48(1 - q_U)\big] \implies q_U = \frac{5}{14}, \qquad V_U = \frac{4}{35} \approx 0.11429.
 $$
 
-Universal targeting lowers advertising expenditure per firm ($0.05880$ vs. $0.06429$), yet **reduces equilibrium profit by $8.52\%$** ($V_T / V_U - 1 = \frac{23/220}{4/35} - 1 = -\frac{3}{352} \approx -8.52\%$): the $0.01$ cost saving at $p = 1$ is outweighed by the $0.32(q_U - q) = 0.01974$ loss from more aggressive rival shopper advertising.
+Universal targeting lowers advertising expenditure per firm ($0.05880$ vs. $0.06429$), yet **reduces equilibrium profit by $8.52\%$** ($V_T / V_U - 1 = \frac{23/220}{4/35} - 1 = -\frac{15}{176} \approx -8.52\%$): the $0.01$ cost saving at $p = 1$ is outweighed by the $0.32(q_U - q) = 0.01974$ loss from more aggressive rival shopper advertising.
 
 ---
 
