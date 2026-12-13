@@ -1,0 +1,81 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=25mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\title{Global Uniqueness and Non-Coexistence in Yang and Zhu (2020)}
+\author{Research Note}
+\date{13 December 2026}
+\begin{document}
+\maketitle
+
+\section{Problem and Main Result}
+In Liyan Yang and Haoxiang Zhu (2020), ``Back-Running: Seeking and Hiding Fundamental Information in Order Flows,'' \emph{Review of Financial Studies} 33(4), 1484--1533, the authors note after Proposition~5 (p.~1507) that they were unable to prove analytically that a linear pure-strategy equilibrium and a linear mixed-strategy equilibrium do not coexist, or that a unique equilibrium obtains outside limiting parameter regimes.
+
+Let $I\ge 1$ be the number of fundamental investors, $J\ge 1$ the number of back-runners, $\theta=\sigma_\varepsilon^2/\sigma_u^2\ge 0$, $\eta=\sigma_U^2/\sigma_u^2>0$, and $a=1-1/I\in[0,1)$.
+
+\begin{theorem}
+Within the class of symmetric linear Gaussian equilibria of Yang and Zhu (2020), the equilibrium outcome is unique for every admissible $(I,J,\theta,\eta)$ with $I\ge 1$, $J\ge 1$, $\theta\ge 0$, and $\eta>0$:
+\begin{enumerate}
+\item If $J\le 2\theta(2+a)$, there is a unique symmetric linear pure-strategy equilibrium and no linear mixed-strategy equilibrium.
+\item If $J>2\theta(2+a)$, let $k_*\in(0,1)$ be the unique positive root of
+\[
+J(1+ak)(1-k)=(2+a+ak)\bigl[k+2\theta(1+k)\bigr],
+\]
+set $r_*=k_*/[k_*+2\theta(1+k_*)]$, and define
+\[
+\eta_c=\frac{(1+k_*)(1-k_*)^2}{4k_*}\left[\frac{1}{1+ak_*}+\frac{Jr_*(1+r_*)}{2}\right].
+\]
+Then the unique symmetric linear equilibrium is strictly pure for $\eta<\eta_c$, mixed ($\sigma_z>0$) for $\eta>\eta_c$, and deterministic with period-1 indifference ($\sigma_z=0$, weak SOC binding) at $\eta=\eta_c$.
+\end{enumerate}
+For $I=1$, symmetry across the $J$ back-runners is forced by their period-2 first-order conditions, so uniqueness holds across all linear equilibria.
+\end{theorem}
+
+\section{Reduction to One Equation and the SOC Bound}
+Define $k=\beta_1^2\Sigma_0/\sigma_u^2$ in a pure-strategy equilibrium (and $S=(\beta_1^2\Sigma_0+I\sigma_z^2)/\sigma_u^2$ in a mixed-strategy equilibrium). Set $L=1+k$, $D=1+ak$, and
+\[
+q=\frac{1}{1+ak},\qquad s=1-q=\frac{ak}{1+ak},\qquad r=\frac{k}{k+2\theta(1+k)},\qquad y=Jr,\qquad w=\frac{y-s}{2+y-s}.
+\]
+In a symmetric pure-strategy equilibrium (Proposition~2), the period-1 expected profit is $-A x_{1,i}^2+B_0 f_i x_{1,i}+\text{const}$ with $A=\lambda_1-\lambda_2 C_I^2$ and $B_0=1-C_I$, and the FOC is $\beta_1=B_0/(2A)$. Since $\lambda_2>0$ and $A>0$ force $\beta_1>0$, substituting the FOC into the SOC reduces $A>0$ to $C_I<1$. Eliminating $\lambda_2$ via equations (40)--(44) forces $k\in(0,1)$ and reduces the pure-strategy system to
+\[
+\eta=F(k)\equiv\frac{kL(1-k)^2 B}{2(k+w)^2},\qquad B\equiv 2q+y(1+r),
+\]
+subject to the SOC $w(k)<k$ (equivalently $q+y<L/(1-k)$). In a symmetric mixed-strategy equilibrium (Proposition~1), equating (28) and (29) reduces to $w(S)=S$, giving $S=k_*\in(0,1)$ if and only if $J>2\theta(2+a)$, and (30) gives $\sigma_z^2>0$ if and only if $\eta>F(k_*)=\eta_c$.
+
+\section{Monotonicity on the Admissible Domain}
+\begin{lemma}
+For fixed $I\ge 1$, $J\ge 1$, and $\theta\ge 0$, $F'(k)<0$ at every $k\in(0,1)$ satisfying $w(k)\le k$.
+\end{lemma}
+
+\begin{proof}
+Write $\dot g=kLg'(k)$. Since $a\in[0,1)$, we have $q\ge 1/L$ and $0\le s\le k/L<1/2$. Direct differentiation gives
+\[
+\dot q=-Ls(1-s),\qquad \dot r=r(1-r),\qquad 2\dot w=(1-w)^2\bigl[-Ls(1-s)+y(1-r)\bigr],
+\]
+and logarithmic differentiation of $F$ yields
+\[
+\frac{\dot F}{F}=-\frac{k(1+3k)}{1-k}+\frac{-L(k-w)+(1-w)^2[Ls(1-s)-y(1-r)]}{k+w}+\frac{\dot B}{B}.
+\]
+Since $\dot B=2\dot q+y(1-r)(1+2r)$, $\dot q\le 0$, and $(1-r)(1+2r)\le 9/8$,
+\[
+\frac{\dot B}{B}\le\frac{9}{8}\frac{y}{2q+y}\le\frac{9}{8}\frac{k(3+k)}{2+k+k^2}\le\frac{27k}{16},
+\]
+using $q+y\le L/(1-k)$ and $q\ge 1/L$. Next, $J\ge 1$ gives $r\le y$, so $-y(1-r)\le -y(1-y)$. Substituting $y=s+2w/(1-w)$ yields $(k+w)\dot F/F\le H(w)$, where
+\[
+H(w)=A(k+w)-L(k-w)+ks(1-s)(1-w)^2-2w(1-2s)(1-w)+4w^2,\qquad A=-\frac{k(1+3k)}{1-k}+\frac{27k}{16}.
+\]
+Because the $w^2$ coefficient is $6-4s+ks(1-s)>4>0$, $H$ is strictly convex on $[w_0,k]$, where $w_0=-s/(2-s)$ corresponds to $y=0$.
+
+At $w=w_0$, $A=\frac{11k}{16}-\frac{4k^2}{1-k}\le\frac{11k}{16}$, $0<k+w_0\le k$, $(2-3s)/(2-s)^2\le 1/2$, and $Ls\le k$, so
+\[
+H(w_0)=A(k+w_0)-Lk+Ls\frac{2-3s}{(2-s)^2}\le\frac{11k^2}{16}-Lk+\frac{k}{2}=-\frac{k(5k+8)}{16}<0.
+\]
+At $w=k$, $H(k)$ increases with $s\in[0,k/L]$. Setting $s=k/L$ gives
+\[
+H(k)\le -\frac{kP(k)}{8(1-k)L^2},\qquad P(k)=99k^4+179k^3+45k^2-83k+16,
+\]
+and $11P(k)=(10k-3)^2(9k^2+25k+19)+189k^4+9k^3+14k^2+2k+5>0$. Thus $H(w)<0$ on $[w_0,k]$, proving $F'(k)<0$.
+\end{proof}
+
+Since $F(1)=0$, $\lim_{k\to 0^+}F(k)=+\infty$ whenever $J\le 2\theta(2+a)$ (which forces $\theta>0$), and $F(k_*)=\eta_c$ whenever $J>2\theta(2+a)$, the theorem follows.
+\end{document}

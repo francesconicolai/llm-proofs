@@ -69,6 +69,7 @@ Since $F(1) = 0$ and $F'(k) < 0$ on the admissible interval:
 - If $J \le 2\theta(2 + a)$ (so $\theta > 0$ and $w(k) < k$ for all $k \in (0, 1)$), $\lim_{k \to 0^+} F(k) = +\infty$, so $F$ maps $(0, 1)$ bijectively onto $(0, +\infty)$. There is a unique pure-strategy equilibrium and no mixed-strategy equilibrium.
 - If $J > 2\theta(2 + a)$, the admissible pure-strategy interval is $(k_*, 1)$, which $F$ maps bijectively onto $(0, \eta_c)$. Thus a unique pure-strategy equilibrium exists if and only if $\eta < \eta_c$, and a unique mixed-strategy equilibrium exists if and only if $\eta > \eta_c$.
 
-## Verification
+## Files
 
-Run [`verify.py`](verify.py) (requires `sympy`) to symbolically verify the reduction to $F(k)$, the SOC equivalence $w(k) < k$, the boundary match $F(k_*) = \eta_c$, and the algebraic identities in the Lemma.
+- [`note.tex`](note.tex): Standalone LaTeX version of this note.
+- [`verify.py`](verify.py): SymPy script verifying the reduction to $F(k)$, the SOC equivalence $w(k) < k$, the boundary match $F(k_*) = \eta_c$, and the algebraic identities in the Lemma.
