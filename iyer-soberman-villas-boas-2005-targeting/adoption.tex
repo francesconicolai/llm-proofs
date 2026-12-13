@@ -1,0 +1,190 @@
+% Build with tectonic adoption.tex or run pdflatex twice.
+\documentclass[11pt,a4paper]{article}
+\usepackage[left=25mm,right=25mm,top=24mm,bottom=23mm,headheight=22pt,headsep=8mm,footskip=11mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,mathpazo}
+\usepackage[scaled=.91]{helvet}
+\usepackage{booktabs,fancyhdr,array,xcolor,tikz,hyperref}
+\definecolor{ink}{HTML}{182F43}
+\definecolor{teal}{HTML}{006C65}
+\definecolor{muted}{HTML}{50697A}
+\definecolor{light}{HTML}{EAF4F2}
+\definecolor{rulecol}{HTML}{BECDCF}
+\definecolor{rust}{HTML}{9C4526}
+\hypersetup{colorlinks=true,linkcolor=teal,urlcolor=teal,
+pdftitle={When only one seller adopts targeting},
+pdfsubject={An adoption game with prior consumer information}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\color{teal}\sffamily\bfseries\footnotesize INDUSTRIAL ORGANIZATION}
+\fancyhead[R]{\color{muted}\sffamily\footnotesize Informative advertising and price competition}
+\fancyfoot[L]{\color{muted}\sffamily\footnotesize Research note\qquad 13 December 2026}
+\fancyfoot[R]{\color{ink}\sffamily\bfseries\footnotesize\thepage}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{rulecol}\leaders\hrule height .55pt\hfill}}
+\setlength{\parskip}{5.5pt}
+\setlength{\parindent}{0pt}
+\setlength{\abovedisplayskip}{7.5pt}
+\setlength{\belowdisplayskip}{7.5pt}
+\renewcommand{\arraystretch}{1.12}
+\newcommand{\titleline}[1]{{\raggedright\sffamily\bfseries\color{ink}\fontsize{21}{24}\selectfont #1\par}\vspace{2pt}}
+\newcommand{\subhead}[1]{\par\vspace{4pt}{\sffamily\bfseries\large\color{teal}#1\par}\nobreak}
+\newcommand{\lead}[1]{\textcolor{ink}{\textbf{#1}}}
+\newcommand{\block}[1]{\par\smallskip\begingroup\setlength{\fboxsep}{9pt}\noindent\colorbox{light}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{#1}}\par\endgroup\smallskip}
+\newcommand{\doi}[1]{\href{https://doi.org/#1}{doi.org/#1}}
+\newcommand{\Prob}{\mathop{\rm Pr}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\finish}{\unskip\nobreak\hfill\(\square\)}
+\linespread{1.055}\selectfont
+\raggedbottom
+\begin{document}
+\color{ink}
+\titleline{When only one seller adopts targeting}
+{\sffamily\large\color{muted}Adoption, price competition and consumer welfare under partial awareness\par}
+
+Suppose two sellers can each acquire the ability to target ads at zero fixed cost. In this example each wants the technology if the rival lacks it, and prefers to forgo it if the rival has it. The seller with less flexibility earns more than it would if both firms could target. Buyers prefer universal targeting but fare worst when only one seller adopts.
+
+\subhead{The economic experiment}
+Combine the investment decision in Section 3.4 of Iyer, Soberman and Villas-Boas (2005) with the partial consumer information in Section 3.5. This is an additional result. A firm's capability is publicly observed before the second stage. Actual campaigns and prices are chosen without observing the rival's campaign or price. Each seller posts a single price. We use symmetric continuations when capabilities coincide.
+
+The reservation price is 1 and production costs are zero. Each seller has a loyal group of mass 0.10, of whom 80\% already know it. The other 0.80 compare prices, and 60\% of these shoppers already know both firms. A uniform seller ($U$) may spend 0.10 to reach everyone. A targeting seller ($T$) can reach its own loyals for 0.01 and shoppers for 0.08, separately or jointly. A firm can always skip advertising.
+
+\subhead{Profits before any fixed adoption cost}
+\begin{center}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lcc@{}}
+\toprule
+\textbf{Row and column profits} & \textbf{Column chooses $U$} & \textbf{Column chooses $T$}\\
+\midrule
+Row chooses $U$ & $(0.11429,0.11429)$ & $(0.17547,0.18935)$\\
+Row chooses $T$ & $(0.18935,0.17547)$ & $(0.10455,0.10455)$\\
+\bottomrule
+\end{tabular*}
+\end{center}
+\block{The first adoption increases the adopter's profit by $0.07506$. The second adoption reduces the second adopter's profit by $0.07093$. With free adoption, the two pure equilibria each have one adopter. There is also a symmetric mixed equilibrium in which each firm adopts independently with probability $0.51417$.}
+
+\subhead{Why the rival's capability matters}
+The sole adopter always advertises to shoppers. Its competitor runs a broad campaign only at relatively low prices. At higher prices the competitor sells to informed customers and saves the ad cost. This leaves many previously uninformed shoppers with a single offer. Both sellers' prices stay above $0.3060$. With two adopters they can fall to $0.1867$.
+
+Announcing a narrower set of future actions changes the rival's pricing incentives. This mechanism requires an observable capability choice. If a seller could secretly acquire targeting for free and mimic its old strategy, it could always avoid a unilateral loss against a fixed rival strategy.
+
+\vfill
+{\small\color{muted}Companion to \emph{When ad targeting reduces both firms' profits}. Source model by Iyer, Soberman and Villas-Boas (2005), \href{https://faculty.haas.berkeley.edu/giyer/index_files/tgtadv.pdf}{The Targeting of Advertising}, \emph{Marketing Science} 24(3), 461--476, pp.~463--465 and 469--471. The profit and welfare comparisons here are derived for this example.\par}
+
+\newpage
+\titleline{Solving the game with one adopter}
+Write $S_i(p)=\Prob(P_i>p)$ and $W_i(p)=\Prob(i\text{ skips the shopper campaign or }P_i>p)$. For $p<1$, profits against an atomless rival at $p$ are
+\[
+\begin{aligned}
+ \pi_T(p,j)&=B(p)+0.48pS_U(p)+j[0.32pW_U(p)-0.08],\\
+ \pi_U(p,j)&=0.08p+0.48pS_T(p)+j[0.02p+0.32pW_T(p)-0.10].
+\end{aligned}
+\]
+Here $j$ indicates an ad to shoppers. For $T$, $B(p)=\max\{0.08p,0.10p-0.01\}$ optimizes the loyal campaign. Thus $T$ contacts loyals above $1/2$.
+
+\subhead{Candidate strategies}
+Both firms draw prices on $[z,1]$. Firm $T$ always advertises to shoppers. Firm $U$ advertises for $p<y$ and skips the campaign for $p>y$. Only $T$ has an atom at 1. Let $q=\Prob(P_U>y)$, and write $t,u$ for the two profits. We will verify $5/17<z<1/2<y<1$.
+
+At $z$ each seller undercuts its rival almost surely. At 1, $T$ sells to its loyals and the previously uninformed shoppers whenever $U$ is silent. Indifference implies
+\[
+ t=0.88z-0.08=0.01+0.32q,\qquad u=0.90z-0.10.
+\]
+For $p<y$ the uniform advertiser reaches all shoppers whenever it beats $T$ on price. For $p>y$ it competes only for the initially informed. Its indifference determines $T$'s tail. The targeting seller's indifference in turn determines $U$'s tail.
+\[
+\begin{array}{c|cc}
+ & z\le p\le y & y\le p<1\\[2pt]\hline
+ S_T(p) & \dfrac{u+0.10-0.10p}{0.80p} & \dfrac{u-0.08p}{0.48p}\\[10pt]
+ S_U(p) & \dfrac{t+0.08-B(p)}{0.80p} & \dfrac{t+0.08-B(p)-0.32pq}{0.48p}
+\end{array}
+\]
+Indeed $W_T=S_T$ and $W_U=S_U$ below $y$, while $W_U=q$ above $y$. Matching $S_T$ at $y$ and imposing $S_U(y)=q$ gives
+\[
+ y=18z-5,\qquad q=\frac{t+0.09-0.10y}{0.80y}.
+\]
+Eliminating $q,t,y$ yields $7920z^2-2826z+123=0$. Its only feasible root is
+\[
+ z=\frac{471+\sqrt{113601}}{2640}=0.30607859\ldots,\qquad y=0.50941460\ldots.
+\]
+\block{The resulting profits are $t=0.18934916$ and $u=0.17547073$. The uniform firm is silent with probability $q=0.56046612$. The targeting firm charges 1 with probability $(u-0.08)/0.48=0.19889735$. Values are rounded.}
+
+\newpage
+\titleline{Checking the equilibrium}
+\subhead{1. Price distributions}
+Both tails start at 1 and decrease continuously up to $1^-$. On each interval their form is $C/p-D$ with $C>0$. At the upper endpoint $S_U(1^-)=0$ and $S_T(1^-)>0$. Place the residual mass of $T$ at 1. The distributions yield the stated $W_i$ because $T$ always advertises to shoppers and $U$ skips them exactly above $y$.
+
+\subhead{2. The uniform firm's deviations}
+The gain from running its campaign at price $p$ is $0.02p+0.32pS_T(p)-0.10$. Substituting the two branches gives
+\[
+ \pi_U(p,1)-\pi_U(p,0)=
+ \begin{cases}
+ (y-p)/50 & z\le p\le y,\\
+ (y-p)/30 & y\le p<1.
+ \end{cases}
+\]
+Thus the proposed action is strictly better except at the switch. At 1 the uniform firm ties with a positive mass of the other firm's offers. With equal tie splitting, both actions then pay strictly less than their respective limits from below.
+
+\subhead{3. The targeting firm's deviations}
+The loyal campaign is already optimized in $B(p)$. The gain from buying the shopper campaign for $p\le y$ is $0.4[t+0.08-B(p)]-0.08$, decreasing in $p$. For $p\ge y$ the gain is $0.32pq-0.08$, increasing in $p$. Its minimum is $0.32yq-0.08=0.01136\ldots>0$. At 1 the targeting firm faces no rival atom and earns exactly $t$.
+
+For either seller, each fixed campaign choice below $z$ earns strictly less than at $z$ since demand stays constant and includes informed loyal customers. Prices above 1 produce no sales. This verifies a Nash equilibrium over the full action space. Page 5 establishes uniqueness for this subgame. We select symmetric outcomes in the two equal-capability subgames.
+
+\subhead{4. Adoption incentives}
+Let $V_U=4/35$ and $V_T=23/220$ be the equal-capability symmetric profits from the companion note. Let $f\ge0$ be a fixed cost of acquiring targeting. Against a uniform firm the gain from adoption is $a-f$ where $a=t-V_U>0$. Against an adopter the gain is $-b-f$ where $b=u-V_T>0$.
+\[
+ x=\frac{a-f}{a+b}\quad\text{for }0\le f<a.
+\]
+Here $x$ is each firm's adoption probability in the symmetric mixed equilibrium, obtained by setting $(1-x)a-xb-f=0$. The two pure equilibria with one adopter coexist in that range. For $f>a$ both remain uniform. At equality any pair of independent adoption probabilities with at least one equal to zero is an equilibrium.
+
+\newpage
+\titleline{The policy comparison depends on adoption}
+Take the common reservation price as gross utility per sale. Treat campaign spending as resource cost. Set $f=0$ and keep the pricing and advertising arrangements on page 1. If advertising payments instead include platform rents, a welfare calculation would also require the platform's costs and profits.
+
+\subhead{From advertising to sales}
+Let $H_i$ be the probability that seller $i$ contacts its own loyal segment and $J_i$ the probability it contacts shoppers. Given the realized technology pair, firms mix independently. All initially informed buyers purchase. The other loyal customers buy only when reached by their seller. An initially uninformed shopper buys if at least one seller advertises.
+\[
+ Q=0.16+0.02(H_1+H_2)+0.80-0.32(1-J_1)(1-J_2).
+\]
+A uniform firm spends $0.10J_i$ on average, while a targeting firm spends $0.01H_i+0.08J_i$. Subtract both costs from $Q$ to obtain total surplus. Subtract both firms' profits from total surplus to obtain consumer surplus. The inputs are
+\begin{itemize}
+\setlength{\itemsep}{1pt}
+\item Two uniform firms each have $H=J=9/14$.
+\item With one adopter, $H_T=S_T(1/2)$, $J_T=1$, and $H_U=J_U=1-q$.
+\item Two targeting firms each have $H=107/440$ and $J=31/44$.
+\end{itemize}
+
+\begin{center}
+\small
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrr@{}}
+\toprule
+\textbf{Adopters} & \textbf{Sales} & \textbf{Ad costs} & \textbf{Joint profit} & \textbf{Buyer surplus} & \textbf{Total surplus}\\
+\midrule
+Zero & 0.94490 & 0.12857 & 0.22857 & 0.58776 & 0.81633\\
+One & 0.98006 & 0.12959 & 0.36482 & 0.48565 & 0.85047\\
+Two & 0.94179 & 0.11759 & 0.20909 & 0.61511 & 0.82420\\
+Mixed choice & 0.96165 & 0.12618 & 0.29149 & 0.54398 & 0.83547\\
+\bottomrule
+\end{tabular*}
+\end{center}
+The mixed row averages the first three outcomes with weights $(1-x)^2$, $2x(1-x)$ and $x^2$. Exactly one adopter produces the most sales. It reaches every shopper, and its competitor can economize on advertising at high prices. Sellers capture enough of the gains that consumers receive the least surplus of the three configurations.
+
+\block{\lead{An implication for empirical work.} Moving from zero to two adopters raises consumer surplus by 4.65\%. Moving from zero to one adopter reduces it by 17.37\%. The symmetric mixed outcome reduces it by 7.45\%. Estimating the effect of access alone obscures how many competitors adopt. These figures describe the model economy.}
+
+\subhead{Replication}
+Run \texttt{python3 adoption\_check.py} with SymPy. The program uses exact algebra for the one-adopter equilibrium. On each interval the payoffs for fixed actions are affine in price, so endpoint tests cover all prices. The point mass at 1 is checked separately. The program takes equal-capability inputs from the companion note.
+\newpage
+\titleline{Why the one-adopter cutoffs are pinned down}
+This appendix checks uniqueness in the one-adopter subgame at the displayed parameters. Both sellers can guarantee positive profit. A common price atom invites undercutting. A unilateral atom below 1 would leave a gap in the rival's offers immediately above it, since pricing just below the atom wins additional informed shoppers. Its owner could then raise the price into the gap. Neither firm can mix inside an interval empty of rival offers, since each has informed loyals. This gives a common interval $[z,1]$, with at most one atom at 1.
+
+\subhead{Excluding a low starting price}
+Firm $U$ cannot profitably advertise below $5/17$ since its ad adds at most $0.34p-0.10$. Similarly $T$ cannot advertise to shoppers below $1/4$. Suppose $z\le 5/17$. At the bottom $u=0.56z$ and $t\le 0.88(5/17)-0.08<0.18$. Let $w$ be the first price in the support of $U$'s campaigns, using 1 if none occur. Up to $w$, $T$ strictly prefers a shopper campaign above $1/4$ since $W_U=1$. This gives $t\ge 0.40w-0.08$, so $w<1$.
+
+Write $m=\Prob(P_T<1/4)$. Before any uniform campaign, and by continuity at $w$, $W_T=S_T+m$. Since $0.08p+0.48pS_T(p)\le u$, the gain to $U$ from advertising at $w$ is at most
+\[
+ -0.10+2u/3+(0.32m-1/30)w.
+\]
+If $z\ge1/4$, $m=0$ and this is at most $0.34z-0.10\le0$. Equality requires $w=z=5/17$. Even then $T$ strictly advertises to shoppers near $z$ and the bound is strictly negative just above $z$, excluding this case.
+
+If $z<1/4$, $t=u=v=0.56z$. Deviations by $T$ to 1 with both campaigns and to $1/4$ with neither give $v\ge\max\{0.01+0.32q,0.14-0.12q\}\ge23/220$, where $q$ is $U$'s silence probability. Indifference of $U$ at $1/4$ gives $m=(0.14-v)/0.12$. The bound's intercept is negative. For a positive slope, substituting $w\le(v+0.08)/0.40$ bounds it above by $-(10000v^2-1475v+48)/1500<0$ on $[23/220,0.14]$. Thus $z>5/17$.
+
+\subhead{The first campaign to stop}
+Both advertise to shoppers at the bottom. Until the first switch, $0.80p(S_U-S_T)=L(p)-L(z)\ge0$ with $L(p)=0.10p-B(p)$. The gain from a shopper campaign is larger for $T$ by $0.02(1-p)+0.32p(S_U-S_T)>0$ for $p<1$. Both cannot advertise throughout, since the firm facing no atom would earn at most $0.09$ at the top. Thus $U$ switches first, at $y=18z-5<1$.
+
+While $T$ continues advertising, $U$'s gain above $y$ is bounded by $(y-p)/30<0$. While $U$ stays silent above $y$, $W_U$ is constant and $T$'s gain strictly increases. By continuity, neither switches again. Since $u>0.08$, $T$ must have an atom at 1 to support $U$'s high prices. The matching equations on page 2 now follow. If $y\le1/2$, they instead yield $7920z^2-2898z+145=0$, with no root giving $5/17<z$ and $y\le1/2$. This leaves exactly the solution verified above.\finish
+\end{document}
