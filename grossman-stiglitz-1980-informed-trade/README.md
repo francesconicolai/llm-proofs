@@ -111,7 +111,7 @@ The variance identity uses Θ = Y + δX. This is the step that connects a portfo
 Let μ = E[X] and write W = μ + (X − μ)1{Θ is an atom}. We show that m → W in mean square. First, E[X − W | Y] tends to zero. If f denotes the continuous part's density, integrating to p, its conditional projection has first absolute moment bounded by
 
 $$
-\int |x-\mu|g(x)\int |f(y+\delta x)-f(y)|\,dy\,dx\ \longrightarrow\ 0.
+\int |x-\mu|g(x)\int |f(y+\delta x)-f(y)| dy dx\ \longrightarrow\ 0.
 $$
 
 Indeed, multiply the conditional mean by the density of Y and integrate its absolute value. Subtracting f(y) inside the integral over x costs zero. Translation continuity in L¹ and the bound 2p on the inner integral give the limit. Conditional Jensen bounds fourth moments and gives convergence in L².
@@ -270,7 +270,7 @@ $$
 By symmetry take x ≥ 0, so 0 ≤ U ≤ x. On x ≤ √(4 log(1/h)), uniformly R = (1 + o(1))Cδ exp(x²/2), since δ < h eventually. The omitted normal tail is o(h). Substitute z = hx exp(x²/2) into the integral for the atomic loss deficit, one minus its conditional mean. With φ the standard normal density,
 
 $$
-\frac{2\phi(x)\,dx}{h}=\sqrt{2/\pi}\,\frac{x^2}{1+x^2}\,\frac{dz}{z^2}.
+\frac{2\phi(x) dx}{h}=\sqrt{2/\pi}\frac{x^2}{1+x^2}\frac{dz}{z^2}.
 $$
 
 For fixed z > 0, x → ∞, R → 0 and k(x − U) → Cz. On the truncated range |k(x − U)| is bounded by a constant times z, so the transformed integrand is bounded by a constant times min(1,z²)/z². Dominated convergence gives the deficit divided by h as √(2/π) times the integral of [1 − exp(−C²z²/2)]/z² over positive z, equal to C by integration by parts.
