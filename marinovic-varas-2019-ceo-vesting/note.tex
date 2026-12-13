@@ -1,0 +1,340 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[margin=1.07in,top=1.04in,bottom=1.02in,headheight=22pt,headsep=12pt,footskip=32pt]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{newtxtext,newtxmath}
+
+\usepackage{microtype,graphicx,booktabs,xcolor,fancyhdr}
+\definecolor{ink}{HTML}{122D42}
+\definecolor{teal}{HTML}{00746D}
+\definecolor{body}{HTML}{182B38}
+\definecolor{muted}{HTML}{415A69}
+\definecolor{rulegray}{HTML}{C9D6DD}
+\usepackage[colorlinks=true,urlcolor=teal,linkcolor=teal,pdftitle={When CEO pay can respond after retirement},pdfauthor={Research note}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\footnotesize\sffamily\bfseries\color{teal} CORPORATE FINANCE\quad / \quad DYNAMIC CONTRACTS}
+\fancyhead[R]{\footnotesize\sffamily\color{muted} Research note \quad 13 December 2026}
+\fancyfoot[L]{\footnotesize\sffamily\color{muted}When CEO pay can respond after retirement}
+\fancyfoot[R]{\footnotesize\sffamily\bfseries\color{teal}\thepage}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{rulegray}\leaders\hrule height .6pt\hfill}}
+\renewcommand{\footrulewidth}{0pt}
+\newcommand{\sect}[2]{\clearpage\noindent{\sffamily\color{teal}\bfseries\small #1}\par\vspace{1pt}{\color{ink}\fontsize{22}{24}\selectfont\bfseries #2\par}\vspace{3pt}}
+\newcommand{\sub}[1]{\par\addvspace{7pt}{\sffamily\bfseries\color{teal}#1}\par\nobreak\vspace{-2pt}}
+\newcommand{\lead}[1]{\textbf{\color{ink}#1}\enspace}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Pp}{\mathbb P}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\R}{\mathbb R}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\dt}{\dd t}
+\newcommand{\bS}{\beta_*}
+\newcommand{\zs}{z_*}
+\newcommand{\half}{\tfrac12}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\sqr}{\hfill\(\color{teal}\blacksquare\)}
+\newcommand{\mv}{\href{https://felipevaras.com/research/CEOHorizon.pdf}{Marinovic and Varas (2019)}}
+\newcommand{\hh}{\mathcal H}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5.5pt}
+\linespread{1.035}
+\raggedbottom
+\begin{document}\color{body}
+\setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}
+\setlength{\abovedisplayshortskip}{3pt}\setlength{\belowdisplayshortskip}{4pt}
+{\fontsize{26}{29}\selectfont\color{ink}\bfseries When CEO pay can respond\\[2pt] after retirement\par}
+\vspace{4pt}
+{\large\color{muted}Stochastic vesting in the Marinovic--Varas model of CEO pay\par}
+\vspace{6pt}
+A CEO can inflate earnings today at the expense of future results. A board can discourage this by tying retirement pay to what happens later. How cheaply can it deliver a given incentive if it can also change the amount of pay still at risk as results come in?
+
+\mv, Section V.A, p.~2024, footnote 4, leave this problem open. They fix the path of remaining incentives after retirement. Their equation (10) gives a positive quadratic cost. They conjecture that the cost stays convex if vesting is stochastic.
+
+\lead{Result.}For any finite cap on pay sensitivity, the stochastic cost is strongly convex. It is \emph{strictly lower} than the best deterministic cost for every positive promise below the maximum. The optimal continuation is unique. A one-dimensional recursion recovers it. The proof also shows that replacing a deterministic continuation preserves the CEO's incentives to follow the contract before retirement.
+
+\lead{Why it matters.}A small part of the contract can impose steep losses after exceptionally bad results. The CEO places high marginal value on income precisely then. If the cap doubles, the minimum cost approximately halves for large caps. With any fixed positive clawback period, the firm can approach the value it would earn if manipulation were impossible. This conclusion relies on the model allowing arbitrarily negative pay.
+\sub{Cost of a common incentive promise}
+\IfFileExists{intervals.pdf}{\includegraphics[width=\linewidth]{intervals.pdf}}{%
+\begin{center}\begin{tabular}{lrr}\toprule Vesting rule & Cost interval & Minimum saving\\\midrule
+Deterministic&0.46033&---\\
+Cap of 2&0.14435--0.32739&28\%\\
+Cap of 5&0.10791--0.15173&67\%\\
+Cap of 10&0.06531--0.07925&82\%\\
+Cap of 20&0.03570--0.04047&91\%\\\bottomrule\end{tabular}\end{center}}
+{\small\color{muted}Each segment joins a lower bound for all admissible continuations to an upper bound from a feasible contract. Savings are rounded down. The parameters come from the paper's Figure 1. The caps and common promise are illustrative choices here. See pp.~8--9 for the calculations.\par}
+\vspace{3pt}
+{\small\lead{Scope.}This note solves the postretirement problem at every finite cap and derives a sharp large-cap result for the entire contract. It leaves the paper's separate question about strict concavity \emph{before} retirement open. The proofs are independent derivations. I found no prior solution in a targeted search. The proof has not been peer reviewed.\par}
+
+\sect{01 \quad THE TERMINAL CONDITION}{Turn the promise into a linear constraint}
+Reset the clock at retirement. The clawback lasts \(0<\tau<\infty\). Write \(r,\gamma,\sigma>0\) for the discount rate, absolute risk aversion and cash-flow volatility, \(\kappa\ge0\) for the decay rate of past manipulation, and \(b>0\) for the cap on the paper's incentive slope \(\beta\). Set
+\[
+ A=r+\kappa,\qquad H_u=\int_0^u e^{-At}\dt,\qquad H=H_\tau,\qquad
+ D=\int_0^\tau e^{-(r+2\kappa)t}\dt .
+\]
+Use the Brownian filtration, with expectations under the recommended actions unless indicated. By equations (5), (8) and (9) of \mv, the cost in money is \(K_b(z)=J_b(z)/(r\gamma)\), where
+\begin{align}
+ J_b(z)&=\inf_{\beta,v}\ \frac{\sigma^2}2\E\int_0^\tau e^{-rt}\beta_t^2\dt ,
+ \quad |\beta_t|\le b,\qquad z_0=z,\quad z_\tau=0,\label{cost}\\
+ \mathrm dz_t&=[A z_t+\beta_t(\sigma v_t-1)]\dt+v_t\dd B_t .\label{state}
+\end{align}
+The promise \(z_t\) measures remaining long-term incentives. Its exposure \(v\) is the paper's \(\sigma_z\). The slope \(\beta\) determines how a cash-flow innovation moves the CEO's continuation utility. We use predictable controls, bounded promises and square-integrable \(v\). The paper bounds slopes on p.~2022 and requires nonnegative slopes before retirement. We allow either sign after retirement. Requiring \(\beta\ge0\) gives the same optimum for \(z\ge0\).
+
+\sub{Change variables to normalized marginal utility}
+Let \(Y_t=W_t/W_0\), where \(W_0<0\) is continuation utility at retirement. Set \(U_t=Y_t\beta_t\). Then
+\[
+ Y_t=1-\sigma\int_0^t U_s\dd B_s,\qquad |U_t|\le bY_t,\qquad
+ \mathrm d\Q=Y_\tau\dd\Pp .
+\]
+Every such pair with \(U\in L^2\) gives a strictly positive martingale. Indeed, define \(\beta=U/Y\) where \(Y>0\) and zero elsewhere. The inequality forces \(Y\ge0\) and \(U=0\) at zero, so the linear stochastic equation gives the positive exponential. Bounded slopes give all finite moments of \(Y\) and \(1/Y\), uniformly over controls for fixed \(b,\tau\).
+
+Under \(\Q\), \(B_t+\sigma\int_0^t \beta_s\dd s\) is Brownian. Solving \eqref{state} backwards gives
+\begin{equation}
+ z_t=\E_t^\Q\int_t^\tau e^{-A(s-t)}\beta_s\dd s,\qquad
+ z=\E\int_0^\tau e^{-At}U_t\dt=\E[Y_\tau G],\quad
+ G=-\sigma^{-1}\int_0^\tau e^{-At}\dd B_t .\label{promise}
+\end{equation}
+Conversely, the conditional expectation gives a bounded process with the required terminal value. Martingale representation gives \(v\), square-integrable under \(\Pp\) by localization and It\^o's formula for \(z_t^2\) with bounded \(z,\beta\). Thus every promise in \([-bH,bH]\) is feasible by a constant slope, and no other one is feasible.
+
+Let \(\nu_u(\dd t)=r e^{-rt}\dt+e^{-ru}\delta_u(\dd t)\) on \([0,u]\), a probability measure. It\^o's formula for \(\log Y\) and Fubini give the exact objective
+\begin{equation}
+ J(Y)=\int_{[0,\tau]}\E[-\log Y_t]\,\nu_\tau(\dd t)
+     =\frac{\sigma^2}2\E\int_0^\tau e^{-rt}\beta_t^2\dt .\label{entropy}
+\end{equation}
+The product \(\beta v\) has disappeared. The feasible set in \((Y,U)\) is convex, the promise is linear, and the objective is convex with a strictly positive weight on the last date.
+
+\sect{02 \quad THE FINITE-CAP SOLUTION}{A unique optimizer and a scalar recursion}
+\lead{Theorem 1.}For fixed \(b,\tau\), every feasible promise has a unique minimizing slope up to \(\dt\,\dd\Pp\)-null sets. The normalized cost \(J_b\) is even and strongly convex. For positive promises the minimizing slope is nonnegative. The recursion below gives both the value and a sequence converging to the optimizer.
+
+\sub{Existence and curvature}
+In predictable \(L^2\) the feasible set of \(U\)'s is closed because the stochastic integral is continuous into process and terminal \(L^2\). It is convex and bounded since \(\E Y_t^2\le e^{\sigma^2 b^2t}\). Hence it is weakly compact. Write \(f(y)=y-1-\log y\), extended by \(+\infty\) for \(y\le0\). Replacing \(-\log\) by \(f\) preserves the expectation. Fatou gives norm lower semicontinuity, hence weak lower semicontinuity by convexity. A minimizer exists. The terminal atom gives uniqueness of \(Y_\tau\), and martingale representation then gives uniqueness of \(U,\beta\). Reflecting the Brownian path and reversing the slope gives evenness.
+
+For two feasible densities \(Y^1,Y^2\) with promises \(z_1,z_2\), put \(M=\max(Y^1_\tau,Y^2_\tau)\). For a mixing weight \(a\in(0,1)\), the gap between the average objective and the objective at the mixture is at least
+\[
+ \frac{e^{-r\tau}a(1-a)}2\,\E\frac{(Y^1_\tau-Y^2_\tau)^2}{M^2}
+ \ \ge\ \frac{e^{-r\tau}a(1-a)}{2C}\,(z_1-z_2)^2 .
+\]
+The first inequality uses the minimum curvature of \(-\log\) on the terminal segment. The second uses \eqref{promise} and Cauchy--Schwarz, with \(C\) a common upper bound for \(\E[M^2G^2]\) from fourth moments. The same \(C\) works for shorter horizons. Apply this to minimizers.
+
+\sub{Compute the solution}
+Use a price \(p\ge0\) for the promise and let \(L(p)=\inf_Y[J(Y)-p\E(Y_\tau G)]\). Then
+\[
+ J_b(z)=\sup_{p\ge0}\{L(p)+pz\},\qquad 0\le z\le bH .
+\]
+This follows by closed convex duality. For interior \(z>0\) choose any supporting slope \(p\) of \(J_b\). The unique minimizer at that price delivers \(z\). At \(0,bH\) use \(0,b\), respectively.
+On a dyadic time grid, restrict \(\beta\) to be constant between decisions. With \(h=t_{i+1}-t_i\), \(R_i=\int_{t_i}^{t_{i+1}}e^{-rt}\dt\), \(P_i=\int_{t_i}^{t_{i+1}}e^{-At}\dt\), and \(N\) standard normal, set \(V_n=0\) and
+\[
+ V_i(y)=\min_{0\le d\le b}\left\{
+ \tfrac12\sigma^2 d^2 R_i-pydP_i+
+ \E V_{i+1}\!\left(ye^{-\sigma d\sqrt h N-\sigma^2d^2h/2}\right)\right\}.
+\]
+The transition law depends only on \(|d|\), so allowing negative slopes cannot improve the minimum. Backward induction uses continuous functions with at most linear growth. Bounded predictable step controls on these grids are dense in bounded predictable controls in \(L^2\). Their densities converge in probability by the exponential formula and in \(L^2\) by uniform fourth moments. Thus \(V_0(1)\downarrow L(p)\).
+
+The grid minimizers converge to the unique priced solution. The midpoint gap above forces the terminal density difference divided by \(M\) to tend to zero in \(L^2\). Moment bounds give ordinary \(L^2\) convergence, then It\^o isometry gives convergence of \(U\). Positivity and bounded slopes give \(L^2\) convergence of \(\beta\). This also proves the sign claim. \sqr
+
+\sect{03 \quad IMPLEMENTATION}{Why earlier manipulation cannot pay more}
+\lead{Theorem 2.}At the cost-minimizing continuation for \(z\ge0\), the exposure \(v\) of the remaining promise to output shocks is nonpositive almost everywhere. Substituting this continuation for deterministic vesting at the same \(W_0,z\) preserves any earlier incentive-compatible contract.
+
+\sub{The sign of the exposure}
+For an interior promise take the positive price \(p\) from p.~3. With \(u\) units of time left, let \(Z_u(q)\) denote the unique maximizing promise in \(\max_x[qx-J_{b,u}(x)]\), where the second subscript gives the horizon. By strong convexity on p.~3, \(Z_u\) is increasing in the weak sense and uniformly Lipschitz for \(0<u\le\tau\). Indeed, the two supporting inequalities with the quadratic remainder give \((q_2-q_1)(x_2-x_1)\ge c(x_2-x_1)^2\) for a common \(c>0\).
+
+At each deterministic time \(t<\tau\), optimality of the priced continuation implies
+\[
+ z_t=Z_{\tau-t}(p e^{-\kappa t}Y_t).
+\]
+The cost from \(t\) scales by \(e^{-rt}\), the linear reward by \(e^{-At}Y_t\). Conditional on the past, the future Brownian increments have their original law. If the conditional minimum failed on a set of positive probability, one could paste in a better continuation there. A countable family of optimizers at rational prices suffices by boundedness of the promises and continuity in price.
+
+Thus \(z_t=F_t(Y_t)\) for nondecreasing functions with a common Lipschitz bound \(L\). For \(s<t\), take two conditionally independent copies at \(t\) given \(\mathcal F_s\). The inequality \((\Delta F_t)^2\le L\,\Delta F_t\,\Delta Y\) for their differences gives
+\[
+ \operatorname{Var}_s(z_t)\le L\operatorname{Cov}_s(z_t,Y_t).
+\]
+Sum along refining partitions, taking expectations. The drift in \eqref{state} has finite expected integrated square, so its squared increments sum to zero in expectation in the limit. The martingale parts give
+\[
+ \E\int_0^\tau v_t^2\dt\le L\E\int_0^\tau -\sigma v_tY_t\beta_t\dt .
+\]
+Testing on each subinterval against bounded nonnegative variables known at its start gives the same inequality for the integrands almost everywhere. Since \(\beta\ge0\), \(v\le0\). The two endpoint controls have \(v=0\).
+
+\sub{An off-path continuation bound}
+Let \(\theta\) measure the reduction in cash flow per unit of past manipulation. Suppose the CEO arrives with extra manipulation stock \(m_0'\) and hidden savings \(S\). Write \(M_t=m_0'e^{-\kappa t}\) for the stock difference. The output innovation used by the contract becomes \(\dd B_t-\theta M_t\dt/\sigma\) under the true Brownian noise. This finite deterministic shift conditional on retirement information preserves null sets. Evaluate \(Y,z,\beta,v\) on this shifted path and define \(R_t=Y_t e^{\theta z_tM_t}\). It\^o's formula yields
+\begin{align}
+ \frac{\dd R_t}{R_t}&=D_t\dt+\ell_t\dd B_t,\quad \ell_t=-\sigma\beta_t+\theta M_tv_t,\notag\\
+ D_t&=r\theta z_tM_t+\theta^2M_t^2\left(\tfrac12v_t^2-v_t/\sigma\right)
+       \ \ge\ r\theta z_tM_t .\label{drift}
+\end{align}
+
+
+\sect{04 \quad THE COST OF VESTING}{Strict gains for every interior promise}
+\lead{Proof of Theorem 2, continued.}Let \(L_t=R_t e^{-\int_0^t D_s\dd s}/R_0\). This positive local martingale is a true martingale. Conditional on the initial stock difference, \eqref{drift} bounds \(D\) below by a finite constant. Thus \(L\) is bounded by a constant times the shifted \(Y\), which has integrable supremum by bounded slope and bounded drift on the finite interval.
+
+The contract pays \(c_t=-\log(-r\gamma W_0Y_t)/\gamma\), including the final annuity rate. Let \(d_t\) be extra consumption relative to this payment, including at the terminal atom. The savings budget gives \(\int d_t\,\nu_\tau(\dd t)\le r S\). Normalize the magnitude of negative utility by \(-W_0\). Changing measure with \(L_\tau\), then applying Jensen's inequality in time path by path, gives
+\begin{align*}
+ \E\int Y_te^{-\gamma d_t}\nu_\tau(\dd t)
+ &=\E^{L}\int \exp\{\log(Y_t/L_t)-\gamma d_t\}\,\nu_\tau(\dd t)
+ \ \ge\ \exp\{\theta z m_0'-r\gamma S\}.
+\end{align*}
+Indeed \(\log(Y_t/L_t)=\theta z m_0'+\int_0^t D_s\dd s-\theta z_tM_t\). Its \(\nu_\tau\)-average is at least \(\theta z m_0'\) by \eqref{drift}, Fubini and \(z_\tau=0\). With deterministic vesting the inequality is exact at the best consumption plan. Then \(v=0\), the log ratio is deterministic conditional on retirement information, and the CEO can equalize the exponent across dates using the savings account. On the recommended path \(m_0'=S=0\), simply consuming the transfers attains equality in either contract. The new continuation therefore makes no earlier deviation more attractive.
+
+For random promises, paste conditionally. Interior cost continuity and the midpoint gap on p.~3 give \(L^2\)-continuity of the optimal terminal density in \(z\). Including the explicit endpoints gives a Borel family, realizable by simple approximations in Brownian \(L^2\). \sqr
+
+\sub{Why deterministic vesting always costs more in the interior}
+For \(0<z<bH\), the best deterministic slope is \(d_t=\min(b,k e^{-\kappa t})\) with \(k\) chosen to deliver \(z\). This follows by pointwise minimization with a multiplier. When the cap is slack,
+\[
+ d_t=(z/D)e^{-\kappa t},\qquad K_{\rm det}(z)=\sigma^2 z^2/(2r\gamma D).
+\]
+Any adapted slope with \(v=0\) obeys the same integral constraint pathwise and cannot do better.
+
+Choose \(h\) as the indicator of an interval where \(d\) stays away from both bounds. Let \(Y^{d\pm\epsilon h}\) be the densities for two perturbed deterministic slopes. Their arithmetic mean is feasible and delivers exactly \(z\) by linearity. Its slope averages the two slopes using their current densities as weights.
+
+Relative to the original \(Y^d_t\), the mixture has ratio
+\[
+ \exp\left(-\tfrac12\epsilon^2\sigma^2\int_0^t h_s^2\dd s\right)
+ \cosh\left(\epsilon\left[\sigma\int_0^t h_s\dd B_s+
+                 \sigma^2\int_0^t d_sh_s\dd s\right]\right).
+\]
+Taking the expected negative logarithm, the variance term cancels. The change in normalized cost is
+\[
+ -\tfrac12\epsilon^2\sigma^4\int\left(\int_0^t d_sh_s\dd s\right)^2\nu_\tau(\dd t)+O(\epsilon^4)<0
+\]
+for small nonzero \(\epsilon\). The remainder follows from bounded fourth derivative of \(\log\cosh\) and Gaussian fourth moments. At \(0,bH\) the optimal slopes are deterministic. \sqr
+
+\sect{05 \quad THE LARGE-CAP LIMIT}{The cost of deterring manipulation}
+\lead{Theorem 3.}For fixed \(z>0\) and \(\tau>0\), and with the paper's other parameters held fixed,
+\begin{equation}
+ \lim_{b\to\infty} b\,r\gamma K_b(z)=\frac{z}{H},
+ \qquad
+ \lim_{b\to\infty} b\,r\gamma(V_*-V_b)=e^{-rT}\frac{\zs}{H} .\label{main}
+\end{equation}
+Here \(V_b\) is the supremum of firm value over the paper's implementable bounded-slope contracts allowing stochastic vesting, with cap \(b\) throughout. We use its Brownian information structure, incentive conditions (4)--(6), savings budget including settlement at the final annuity, and no lower floor on transfers. The CEO serves for \(0<T<\infty\), has effort cost \(a^2/2\) and manipulation cost \(gm^2/2\) with \(g>0,\ m\ge0\). Cash flow has volatility \(\sigma\) and drift \(a+m-\theta M\), where \(\dot M=m-\kappa M\) and \(\theta\ge A\). After retirement \(a=m=0\).
+
+The benchmark \(V_*\) is the firm's value if manipulation were impossible, at the same participation utility. In the paper's normalization it is \(\int_0^T e^{-rt}a_*/2\dt\), with
+\[
+ a_*=(1+r\gamma\sigma^2)^{-1},\qquad \bS=r\gamma a_*,
+ \qquad \zs=\bS/\theta .
+\]
+\sub{A feasible contract that attains both leading terms}
+For \(bH>z\) set \(w=z/(bH)\). Mix the zero and capped \emph{densities} after retirement,
+\[
+ E_t^b=e^{-\sigma b B_t-\sigma^2b^2 t/2},\quad
+ Y_t=1-w+wE_t^b,\quad
+ \beta_t=b\,\frac{wE_t^b}{1-w+wE_t^b}.
+\]
+The promise is \(z\) by \eqref{promise}. Since \(Y_t\ge1-w\), \(J_b(z)\le-\log(1-w)\sim z/(bH)\).
+A poor cumulative performance makes the slope steep. The remaining promise is \(H_{\tau-t}\beta_t\), so \(v_t\le0\). The verification on pp.~4--5 therefore also applies to this explicit contract.
+
+\sub{Why the CEO follows the recommended actions}
+Before retirement prescribe \(a_*,m=0,\beta=\bS\), then deliver \(\zs\) using this continuation. The earlier promise is \(z_t=\bS H_{T-t}+e^{-A(T-t)}\zs\), so \(\theta z_t\ge\bS\).
+To check global incentives, first use deterministic postretirement slopes delivering \(\zs\). On \([0,T+\tau]\), the recommended flow and terminal annuity are given by the formula on p.~5, adding \(a_*^2/2\) to flow pay while employed. To evaluate the density the firm uses the observed cash flow net of recommended drift, scaled by \(\sigma\). For any deviation, write \(\Delta a=\widehat a-a_*\) and \(m=\widehat m\). Under the same Brownian noise, the log change in normalized marginal utility \(Y\) at date \(t\) is \(-\int_0^t\beta_s(\Delta a_s+m_s-\theta M_s)\dd s\). Set \(\Delta a=m=0\) after \(T\). 
+
+Change measure by the recommended density driven by the true noise. Apply the time Jensen argument on p.~5 with \(\nu_{T+\tau}\). To the log change add \(\gamma\) times the change in effort and manipulation disutility and subtract \(\gamma\) times extra consumption. Interchanging time integrals assigns an extra unit of manipulation at \(t\) a future reversal term \(e^{-rt}\theta z_t\). By the savings budget with zero initial savings, the averaged exponent is at least
+\[
+ \int_0^T e^{-rt}\left[
+ \tfrac{r\gamma}2\{(\Delta a_t)^2+g m_t^2\}
+       +(\theta z_t-\bS)m_t\right]\dt\ \ge0 .
+\]
+The linear effort term cancels since \(\bS=r\gamma a_*\). Thus the deterministic comparison contract is incentive compatible. Theorem 2's deviation bound permits the substitution. The resulting loss is just the discounted continuation cost. This proves both upper bounds in \eqref{main}.
+
+\sect{06 \quad THE MATCHING LOWER BOUNDS}{Why no cheaper contract beats the rate}
+\lead{A stopping argument.}Let \(Y\) be a density with slope \(\beta\) on \([0,u]\). For any stopping time \(\rho\le u\), It\^o's formula and \(f(y)=y-1-\log y\ge0\) give
+\begin{equation}
+ \E[e^{-r\rho}f(Y_\rho)]\le
+ \frac{\sigma^2}2\E\int_0^\rho e^{-rt}\beta_t^2\dt .\label{stop}
+\end{equation}
+Stop upon reaching \(K>1\) or the end. At a hit, \(f(K)=K c_K\), where \(c_K=1-(1+\log K)/K\to1\). Before the hit the promise contribution is bounded by \(K\sqrt{2uJ}/\sigma\) by Cauchy--Schwarz, with \(J\) the cost in \eqref{entropy}. After it, the remaining discounted promise is at most \(b e^{-r\rho}H_u\) under \(\Q\). Hence
+\[
+ z\le K\sqrt{2uJ}/\sigma+bH_u J/c_K .
+\]
+The hit term uses \(\E[e^{-r\rho}Y_\rho\ind_{\rm hit}]\le J/c_K\). Take \(u=\tau,\ K=b^{1/8}\) and use \(J_b=O(1/b)\) to get the first lower bound.
+
+\sub{A firm cannot hide the same cost just before retirement}
+For any sequence approaching the supremum within \(o(1/b)\), let \(\mathcal L=r\gamma(V_*-V)\) denote its normalized loss. Put \(S=T+\tau\) and \(d_t=\bS\ind_{\{t<T\}}\). By (4a), (8) and completing the square, omitting any excess participation payment,
+\[
+ \mathcal L\ge\frac{\sigma^2}2\E\int_0^S e^{-rt}(\beta_t-d_t)^2\dt
+       +\frac{r\gamma g}2\E\int_0^T e^{-rt}m_t^2\dt .
+\]
+Here \(\beta_t=r\gamma a_t\) before retirement. The exact coefficient on the first square there is \((1+r\gamma\sigma^2)/(2r\gamma)\), and the omitted manipulation loss is nonnegative. The upper bound gives \(\mathcal L=O(b^{-1})\). By averaging over \([T-b^{-1/2},T)\), choose a deterministic \(s\) with \(\E[(\beta_s-\bS)^2+m_s^2]=O(b^{-1/2})\) where the necessary conditions hold. Since \(\theta z_s\ge\beta_s-r\gamma g m_s\), we have \(\E z_s\ge\zs-o(1)\).
+
+Restart densities at one at \(s\). By \eqref{promise} on this new interval,
+\[
+ \E z_s=\E\int_s^S e^{-A(t-s)}Y_t\beta_t\dt .
+\] Call the actual and benchmark densities \(Y,Y^0\), with slopes \(\beta,d\) under the physical law. Under \(\Q^0\) with density \(Y^0_S\), the ratio \(R=Y/Y^0\) has slope \(\beta-d\). Stop at the first of \(R=K=b^{1/8}\), \(|Y^0-1|=b^{-1/8}\), or \(S\). Charge ties to the ratio hit. Before stopping, \(Y\le(1+b^{-1/8})K\), so the expected promise accumulated there is
+\(O(K[(T-s)+\sqrt{\mathcal L}])=o(1)\).
+The benchmark exit probability under \(\Q^0\) is \(O(\exp[-c b^{1/4}])\) for some \(c>0\), by the Brownian maximum bound on its log over at most \(b^{-1/2}\) units of exposure. Its contribution after exit is at most \(bH_{S-s}K\) times this probability.
+
+On a ratio hit, apply \eqref{stop} to \(R\) under \(\Q^0\) with time measured from \(s\). Convert the stopped energy integral back to the physical law using \(Y_t^0\le1+b^{-1/8}\) up to the stop. The remaining promise therefore satisfies
+\[
+ \zs-o(1)\le\E z_s\le o(1)+
+ bH_{S-s}\,\frac{(1+b^{-1/8})e^{rs}\mathcal L}{c_K}.
+\]
+As \(s\to T\), \(H_{S-s}\to H\). This gives the second lower bound in \eqref{main}. \sqr
+
+\lead{Implication.}The explicit contract attains the best possible first-order value. Employment policies at finite caps may differ.
+
+\sect{07 \quad NUMERICAL BOUNDS}{How to bracket the cost without simulation}
+\lead{Upper bound.}For \(0<z<bH\) choose \(0\le x\le z\) with \(x/D\le b\). Replace the zero-slope component on p.~6 by the deterministic slope \((x/D)e^{-\kappa t}\). Its promise is \(x\), so the capped density must have weight \(w=(z-x)/(bH-x)\). The mixed density is at least \(1-w\) times the first density. Thus
+\begin{equation}
+ J_b(z)\le \sigma^2 x^2/(2D)-\log(1-w).\label{up}
+\end{equation}
+The reported choices minimize this expression over \(x\) for the examples. The resulting slope is a density-weighted mean of both slopes. The remaining promise is the same weighted mean of their deterministic remaining promises. Good news reduces the capped component's weight, hence \(v\le0\).
+
+\sub{Lower bound using information available by each date}
+Split \([0,\tau]\) into \(n\) equal intervals \(I_j\) of length \(\Delta\) ending at \(t_j\). Set \(p_j=\int_{I_j}e^{-At}\dt\),
+\(w_i=e^{-rt_i}-e^{-rt_{i+1}}\) for \(i<n\), \(w_n=e^{-r\tau}\), and \(M=H/\sum_iw_i\).
+Since \(\E f(Y_t)\) is increasing, \(J(Y)\ge\sum_i w_i\E f(Y_{t_i})\).
+
+Choose nonnegative functions \(k_i\) supported on \([0,t_i]\), each of integral \(M\), with \(\sum_i w_i k_i(t)=e^{-At}\). At each date spend mass \(w_i M\) pro rata from the unspent portions of the first \(i\) bins \(p_j\). For an amount \(a_{ij}\) spent from bin \(j\), set \(k_i(t)=(a_{ij}/w_i)e^{-At}/p_j\) there. The allocation is feasible since for \(i<n\),
+\[
+ M\sum_{\ell\le i}w_\ell=H(1-e^{-rt_i})\le H_{t_i}.
+\]
+At \(i=n\) total mass agrees. Put \(G_i=-\sigma^{-1}\int k_i(t)\dd B_t\), with standard deviation \(s_i=\|k_i\|_2/\sigma\). Then \(z=\sum_i w_i\E[Y_{t_i}G_i]\) by \eqref{promise}. Under \(\Q\), \(G_i\) is a centered normal of standard deviation \(s_i\) plus a possibly dependent drift bounded above by \(bM\).
+
+\sub{Truncate the normal variable to bound the logarithm}
+Choose \(d>0,\ 1/4<q<1,\ L=bM+d,\ \eta=q/L\). The pointwise inequality \(f(y)\ge uy+\log(1-u)\), \(u<1\), with \(u=\eta\min(G_i,L)\), yields
+\begin{equation}
+ J_b(z)\ge\eta z+\sum_iw_i\left[
+ -\eta\{s_i\varphi(d/s_i)-d\bar\Phi(d/s_i)\}
+ -c(\eta s_i)^2+\log(1-q)\bar\Phi\!\left(\frac{1}{4\eta s_i}\right)\right].
+ \label{lo}
+\end{equation}
+Here \(\varphi,\bar\Phi\) denote the standard normal density and upper tail. The expression in braces bounds \(\E^\Q[(G_i-L)_+]\). For \(u\le1/4\), \(\log(1-u)\ge-u-cu^2\) with \(c=16[-\log(3/4)-1/4]\), by the integral remainder for the logarithm. For \(1/4<u\le q\) add \(\log(1-q)\) to this lower bound. Under the physical law \(\E u\le0\) and \(\E u^2\le(\eta s_i)^2\). More explicitly, the truncation loses at most
+\[
+ \E^\Q[(G_i-L)_+]\le\int_{d/s_i}^{\infty}(s_i t-d)\varphi(t)\dt
+   = s_i\varphi(d/s_i)-d\bar\Phi(d/s_i).
+\]
+The comparison is pathwise before taking expectations under \(\Q\), so the drift may depend on the same innovation as the Gaussian term. Combining the two estimates proves \eqref{lo}. Divide \eqref{lo} and \eqref{up} by \(r\gamma\) for costs in money.
+
+\sect{08 \quad EXAMPLE AND SOURCES}{What the bounds imply}
+Use \(r=0.1,\ \gamma=1,\ \sigma=2,\ \kappa=0.3,\ \theta=0.4,\ \tau=5\) from Figure 1 of \mv. Their \(T=10\) and \(g=1\) matter before retirement. Set the retirement promise at the level needed for the constant-effort construction on p.~6,
+\[
+ z=\zs=0.17857143,\quad H=2.16166179,\quad D=1.38543231,\quad
+ K_{\rm det}(z)=0.46032931 .
+\]
+The cap \(b\) limits the paper's sensitivity \(\beta_t=-(\partial W_t/\partial X_t)/W_t\) to cash-flow shocks. Total pay can still vary without bound. The example varies this bound and holds the promise fixed. Each cap exceeds the deterministic schedule's maximum \(z/D\).
+\begin{center}
+\small
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}rrrrrrr@{}}
+\toprule
+\multicolumn{1}{l}{Cap \(b\)} &\multicolumn{1}{r}{Lower cost}&\multicolumn{1}{r}{Upper cost}&
+\multicolumn{1}{r}{Leading term}&\(n\)&\(q\)&\(d\)\\
+\midrule
+2  &0.14435&0.32739&0.41304&2&0.78000&2.00\\
+5  &0.10791&0.15173&0.16522&3&0.99700&1.72\\
+10 &0.06531&0.07925&0.08261&10&0.99950&2.20\\
+20 &0.03570&0.04047&0.04130&15&0.99999&2.76\\
+50 &0.01526&0.01639&0.01652&30&0.99999&4.02\\
+100&0.00785&0.00823&0.00826&50&0.99999&5.37\\
+\bottomrule
+\end{tabular*}
+\end{center}
+{\small\color{muted}Bounds rounded outward to five decimals. The leading term \(z/(r\gamma bH)\) is an approximation. Columns \(n,q,d\) are choices for the inequality on p.~8. The accompanying Python script uses only the standard library.\par}
+
+\lead{At a cap of 10,}the upper bound uses \(x=0.0160347\) and weight \(w=0.0075246\) on the capped density. This weight applies to normalized marginal utility. Even this feasible rule saves more than 82\% of the cost of delivering the same retirement promise. The saving refers only to the incentive cost at retirement.
+
+\lead{Where the conclusion stops.}For each finite cap the optimum exists and the cost of a positive promise is positive. Over the union of all finite caps the infimum is zero and unattained, since zero cost forces zero slope. A wage floor, limited liability, or a ban on extreme clawbacks could change the result. The example is a model calculation, with no empirical calibration of the cap.
+
+\sub{Sources and research status}
+{\small
+\href{https://doi.org/10.1111/jofi.12770}{Ivan Marinovic and Felipe Varas (2019), \emph{CEO Horizon, Optimal Pay Duration, and the Escalation of Short-Termism}.} \emph{Journal of Finance} 74, 2011--2053. \href{https://felipevaras.com/research/CEOHorizon.pdf#page=14}{Section V.A and footnote 4} pose the problem. Equations (4)--(10) and Appendices B--C give the model. The unresolved curvature question on p.~2026 concerns a different value function.
+
+\href{https://entfin.org/wp-content/uploads/2021/06/Financing-a-Black-Box-Dynamic-Investment-with-Persistent-Private-Information.pdf#page=38}{Felix Zhiyu Feng (May 2021), \emph{Financing a Black Box}.} Working paper, p.~38, following (A-54). Feng also identifies the stochastic terminal problem as future work. A targeted search on 13 December 2026 found no later solution. Priority remains uncertain.
+
+\href{https://doi.org/10.1111/1467-937X.00075}{James A. Mirrlees (1999), \emph{The Theory of Moral Hazard and Unobservable Behaviour, Part I}.} \emph{Review of Economic Studies} 66, 3--21. Related incentive logic under extreme outcomes. The finite-cap solution and rates above refer to the Marinovic--Varas model.
+\par}
+
+\end{document}

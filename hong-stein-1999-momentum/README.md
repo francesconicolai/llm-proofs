@@ -196,3 +196,4 @@ where $s > 0$ solves (7). Near $\theta$, $A_\phi(e^{i(\theta + t)}) = e - iQt + 
 
 - [`note.tex`](note.tex): Standalone LaTeX version of this note.
 - [`verify.py`](verify.py): Exact rational verification of the 79 Bernstein inequalities in Section 6 and the $j = 1, z = 6$ closed-form cutoff.
+- [`Verify.lean`](Verify.lean): Lean 4 machine-checked verification of the Jensen sum-of-squares induction, the $j = 1, z = 6$ moments and cutoff, and all 79 exact rational Bernstein inequalities in Section 6 (zero `sorry`, Lean 4 core only).

@@ -73,3 +73,4 @@ Since $F(1) = 0$ and $F'(k) < 0$ on the admissible interval:
 
 - [`note.tex`](note.tex): Standalone LaTeX version of this note.
 - [`verify.py`](verify.py): SymPy script verifying the reduction to $F(k)$, the SOC equivalence $w(k) < k$, the boundary match $F(k_*) = \eta_c$, and the algebraic identities in the Lemma.
+- [`Verify.lean`](Verify.lean): Lean 4 machine-checked verification of the core algebraic inequalities in the Lemma (zero `sorry`, Lean 4 core only).
