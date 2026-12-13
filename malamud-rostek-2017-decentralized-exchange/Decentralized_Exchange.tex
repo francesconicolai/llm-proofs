@@ -1,0 +1,428 @@
+% Self-contained source. Run pdflatex Decentralized_Exchange.tex twice.
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=25mm,top=26mm,bottom=25mm,headheight=15pt,headsep=10mm,footskip=13mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,xcolor,tikz,titlesec,fancyhdr,microtype}
+\definecolor{ink}{HTML}{182B42}
+\definecolor{sea}{HTML}{006C67}
+\definecolor{soft}{HTML}{EDF5F3}
+\definecolor{dimmed}{HTML}{475E72}
+\usepackage[colorlinks=true,linkcolor=sea,urlcolor=sea,pdfauthor={Research note},pdftitle={When two dealers are too many: finite demand and limiting prices in decentralized exchange}]{hyperref}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5.5pt plus 1pt minus 1pt}
+\setlength{\emergencystretch}{2em}
+\setlength{\abovedisplayskip}{7pt plus 1pt minus 2pt}
+\setlength{\belowdisplayskip}{7pt plus 1pt minus 2pt}
+\linespread{1.055}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\footnotesize\color{sea}\bfseries FINANCIAL MARKETS}
+\fancyhead[R]{\sffamily\footnotesize\color{dimmed}Decentralized exchange \quad / \quad Research note}
+\fancyfoot[L]{\sffamily\footnotesize\color{dimmed}Working draft \quad / \quad 13 December 2026}
+\fancyfoot[R]{\sffamily\small\bfseries\color{sea}\thepage}
+\renewcommand{\headrulewidth}{0.35pt}
+\titleformat{\section}{\sffamily\Large\bfseries\color{ink}}{\textcolor{sea}{\thesection}}{0.65em}{}
+\titlespacing*{\section}{0pt}{0pt}{7pt}
+\titleformat{\subsection}{\sffamily\large\bfseries\color{sea}}{}{0pt}{}
+\titlespacing*{\subsection}{0pt}{9pt}{3pt}
+\newcommand{\lead}[1]{\textcolor{sea}{\sffamily\bfseries #1}\enspace}
+\newcommand{\eqbox}[1]{\par\begingroup\setlength{\fboxsep}{9pt}\noindent\colorbox{soft}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{#1}}\par\endgroup}
+\newcommand{\R}{\mathbb R}
+\newcommand{\T}{^{\mathsf T}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\ran}{\operatorname{ran}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\Id}{\mathrm I}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\vone}{\mathbf 1}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\inv}{^{-1}}
+\newcommand{\bzero}{\mathbf 0}
+\newcommand{\st}{^{*}}
+\newcommand{\MR}{MR}
+\newcommand{\done}{\hfill\(\square\)}
+\begin{document}
+\color{ink}
+\raggedbottom
+{\sffamily\bfseries\fontsize{25}{29}\selectfont When two dealers are too many\par}
+{\sffamily\large\color{sea}Finite demand and limiting prices in decentralized exchange\par}
+\vspace{2pt}
+
+Two exchanges list the same risky asset. One trader on each exchange has no access to the other. Two dealers trade on both. Each exchange has three participants, as required in Malamud and Rostek (2017, henceforth \MR). Yet their price-impact equations have no finite positive semidefinite solution in this market. The contradiction holds for \emph{every} positive vector of risk aversions and every positive payoff variance.
+
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm,venue/.style={draw=sea,fill=soft,rounded corners=2pt,minimum width=2.1cm,minimum height=.74cm,font=\sffamily\bfseries},trader/.style={draw=dimmed!60,rounded corners=2pt,minimum height=.65cm,minimum width=1.85cm,font=\sffamily\small},edge/.style={line width=1pt,draw=sea!75}]
+\node[venue] (a) at (-2.75,0) {Venue A};
+\node[venue] (b) at (2.75,0) {Venue B};
+\node[trader] (la) at (-5.95,0) {Local A};
+\node[trader] (lb) at (5.95,0) {Local B};
+\node[trader] (d) at (0,.7) {Dealer 1};
+\node[trader] (e) at (0,-.7) {Dealer 2};
+\draw[edge] (la)--(a) (a)--(d) (a)--(e) (d)--(b) (e)--(b) (b)--(lb);
+\end{tikzpicture}
+\end{center}
+
+\subsection*{The contradiction in two inequalities}
+Write $S_1,S_2$ for the dealers' demand slopes, with the sign chosen so demand falls with price. The local traders contribute $D=\diag(d_A,d_B)\succ0$. These two scalar slopes are strictly positive even under the paper's pseudoinverse convention, since both locals hold a risky asset. Each dealer therefore faces strictly positive definite residual depth. Both dealer slopes must be positive definite as well.
+
+For dealer $i$, let $a_i>0$ denote risk aversion times payoff variance. By \MR's equations (12) and (15), with $j$ the other dealer,
+\[
+ S_i\inv=a_i\vone\vone\T+(S_j+D)\inv .
+\]
+Buying on A and selling on B creates the portfolio $u=(1,-1)\T$. Its terminal payoff vanishes. Hence $\vone\T u=0$, and adding the locals' positive depth strictly lowers inverse depth. Applying the equation to each dealer gives
+\eqbox{\vspace{-5pt}
+\begin{align*}
+ u\T S_1\inv u&=u\T(S_2+D)\inv u < u\T S_2\inv u,\\
+ u\T S_2\inv u&=u\T(S_1+D)\inv u < u\T S_1\inv u .
+\end{align*}\vspace{-8pt}}
+The same two numbers would each have to be smaller than the other. Economically, the dealer can shift orders between venues without bearing additional payoff risk. The other dealer and the locals together always supply more depth than the other dealer alone. No finite pair of schedules can satisfy both best responses.
+
+\subsection*{What follows}
+Theorem 1(iii) of \MR\ asserts generic existence. The example violates that assertion for a fixed admissible market structure. Below I give an exact existence test, prove uniqueness conditional on existence, and identify the market that determines limiting prices when demand slopes diverge. The results concern the published system of linear schedules. They leave open games with other strategy spaces or clearing rules.
+
+\newpage
+\section{The distinction between a fixed point and a limit}
+Let $m$ count venue-asset pairs. The columns of $E_i$ are the standard basis vectors for trader $i$'s accessible pairs. Write $A_i=\alpha_i V_{N(i)}\succeq0$ for the local risk matrix. With $S_i$ the positive magnitude of the slope and $\Lambda_i$ the residual price impact, the equations on pp.~3332--3334 of \MR\ become
+\begin{equation}\label{sys}
+ X_i=E_i S_i E_i\T,\qquad T=\sum_i X_i,\qquad
+ \Lambda_i=E_i\T(T-X_i)\inv E_i,\qquad S_i=(A_i+\Lambda_i)\inv .
+\end{equation}
+A \emph{regular solution} has finite $S_i\succ0$. Each coordinate is accessible to at least three traders, so every residual matrix $T-X_i$ is then positive definite. A separate result on page~\pageref{pseudo} covers the Moore--Penrose convention of \MR, footnote 13.
+
+The corresponding net order is $q_i=S_i(g_i-E_i\T p)$, where $g_i$ equals expected local payoffs less $A_i$ times the initial endowment. Market clearing gives $p=T\inv\sum_i E_i S_i g_i$. Once regular slopes are known, prices and trades are therefore pinned down.
+
+\subsection*{Where the existence proof breaks}
+On pp.~3351--3352 the authors perturb the covariance by $\eps\Id$ and construct decreasing price impacts as $\eps\downarrow0$. The limit exists, but the last step requires the limit to solve the unperturbed equations. The online appendix, proof of Proposition 6, also invokes continuity. Inversion need not extend continuously to a singular matrix using its pseudoinverse. The example on page 1 shows that this issue changes the existence conclusion.
+
+To measure the failure, set all risk aversions and the variance to one. For $\eps>0$ the solution is unique by the argument below. Symmetry therefore gives a common local slope $\ell_\eps$ and, for each dealer, a common slope $s_\eps$ on the unit spread direction $u/\sqrt 2$. Equation~\eqref{sys} on that direction reads
+\[
+ \frac1{s_\eps}=\eps+\frac1{s_\eps+\ell_\eps},
+ \qquad
+ s_\eps=\frac{\sqrt{\ell_\eps^2+4\ell_\eps/\eps}-\ell_\eps}{2}.
+\]
+The limiting market has four identical traders at one venue, as proved on pages~\pageref{limit}--\pageref{prices}. Its common scalar slope $x$ solves $1/x=1+1/(3x)$. Thus $\ell_\eps\to 2/3$ and $s_\eps\sim\sqrt{2/(3\eps)}$.
+
+\eqbox{\lead{An exact residual.} The limiting dealer impact on the spread is zero. Evaluating the dealer's slope at the limit with the pseudoinverse assigns zero depth to the spread. The locals alone then supply $2/3$ there, so the updated dealer impact is $3/2$. The limiting impact misses the fixed point by $3/2$ on a unit vector.}
+
+\subsection*{Scope of the correction}
+The article's footnote 21 discusses price equalization with two common traders. The price prediction survives here in the limit. It does not establish the existence of the finite schedules in Theorem 1. Conversely, the counterexample alone gives no reason to discard welfare comparisons made in markets that pass the existence test.
+
+\newpage
+\section{Which markets admit finite schedules?}
+For an underlying asset $k$, let $N_{ik}$ be the set of venues where trader $i$ can trade it. For a subset $B$ of the venues listing $k$, write
+\[
+ h_k(B)=\sum_i \bigl(|N_{ik}\cap B|-1\bigr)_+,\qquad (x)_+=\max\{x,0\}.
+\]
+A trader who can access $r\geq1$ venues in $B$ has $r-1$ independent ways to shift a position across them without changing the payoff. The sum counts these directions separately for each trader.
+
+\eqbox{\lead{Theorem 1.} Under the participation and payoff assumptions of \MR, a regular solution to~\eqref{sys} exists if and only if, for every asset $k$ and every subset $B$ with $|B|\geq2$,
+\[
+ \boxed{\displaystyle h_k(B)<2(|B|-1).}
+\]
+When it exists, the solution is globally unique. The test depends only on participation. It permits arbitrary positive risk aversions and any positive definite covariance matrix for the distinct underlying assets.}
+
+\subsection*{Why one needs to examine sets of venues}
+Suppose each dealer has access to two venues and each local trader to just one. Draw a link between the two venues of every dealer. The count $h_k(B)$ is then the number of links internal to $B$, including parallel links. Local traders can ensure the three-trader minimum, but do not affect this count.
+
+\begin{center}
+\begin{tabular}{@{}lccc@{}}
+\toprule
+Dealer network & $h_k(B)$ for all venues & $2(|B|-1)$ & Regular solution\\
+\midrule
+Two venues, one dealer & 1 & 2 & Yes\\
+Two venues, two dealers & 2 & 2 & No\\
+Triangle, one dealer per pair & 3 & 4 & Yes\\
+Four venues, one dealer per pair & 6 & 6 & No\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The last two rows have the same pairwise overlap. In the four-venue market, every proper subset with at least two venues passes the test. Collectively, the six dealers exhaust the bound on a three-dimensional space of spreads. A test based only on the number of dealers shared by each pair misses this failure.
+
+\subsection*{A more general formulation}
+Allow arbitrary positive semidefinite $A_i$, retaining coordinate access and the participation minimum. Define $K_i=E_i\ker A_i$ and, for each subspace $W\subseteq\R^m$, let
+\begin{equation}\label{def}
+ f(W)=\sum_i\dim(W\cap K_i)-2\dim W .
+\end{equation}
+\lead{Theorem 2.} A regular solution exists exactly when $f(W)<0$ for every nonzero $W$. There is at most one regular solution. From any positive definite starting tuple, simultaneous slope updates converge to it whenever it exists.
+
+The next three pages prove both theorems. The four-trader example attains the bound exactly and explains why the inequality must be strict.
+
+\newpage
+\section{Proof of the subspace criterion}
+\subsection*{A bound on each trader's share of depth}
+All matrix inequalities use the positive semidefinite order. At a regular solution let $R_i=T-X_i$, $P=T\inv$ and $B_i=P^{1/2}X_iP^{1/2}$. Then
+\begin{equation}\label{half}
+ \sum_i B_i=\Id,\qquad 0\preceq B_i\preceq\tfrac12\Id,\qquad
+ B_i P^{1/2}z=\tfrac12 P^{1/2}z\quad(z\in K_i).
+\end{equation}
+Indeed, $S_i\inv\succeq E_i\T R_i\inv E_i$. Thus $R_i^{-1/2}E_i S_i^{1/2}$ has operator norm at most one. Multiplying this matrix by its transpose gives $X_i\preceq R_i$, hence $2X_i\preceq T$. For $z=E_i x$ with $A_i x=0$,
+\[
+ S_i\inv x=E_i\T R_i\inv z,\qquad X_iR_i\inv z=z,\qquad TR_i\inv z=2z.
+\]
+It follows that $X_iPz=z/2$, proving the last identity in~\eqref{half}. Thus each trader supplies at most half of normalized depth. The share is exactly half on each of that trader's zero-risk directions.
+
+\subsection*{A dimension bound from participation}
+For every subspace $U$ of dimension $r$,
+\begin{equation}\label{pivot}
+ \sum_i \dim(E_i\T U)\ \geq\ 3r.
+\end{equation}
+Choose $r$ linearly independent rows of a basis matrix for $U$. Each trader's projection retains at least as much rank as the number of selected rows it contains. Each selected row occurs at least three times in the sum. This argument also works after any common invertible change of variables applied to $U$.
+
+\subsection*{Necessity, including the equality case}
+For $W$ of dimension $r>0$, compress each $B_i$ to $L=P^{1/2}W$ by orthogonal projection. Write $d_i=\dim(W\cap K_i)$. The compression has at least $d_i$ eigenvalues equal to $1/2$ by~\eqref{half}, and all its eigenvalues are nonnegative. Summing traces gives
+\[
+ r=\sum_i \tr(B_i|_L)\ \geq\ \tfrac12\sum_i d_i ,
+\]
+where the restriction symbol in a trace denotes compression. If equality holds, every compression has rank exactly $d_i$. Since $S_i\succ0$, the rank of that compression is the rank of $E_i\T P^{1/2}$ on $L$, namely $\dim(E_i\T PW)$. Equation~\eqref{pivot} with $U=PW$ would give
+\[
+ 2r=\sum_i d_i=\sum_i \dim(E_i\T PW)\ \geq\ 3r .
+\]
+This is impossible. Consequently $f(W)<0$ for every nonzero $W$.\done
+
+\newpage
+\section{Existence, uniqueness and iteration}
+Write $G_A(S)$ for the simultaneous update of slopes in~\eqref{sys}. This map is increasing in $S$ and decreasing in $A$ by the order reversal of inversion. For $0<\eps\leq1$ replace $A_i$ by $A_i+\eps H_i$, with fixed $H_i\succ0$. Choose $a>0$ with $A_i+H_i\preceq a\Id$ for every $i$. Starting all slopes at $b\Id$, $b=1/(2a)$, gives $R_i\succeq 2b\Id$, hence $G_{A+\eps H}(b\Id)_i\succeq b\Id$. Iteration increases and is bounded by $(\eps H_i)\inv$. Continuity away from singular matrices gives a regular solution $S^\eps$.
+
+\subsection*{Sufficiency}
+Suppose $\lambda_\eps=\|T^\eps\|$ is unbounded as $\eps\downarrow0$. Pass to a subsequence along which $\lambda_\eps\to\infty$ and $X_i^\eps/\lambda_\eps\to Y_i$ for every $i$. Put $Y=\sum_iY_i$ and $W=\ran Y$. Then $\|Y\|=1$ and $0\preceq 2Y_i\preceq Y$ by~\eqref{half}. Moreover, $\ran Y_i\subseteq K_i$ because
+\[
+ (S_i^\eps)^{1/2} A_i(S_i^\eps)^{1/2}\preceq\Id
+ \quad\Longrightarrow\quad
+ A_i^{1/2} S_i^\eps A_i^{1/2}\preceq\Id.
+\]
+Divide by $\lambda_\eps$ and take limits. On $W$, normalize the $Y_i$ by $Y^{-1/2}$ on both sides. These matrices sum to the identity and have eigenvalues at most $1/2$. Thus
+\[
+ 2\dim W\leq\sum_i\rank Y_i\leq\sum_i\dim(W\cap K_i),
+\]
+contradicting strict negativity. The slopes are bounded above and bounded below by $b\Id$. Any convergent subsequence as $\eps\downarrow0$ gives a regular fixed point.
+
+\subsection*{Uniqueness}
+Suppose $S,\widehat S$ are different regular solutions. Interchange them if necessary so the smallest $c$ with $\widehat S_i\preceq cS_i$ for all $i$ exceeds one. Set $D_i=cS_i-\widehat S_i$, $D=\sum_i E_iD_iE_i\T$, and $W=\sum_i E_i S_i\ker D_i$. At least one $D_i$ is singular, so $W\ne0$. The proof tracks the directions on which the tightest scalar bound is attained. We will show that every such direction must carry zero payoff risk, and that their span violates the dimension bound.
+
+For $v\in\ker D_i$, put $x=S_i v$ and $z=E_i x$. The matrix
+\[
+ \widehat S_i\inv-c^{-1}S_i\inv
+ =(1-c^{-1})A_i+E_i\T\bigl(\widehat R_i\inv-(cR_i)\inv\bigr)E_i
+\]
+annihilates $x$. Both terms are positive semidefinite. Thus $A_i x=0$ and $(cR_i-\widehat R_i)R_i\inv z=0$. Since $E_i\T R_i\inv z=v$ and $D_iv=0$, adding back trader $i$ gives $DR_i\inv z=0$. As on page 4, $R_i\inv z=2Pz$. Therefore $DPW=0$, so $E_j\T PW\subseteq\ker D_j$ for every $j$. For each $j$ we have $E_j S_j\ker D_j\subseteq W\cap K_j$, since the preceding argument gives $A_j S_j v=0$ for every $v\in\ker D_j$. Consequently
+\[
+ 3\dim W\leq\sum_j\dim\ker D_j\leq\sum_j\dim(W\cap K_j)<2\dim W,
+\]
+using~\eqref{pivot}, injectivity of $E_jS_j$, and necessity. This contradiction proves uniqueness.\done
+
+\newpage
+\section{From subspaces to observable participation}
+\subsection*{Convergence of the iteration}
+If $S$ is a regular solution, any positive definite starting tuple lies between $tS$ and $cS$ for some $0<t<1<c$. Direct substitution gives $G_A(tS)\succeq tS$ and $G_A(cS)\preceq cS$. The two bounding iterations converge monotonically to regular solutions by continuity on this interval. Uniqueness identifies their limits. The original iteration converges to their common limit. This proves Theorem~2.
+
+\subsection*{Reduction to one asset}
+In \MR, positive definiteness of the fundamental covariance implies that $K_i$ is a direct sum across assets. Its component for asset $k$ consists of vectors supported on $N_{ik}$ with sum zero. For $B$ a set of venues for $k$, denote the space of zero-sum vectors supported on $B$ by $H_B$. Then $f(H_B)=h_k(B)-2(|B|-1)$, proving the necessity of Theorem 1.
+
+For the converse, it suffices to consider subspaces of the direct sum of the asset-specific zero-sum spaces. Intersecting any $W$ with that sum preserves every $W\cap K_i$ and can only increase $f$. For two groups of assets, let $U$ be the projection of $W$ onto the first group and $V$ its intersection with the second. Rank-nullity gives
+\[
+ \dim W=\dim U+\dim V,\quad
+ \dim(W\cap K_i)\leq\dim(U\cap K_{i,1})+\dim(V\cap K_{i,2}).
+\]
+Here $K_{i,1},K_{i,2}$ are the respective components. Iteration reduces the bound on $f$ to the sum of the corresponding one-asset bounds, preserving total dimension.
+
+\subsection*{One asset and a partition of its venues}
+Take $W\subseteq\vone^\perp$ in $\R^n$. Choose a full row rank matrix $Q$ with $\ker Q=W$. Its $r=n-\dim W$ rows span a space containing $\vone\T$, so every column is nonzero. Choose $r$ independent columns and perform row operations to make them an identity matrix. Group the columns by their last nonzero row, producing $r$ nonempty blocks $\mathcal B$.
+
+For any trader's venue set $N_i$, the rank of $Q_{N_i}$ is at least the number of blocks met by $N_i$. One column per block is independent by triangularity. Therefore
+\[
+ \dim(W\cap K_i)=|N_i|-\rank Q_{N_i}
+ \ \leq\ \sum_{B\in\mathcal B}(|N_i\cap B|-1)_+ .
+\]
+Because $\sum_B(|B|-1)=\dim W$, the direct sum of the $H_B$ has the same dimension as $W$ and weakly larger $f$. If $W\ne0$, some block has at least two venues. The strict subset inequalities give $f(W)<0$, as required.\done
+
+The construction also shows that for every $W$ inside the asset-specific zero-sum spaces, some collection of partitions, one per asset, achieves weakly larger $f$ in exactly the same dimension. This fact identifies the limiting market below.
+
+\newpage
+\section{What if every singular inverse is a pseudoinverse?}\label{pseudo}
+\MR's footnote 13 specifies the Moore--Penrose inverse for singular local matrices. Consider the broad reading in which every inverse in~\eqref{sys} is a Moore--Penrose inverse, denoted by a superscript $+$. We consider positive semidefinite solutions throughout. The four-trader proof works directly since its dealer residual matrices must be invertible. The following observation covers all participation patterns in \MR.
+
+\eqbox{\lead{Proposition 1.} For each asset, first combine copies with exactly the same set of participants. Apply Theorem 1 to these combined coordinates. A positive semidefinite solution to the pseudoinverse equations exists if and only if this test passes. If it exists, its matrix tuple is unique.}
+
+\subsection*{Why only identical participant sets can be combined this way}
+Let $D=\ker T$. For positive semidefinite matrices, the kernel of a sum is the intersection of the kernels. If $x\in\ker S_i$, then $A_i x=0$ and $E_i x\in\ker(T-X_i)$, since $\ker M^+=\ker M$ for symmetric $M$. Also $X_iE_i x=0$. Conversely, $z\in D$ implies $E_i\T z\in\ker S_i$. It follows that
+\[
+ E_i\ker S_i=D\cap\ran E_i,\qquad E_i E_i\T D\subseteq D .
+\]
+The diagonal coordinate projections $E_iE_i\T$ commute. Taking products of them and their complements decomposes $D$ by groups of coordinates with identical participant sets. Within any such group, $D$ is contained in the space of vectors summing to zero separately for each asset, by positive definiteness of the underlying covariance.
+
+Restrict to $D^\perp$ and the corresponding local complements. In orthonormal bases chosen separately in each group, access is still by coordinate. The restricted slopes are positive definite and residual depths are invertible by threefold participation. Thus the restricted system is regular. If any nonzero part of the group's zero-sum space survived on this complement, at least three traders would share that zero-risk direction. This violates Theorem 2 on its one-dimensional span. Hence $D$ is exactly the sum of the indicated within-group zero-sum spaces.
+
+\subsection*{Construction and interpretation}
+The remaining coordinates are normalized sums of copies, one per asset and participant set. Passing from normalized sums to total quantities is an invertible rescaling with the dual change in prices. Explicitly, for an invertible coordinate map $C$ with compatible local maps $C_i$, slopes transform as $C_i S_i C_i\T$, and risk and impact matrices by congruence with $C_i\inv$. This preserves~\eqref{sys}. Solve the combined market and extend by zeros on $D$ in the orthonormal representation. This gives the unique pseudoinverse tuple and proves the proposition.\done
+
+This is an algebraic classification. With a nontrivial kernel, clearing alone does not determine prices in that kernel. The limit of small positive risks, studied next, can combine venues even when their participant sets differ.
+
+\newpage
+\section{Which venues share a price in the limit?}\label{limit}
+Set $A_i^\eps=A_i+\eps H_i$ for fixed positive definite $H_i$. The perturbation in \MR\ corresponds to $H_i=\alpha_i\Id$. Each $\eps>0$ gives a unique regular solution. We now characterize the limit for the original payoff structure, including markets that fail Theorem 1.
+
+For every asset $k$, partition the venues listing it into blocks $\mathcal B_k$. Choose the \emph{coarsest} partition maximizing
+\begin{equation}\label{score}
+ \sum_{B\in\mathcal B_k}\bigl[h_k(B)-2(|B|-1)\bigr].
+\end{equation}
+Singletons contribute zero. Replace each block by one venue for that asset, with the union of its traders. A trader with access to multiple copies in a block submits one total quantity there. All of the trader's accessible prices still enter the schedule jointly.
+
+\eqbox{\lead{Theorem 3.} A unique coarsest maximizing partition exists for each asset. The combined market passes Theorem 1. Its unique regular solution gives the limiting price impacts, prices and trader-level block totals as $\eps\downarrow0$, independently of the choice of $H_i$. A common price in the combined market is repeated at each original venue in its block.}
+
+For example, if every asset-venue pair has a trader who accesses only that pair, varying these traders' endowments spans the entire vector of combined demand intercepts. Aggregate depth in the combined market is invertible. Thus distinct blocks then have distinct prices for generic endowments.
+
+In general, the assertion concerns equality forced by this combination. Particular endowments or other restrictions can produce additional price equalities. No assertion about individual orders within a combined block is needed.
+
+\subsection*{Step 1. Identify a candidate subspace}
+Decreasing $\eps$ increases $S_i^\eps$ by monotonicity and iteration. Consequently $P_\eps=(T^\eps)\inv$ and $\Lambda_i^\eps$ decrease to positive semidefinite limits $P_0$ and $\Lambda_i^0$. Put $W=\ker P_0$. By~\eqref{half},
+\begin{equation}\label{sand}
+ P_\eps\preceq (T^\eps-X_i^\eps)\inv\preceq 2P_\eps .
+\end{equation}
+Let $C$ aggregate venue quantities by underlying asset. For the fundamental covariance $\Sigma\succ0$, $A_i=\alpha_i E_i\T C\T\Sigma C E_i$. Thus $C T^\eps C\T$ is bounded, since each $\alpha_i\Sigma^{1/2}C X_i^\eps C\T\Sigma^{1/2}\preceq\Id$. For $w\in W$ and any $v$,
+\[
+ |v\T Cw|^2\leq (v\T CT^\eps C\T v)(w\T P_\eps w)\longrightarrow0.
+\]
+So $W\subseteq\ker C$. With $W_i=W\cap\ran E_i=W\cap K_i$, the sandwich gives
+\[
+ \ker(A_i+\Lambda_i^0)=\ker\Lambda_i^0=E_i\T W_i .
+\]
+The directions in $W$ are precisely those with vanishing aggregate inverse depth. We next show how to identify $W$ from access alone.
+
+\newpage
+\section{The largest maximizing subspace}
+\subsection*{Step 2. Pass to the complementary market}
+We use a simple inverse-limit identity. If $M_\eps\succ0$ decreases to $M_0\succeq0$, then for $y\perp\ker M_0$,
+\begin{equation}\label{variational}
+ y\T M_\eps\inv y=\sup_x(2y\T x-x\T M_\eps x)\ \uparrow\ y\T M_0^+y .
+\end{equation}
+The upper bound follows by replacing $M_\eps$ by $M_0$, and testing $x=M_0^+y$ gives the reverse limit. In finite dimensions convergence of these quadratic forms yields convergence of the compressed matrices by polarization.
+
+Let $Q$ have orthonormal rows spanning $W^\perp$. Choose $U_i$ with orthonormal columns spanning $(E_i\T W_i)^\perp$. The maps $F_i=QE_iU_i$ are injective and $QE_i=F_i U_i\T$. Define
+\[
+ L_i=U_i\T(A_i+\Lambda_i^0)U_i,\qquad
+ Z_i=F_i L_i\inv F_i\T,\qquad Z=\sum_i Z_i .
+\]
+Applying~\eqref{variational} to $(S_i^\eps)\inv$, $P_\eps$ and $(T^\eps-X_i^\eps)\inv$ gives $QX_i^\eps Q\T\to Z_i$, $Z=(QP_0 Q\T)\inv$, and
+\begin{equation}\label{quot}
+ L_i=U_i\T A_i U_i+F_i\T (Z-Z_i)\inv F_i .
+\end{equation}
+Indeed the limiting residual inverse has kernel $W$ by~\eqref{sand}, and its restriction is the inverse of $Z-Z_i$. Equation~\eqref{quot} is a regular system on the complementary space.
+
+It is useful to make the residual step explicit. If $D_i^0=\lim_{\eps\downarrow0}(T^\eps-X_i^\eps)\inv$, then $D_i^0=Q\T(Z-Z_i)\inv Q$. In particular,
+\[
+ U_i\T\Lambda_i^0 U_i
+ =U_i\T E_i\T D_i^0 E_i U_i
+ =F_i\T(Z-Z_i)\inv F_i.
+\]
+No inverse has been interchanged with a limit on a disappearing direction.
+
+\subsection*{Step 3. Enlarging $W$ strictly lowers the score}
+The necessity proof on page 4 also applies to injective $F_i$ in place of $E_i$ provided $\sum_i\dim(F_i\T L)\geq3\dim L$ for each subspace $L$ of the new price space. This follows from~\eqref{pivot} applied to $Q\T L$, because $E_i\T Q\T L$ is orthogonal to $E_i\T W_i$. The zero-risk subspaces in~\eqref{quot} are $QK_i$.
+
+For any $V\supsetneq W$, $QV\cap QK_i=Q(V\cap K_i)$, since one can adjust representatives by vectors in $W$. Thus applying necessity to $QV$ gives
+\[
+ f(V)-f(W)=\sum_i\dim(QV\cap QK_i)-2\dim QV<0 .
+\]
+To show that $W$ maximizes $f$ globally we must also rule out a gain from shrinking $W$. This is where the distinction between a diverging slope and a zero pseudoinverse matters.
+
+\newpage
+\section{From limiting depth to prices and holdings}\label{prices}
+\subsection*{Step 4. Shrinking $W$ cannot raise the score}
+For $V\subseteq W$ put $V_i=V\cap K_i$. Write $J_\eps=P_\eps^{1/2}$ and take $L_\eps=J_\eps W\cap(J_\eps V)^\perp$, of dimension $\dim W-\dim V$. For unit $y=J_\eps w$ with $w\in W$,
+\[
+ \|J_\eps y\|^2=w\T(P_\eps-P_0)^2w\leq\|P_\eps-P_0\|\, w\T P_\eps w=o(1).
+\]
+If also $y\perp J_\eps W_i$, the vector $E_i\T J_\eps y$ is orthogonal to $E_i\T W_i$. The compression of $S_i^\eps$ there is bounded by~\eqref{variational}. Hence $y\T B_i^\eps y=o(1)$ uniformly on those unit vectors, where $B_i^\eps=J_\eps X_i^\eps J_\eps$.
+
+Inside $L_\eps$, orthogonality to $J_\eps W_i$ imposes at most $\dim W_i-\dim V_i$ extra conditions. Bound the trace on the remaining directions by $1/2$ per dimension using~\eqref{half}. Summing and taking limits gives
+\[
+ \dim W-\dim V\leq\tfrac12\sum_i(\dim W_i-\dim V_i).
+\]
+Thus $f(V)\leq f(W)$. For arbitrary $V$, the dimension formula gives $f(V)+f(W)\leq f(V\cap W)+f(V+W)$. Step 3 now gives strict inequality $f(V)<f(W)$ if $V\not\subseteq W$. Therefore $W$ contains every maximizer and is itself a maximizer.
+
+By page 6 there is a partition subspace of the same dimension with weakly larger score. It must equal $W$. Inclusion of these subspaces is exactly coarsening of partitions, so~\eqref{score} gives the claimed blocks. Let $B$ sum quantities within blocks and $B_i'$ do the same on trader $i$'s accessible copies. Their kernels are $W$ and $E_i\T W_i$, respectively. The induced maps on the complementary spaces are invertible and satisfy $BE_i=E_i'B_i'$, where $E_i'$ is the combined market's coordinate embedding. Thus~\eqref{quot} is the combined system in different bases. In particular $\Lambda_i^0=(B_i')\T\Lambda_i' B_i'$ for combined impact $\Lambda_i'$.
+
+\subsection*{Step 5. Market clearing}
+Let $g_i=d_i-A_i q_i^0$ be the original intercept before multiplication by the slope, using $d_i$ here for the local mean vector. It annihilates $E_i\T W_i$. Put $M_i^\eps=A_i^\eps+\Lambda_i^\eps$. Clearing and the schedules are the optimality conditions for minimizing
+\[
+ \sum_i \left(\tfrac12 q_i\T M_i^\eps q_i-(g_i^\eps)\T q_i\right)
+ \quad\text{subject to}\quad \sum_i E_i q_i=0,\qquad g_i^\eps=g_i+O(\eps).
+\]
+The multiplier is the price vector. Each feasible combined trade lifts to a feasible original trade. Any lift leaves a clearing error in $W$, which traders can cancel since $\sum_i W_i=W$ (otherwise their sum would have strictly higher score). The limiting objective is strictly convex in combined trades. Write $q$ for the stacked trades and $\Delta_\eps$ for the block diagonal matrix of $M_i^\eps-M_i^0$. Monotonicity gives $\Delta_\eps\succeq c\eps\Id$ for some $c>0$, and $\Delta_\eps\to0$.
+
+At any $q$, the perturbed objective is bounded below by the limiting objective plus $\tfrac14 q\T\Delta_\eps q-O(\eps)$, by completing the square. At a fixed feasible lift of the limiting optimum it converges to the limiting minimum. Hence the minimizing block totals converge by strict quadratic convexity, and $(q^\eps)\T\Delta_\eps q^\eps\to0$. Thus $\Delta_\eps q^\eps\to0$. In $E_i\T p^\eps=g_i^\eps-M_i^\eps q_i^\eps$, the right side converges to the combined first-order condition repeated across each trader's copies. All coordinates are covered, proving price convergence and Theorem 3.\done
+
+\newpage
+\section{A triangle with persistent price differences}
+An earlier working paper by Malamud and Rostek (9 April 2015, Definition 1 and Theorem 3) combines exchanges linked by two paths using disjoint sets of traders. The following market satisfies that path condition. Its prices differ even in the limit of vanishing perturbations. The path result is from the earlier draft and is distinct from the 2017 article's statement about two traders who both directly access the same pair.
+
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm,venue/.style={draw=sea,fill=soft,rounded corners=2pt,minimum width=1.25cm,minimum height=.55cm,font=\sffamily\bfseries},edge/.style={line width=1.1pt,draw=sea!75},lab/.style={fill=white,inner sep=2.5pt,font=\sffamily\footnotesize}]
+\node[venue] (a) at (-2.8,0) {A};
+\node[venue] (b) at (2.8,0) {B};
+\node[venue] (c) at (0,1.55) {C};
+\draw[edge] (a)--node[lab]{Dealer AB}(b) (a)--node[lab,sloped]{Dealer AC}(c) (c)--node[lab,sloped]{Dealer BC}(b);
+\draw[edge] (a)--(-4.25,0) node[lab,left]{Local A};
+\draw[edge] (b)--(4.25,0) node[lab,right]{Local B};
+\draw[edge] (c)--(0,2.16) node[lab,above]{Local C};
+\end{tikzpicture}
+\end{center}
+
+There is one asset of variance one, one dealer per edge and one local trader per venue. Give each local risk aversion $5/7$ and each dealer risk aversion $4/13$. The following values solve the entire system exactly.
+\[
+ S_{\rm local}=1,\qquad
+ S_{\rm dealer}=\begin{pmatrix}2&-1\\-1&2\end{pmatrix},\qquad
+ T=6\Id-\vone\vone\T,\qquad P=T\inv=\tfrac16\Id+\tfrac1{18}\vone\vone\T .
+\]
+For a local, the corresponding diagonal entry of $P$ is $2/9$. Removing that local gives impact $(2/9)/(1-2/9)=2/7$, so $A_i+\Lambda_i=1$. For a dealer the principal block of the inverse residual depth, obtained by subtracting that dealer's lifted slope from $T$ before inversion, is
+\[
+ \Lambda_{\rm dealer}=\frac1{39}\begin{pmatrix}14&1\\1&14\end{pmatrix}.
+ \quad\text{Indeed}\quad
+ \Lambda_{\rm dealer}+\frac4{13}\vone\vone\T
+ =\frac13\begin{pmatrix}2&1\\1&2\end{pmatrix}=S_{\rm dealer}\inv .
+\]
+Give local A one unit of the asset and every other trader zero. With common mean payoff $\mu$, summing the lifted demands and imposing clearing gives $p=\mu\vone-(5/7)P e_A$. Therefore
+\eqbox{\vspace{-4pt}\[
+ p_A-p_B=p_A-p_C=-\frac5{42},\qquad p_B=p_C .
+\]\vspace{-8pt}}
+The price difference persists on an open set of endowments. Anyone trading between A and B incurs positive price impact on the spread. The route through C involves two separately optimizing dealers. Their joint presence does not provide the same depth as a second dealer trading A and B directly.
+
+\subsection*{Same venue sizes and pairwise overlaps, different predictions}
+Take four venues and six dealers, one per pair. Each venue has three traders and every pair shares one. The six links attain the bound, so~\eqref{score} combines all four venues. Now replace the six dealers with one dealer covering all four venues and two distinct locals per venue. Every venue still has three traders, and every pair still shares one. Yet $h(B)=|B|-1$ for every nonempty $B$, so the market has a unique regular solution. The local endowments can move prices independently. The identity of the traders who provide the links matters even after controlling for the entire matrix of pairwise overlaps.
+
+\newpage
+\section{Checks and relationship to earlier work}
+\subsection*{What the numerical checks measure}
+The accompanying Python file verifies the three-venue example with rational matrix arithmetic, checks the limiting pseudoinverse residual on page 2, and enumerates the subset tests and maximizing partitions in small markets. It also solves the perturbed model. In the symmetric four-trader economy, let $b_\eps$ be a dealer's slope on the common direction. With $s_\eps$ from page 2, the other equations reduce to
+\[
+ \frac{1}{b_\eps}=2+\eps+\frac{1}{b_\eps+\ell_\eps},\qquad
+ \frac{1}{\ell_\eps}=1+\eps+\frac{h_\eps}{1-\ell_\eps h_\eps}.
+\]
+Here $h_\eps=\tfrac12(2b_\eps+\ell_\eps)^{-1}+\tfrac12(2s_\eps+\ell_\eps)^{-1}$ is the diagonal entry of $T^{-1}$. Removing one local gives the last equality by a rank-one inverse update. The script solves these equations and checks the resulting matrices against the original system.
+
+\begin{center}\small
+\begin{tabular}{@{}rrrrr@{}}
+\toprule
+$\eps$ & Local slope & Dealer spread slope & Spread impact & Max. residual\\
+\midrule
+$10^{-2}$ & 0.632394 & 7.642 & 0.120849 & $<10^{-12}$\\
+$10^{-4}$ & 0.663706 & 81.137 & 0.012225 & $<10^{-12}$\\
+$10^{-6}$ & 0.666376 & 815.985 & 0.001225 & $<10^{-11}$\\
+$10^{-8}$ & 0.666638 & 8164.455 & 0.000122 & $<10^{-10}$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Residuals are maximum operator norms of $S_i^{-1}-A_i^\eps-\Lambda_i^\eps$ before rounding. In a separate two-asset example with correlated payoffs, the largest price error relative to the combined market is below $0.0006$ at $\eps=10^{-6}$ under both perturbations tested.
+
+\subsection*{Scope and sources}
+\textbf{Malamud, S., and M. Rostek (2017).} \href{https://doi.org/10.1257/aer.20140759}{Decentralized Exchange}. \emph{American Economic Review} 107(11), 3320--3362. The relevant statements are the participation assumptions on pp.~3325--3326, equations (12)--(15), footnotes 13, 18 and 21, and the proof of Theorem 1(iii) on pp.~3351--3352. See also the \href{https://www.aeaweb.org/content/file?id=5655}{online appendix}, part C, proof of Proposition 6. Footnote 18 asks whether equilibrium is globally unique. Theorems 1 and 2 here resolve uniqueness for regular solutions. Proposition 1 covers the literal pseudoinverse matrix system.
+
+\textbf{Malamud, S., and M. Rostek (2015).} \href{https://users.ssc.wisc.edu/~rostek/DE_042015.pdf}{Decentralized Exchange}, draft dated 9 April, Definition 1, Theorem 3 and Corollary 1. The article also cites a separate unpublished 2016 manuscript. I could not verify its full contents and make no attribution to it beyond the published article's description.
+
+\textbf{Anthropelos, M., and C. Kardaras (2024).} \href{https://doi.org/10.1016/j.jet.2023.105774}{Price impact under heterogeneous beliefs and restricted participation}. \emph{Journal of Economic Theory} 215, 105774. See also the \href{https://eprints.lse.ac.uk/121058/1/RestrictedParticipation.pdf}{open manuscript}, Section 1.5. Their positive definite local risk case already gives uniqueness and iterative convergence. The extension here treats simultaneous zero-risk directions at multiple traders.
+
+\smallskip
+{\small\color{dimmed}This working note reports a proposed correction and extension. It has not undergone external peer review. A search of accessible sources did not establish priority.}
+\end{document}
