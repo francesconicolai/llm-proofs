@@ -1,0 +1,346 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,geometry,microtype,fancyhdr,xcolor,hyperref}
+\geometry{left=25mm,right=25mm,top=24mm,bottom=23mm,headheight=15pt,headsep=12pt}
+\definecolor{ink}{HTML}{122D43}
+\definecolor{sea}{HTML}{006E68}
+\definecolor{muted}{HTML}{475C69}
+\definecolor{pale}{HTML}{E9F4F2}
+\hypersetup{colorlinks=true,linkcolor=sea,urlcolor=sea,pdftitle={When swaption triangles miss arbitrage},pdfauthor={Research note}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\bfseries\color{sea}FIXED INCOME \quad / \quad MODEL VALIDATION}
+\fancyhead[R]{\small\sffamily\color{muted}13 DECEMBER 2026}
+\fancyfoot[L]{\small\sffamily\color{muted}Joint consistency of physical swaptions}
+\fancyfoot[R]{\small\sffamily\color{sea}\thepage}
+\renewcommand{\headrulewidth}{0.35pt}
+\renewcommand{\footrulewidth}{0.3pt}
+\setlength{\parskip}{5pt}
+\setlength{\parindent}{0pt}
+\renewcommand{\arraystretch}{1.17}
+\newcommand{\sect}[2]{\pdfbookmark[1]{#2}{pg#1}{\sffamily\bfseries\color{sea}\small #1\par}\vspace{2pt}{\LARGE\bfseries #2\par}\vspace{5pt}}
+\newcommand{\sub}[1]{\par\vspace{4pt}{\large\bfseries\color{ink}#1\par}}
+\newcommand{\note}[1]{\par\medskip\begingroup\setlength{\fboxsep}{9pt}\noindent\colorbox{pale}{\parbox{\dimexpr\linewidth-18pt}{#1}}\par\endgroup\medskip}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\pos}[1]{\left(#1\right)^+}
+\newcommand{\varp}{\mathop{\rm Var}\nolimits^+}
+\newcommand{\bp}{\mathrm{bp}}
+\newcommand{\go}[2]{\href{#1}{\textsf{#2}}}
+\newcommand{\D}{\displaystyle}
+\raggedbottom
+\begin{document}
+\color{ink}
+\pdfbookmark[1]{A counterexample at the money}{first}
+{\sffamily\bfseries\color{sea}RESEARCH NOTE \quad / \quad SWAPTION PRICING\par}
+\vspace{6pt}
+{\fontsize{26}{30}\selectfont\bfseries When swaption triangles\\ miss arbitrage\par}
+\vspace{4pt}
+{\large A counterexample, a sharp three-smile test and a finite-panel repair\par}
+\medskip
+
+Cousin, Deleplace and Misko (2022, Proposition 1) give an if-and-only-if test for the absence of static arbitrage in a European swaption cube [1]. The sufficiency claim fails. A cube can pass the test for every strike and maturity split while a portfolio of three physical options generates a positive initial credit with exactly offsetting subsequent swap cash flows.
+
+\note{\textbf{The missing hedge.} A payer option on the front part of a swap can be covered by a payer on the whole swap and a \emph{receiver} on the back part. Testing only the cost of assembling the whole from two payers misses the cost of taking it apart.}
+
+\sub{An at-the-money counterexample}
+Take dates 1, 2 and 3 years, annual unit accruals and discount factors $D_j=1.04^{-j}$. All three forward swap rates are 4\%. Set the strike to 4\%. The table uses Black prices, USD 100 million of notional on each leg, and \emph{total} log standard deviations $v=\sigma\sqrt{T}$.
+
+\begin{center}
+\begin{tabular}{@{}llcr@{}}
+\toprule
+Position & Underlying swap & $v$ & Initial cash (USD)\\
+\midrule
+Sell front payer $X$ & Years 1 to 2 & 40\% & $+586{,}240.45$\\
+Buy long payer $Z$ & Years 1 to 3 & 10\% & $-289{,}280.58$\\
+Buy back receiver $P_Y$ & Years 2 to 3 & 10\% & $-141{,}804.21$\\
+\midrule
+\textbf{Net, using full precision} &&& $\mathbf{+155{,}155.67}$\\
+\bottomrule
+\end{tabular}
+\end{center}
+The first two options expire at year 1. If the short is exercised, use the long payer to cover the first period and the back receiver to cancel the remaining period. Otherwise let both rights lapse. Page 2 states the exercise conventions. Page 4 gives a same-expiry price dominance violation independent of cross-expiry exercise timing.
+
+\sub{What the finding changes}
+The proposed test cannot guarantee joint consistency. The individual Black prices, the one-direction triangle and the paper's separate strike-shape checks remain useful. The examples are synthetic. Page 9 reproduces the failure with a standard QuantLib interpolation. Six input quotes come from one model. The interpolated price exceeds its highest feasible value by USD 99,901.36. This gives no evidence of mispricing in live markets.
+
+\newpage
+\sect{01}{The missing inequality}
+Fix $s<m<e$. Write $X(K),Y(K),Z(K)$ for time-zero payer swaption premiums per unit notional on $[s,m]$, $[m,e]$ and $[s,e]$. A payer has the right to pay fixed and receive floating. $P_X,P_Y,P_Z$ denote the corresponding receiver premiums. Use identical payment conventions, a common discounting agreement and schedules that concatenate exactly.
+
+\sub{The logical gap}
+Proposition 1 in [1] requires nonnegativity, convexity and monotonicity in strike, and the condition
+\[
+             Z(K)\le X(K)+Y(K). \tag{1}
+\]
+It also states the receiver version. Under payer-receiver parity, $X-P_X=S_X$, where $S_X$ is the current value of the underlying payer swap, and similarly for $Y,Z$. Since $S_Z=S_X+S_Y$, the payer and receiver versions of (1) are \emph{the same inequality}. The argument supplied for Proposition 1 establishes necessary restrictions. It supplies no converse construction.
+
+\sub{Cover the other short position}
+Selling the front payer leaves a different exposure. A necessary condition is
+\[
+                         \boxed{X(K)\le Z(K)+P_Y(K).} \tag{2}
+\]
+Take physical exercise rights under a frictionless convention. The holder can enter the underlying at the strike even if the standalone swap has negative value. Assume that assignment can be matched or that exercise follows an observable intrinsic-value rule with a common tie convention. Precommit to matching the front exercise decision on the long payer. If exercised, the swaps cancel through $m$ and leave precisely the back payer swap. Exercise the back receiver at $m$ to cancel it. No option position is rebalanced. If the short lapses, use neither right.
+
+An equivalent valuation proof avoids assignment mechanics. At $s$, write $x,y$ for the marks of the front and forward-starting back payer swaps. The value of the back receiver option at $s$ is at least $(-y)^+$, since the holder can precommit to exercise at $m$ or lapse. Now use $x^+\le(x+y)^++(-y)^+$ and price at time zero. If only optimal exercise is allowed, a frictionless offset at the prevailing mark implements dominance. Actual notice cutoffs, costs and settlement terms must be checked separately.
+
+\sub{Why every strike passes the published test}
+Let $a=D_2$, $b=D_3$, $F=0.04$ and $B_v(K)=\E[(F\exp(vG-v^2/2)-K)^+]$ for $G$ standard normal. In the first example,
+\[
+        X=aB_{.40},\qquad Y=bB_{.10},\qquad Z=(a+b)B_{.10}.
+\]
+Each smile obeys parity, intrinsic and slope bounds, convexity and the proper wing limits. Since Black prices increase with $v$, (1) holds at every strike. At the money, $B_v(F)=F[2\Phi(v/2)-1]$ gives the table on page 1. The violation of (2) is $15.51556673$ basis points of notional.
+
+\newpage
+\sect{02}{Both same-strike tests can still pass}
+The missing inequality closes only one gap. Retain the dates, discount factors and forward of the first example. Construct the following second panel, with the arguments $K$ suppressed.
+\[
+ X=aB_{.10},\qquad Y=bB_{.40},\qquad
+ Z=(a+0.1b)B_{.10}+0.9bB_{.40}.
+\]
+The long smile is a positive mixture of two Black smiles with the same mean. Its annuity is $a+b$. This is a smooth smile for $K>0$. No discrete approximation to a smile is involved.
+
+For every strike, $X+Y-Z=0.1b(B_{.40}-B_{.10})\ge 0$. Also $Z\ge X$, which implies (2). The same reasoning works with receivers. Every constituent smile meets the usual single-instrument restrictions.
+
+\sub{An inequality across different strikes}
+Use one-period floating resets and one curve. Let $k_x,k_z,k_y$ be the three strikes and set
+\[
+        h=1+k_x-k_z>0,\qquad h(1+k_y)\le 1+k_z .
+\]
+Then a necessary inequality is
+\[
+        \boxed{Z(k_z)\le X(k_x)+hY(k_y).} \tag{3}
+\]
+At the front expiry, with $p=P(1,2)$ and $q=P(1,3)$, the front swap mark plus $h$ times the forward back swap mark equals
+\[
+ 1-(1+k_x)p+h[p-(1+k_y)q]
+      =1-k_zp-h(1+k_y)q\ \ge\ 1-k_zp-(1+k_z)q.
+\]
+Taking positive parts and using the back option's continuation value proves (3).
+
+\sub{A violation at round strikes}
+\begin{center}
+\begin{tabular}{@{}llrr@{}}
+\toprule
+Position & Strike & Notional (USD m) & Initial cash (USD)\\
+\midrule
+Sell long payer & 5.50\% & 100 & $+179{,}644.90$\\
+Buy front payer & 4.50\% & 100 & $-23{,}006.81$\\
+Buy back payer & 6.50\% & 99 & $-96{,}582.29$\\
+\midrule
+\textbf{Net} &&& $\mathbf{+60{,}055.80}$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+If assigned, exercise the front and back rights. The first year's floating coupons cancel. At year 2 receive 1\% of the main notional and roll that receipt for one year at the same floating rate $R$ used in the final coupon. The year-3 net payment received per unit is
+\[
+      0.01(1+R)+0.055-R+0.99(R-0.065)=0.00065.
+\]
+That is an additional USD 65,000 in this branch. Otherwise let the rights expire. This version uses the specified funding roll. Basis risk or different index conventions would require a separate hedge.
+\newpage
+\sect{03}{Extending the examples to a whole cube}
+A three-quote example might fail other tests when intermediate maturities enter the cube. Both examples extend to all dates on a common accrual grid. Consider a flat par curve $F$ with additive annuity $A(s,e)$ and $D_s-D_e=F A(s,e)$. For annual dates take $A(s,e)=\sum_{j=s+1}^e D_j$. If all real dates are desired, take $D_t=1.04^{-t}$ and use the additive coupon measure $dA(t)=-dD_t/F$. This agrees on the annual dates and keeps the same par rate on every interval.
+
+\sub{First example}
+Choose nondecreasing $g(s)=\min(s,1)$ for $s\ge0$. Set $w(e)=.40$ through year 2, declining linearly to $.10$ at year 3 and constant thereafter. Define payer prices on every positive interval by
+\[
+ C(s,e,K)= A(s,e)\,B_{g(s)w(e)}(K).
+\]
+The total volatility of a whole interval is no larger than that of either component. Monotonicity of the Black price in total volatility and additivity of annuity imply the published inequality for every split. At zero expiry the price is intrinsic. Zero-length swaps have zero value.
+
+\sub{Second example}
+Let $r(s)$ increase linearly from 0 at date 0 to $.9$ at date 1 and 1 at date 2, then stay at 1. Allocate a weight
+\[
+ J(s,e)=r(s)\int_{(s,e]}\mathbf{1}_{\{u>2\}}\,dA(u)
+\]
+to the higher volatility. Set
+\[
+ C(s,e,K)=[A(s,e)-J(s,e)] B_{.10g(s)}(K)+J(s,e)B_{.40g(s)}(K).
+\]
+On splitting a swap, the front contribution is unchanged. In the back contribution the two volatilities and the share assigned to the higher one can only increase. This proves (1) globally. The whole price also dominates its front component, proving (2). Repeat with receiver prices. The annual-date quotes are exactly those on page 3.
+
+\sub{A purely same-expiry test}
+For a check involving only year-1 option payoffs, the positivity of $q$ gives
+\[
+    [1-(1+k)p-(2+k)q]^+\le [1-(1+k)p]^+,
+    \qquad Z(1+k)\le X(k).
+\]
+In the second extension replace $.40$ by $1.20$. Both same-strike tests still hold globally. At $k=.10$, the long option costs $1.49436$ bp while the front costs less than $10^{-18}$ bp. Selling the former and buying the latter violates price dominance at a single exercise date under physical mark valuation. The 110\% strike is deliberately extreme. This check isolates the logic of the theorem from cross-expiry exercise conventions.
+
+\newpage
+\sect{04}{An exact test for three complete smiles}
+Consider the three annual swaps on pages 1--3 with arbitrary positive initial discounts $D_1\ge D_2\ge D_3>0$, $D_1\le1$. Assume a frictionless one-curve economy with strictly positive discount bonds and nonnegative one-period rates. Each complete payer smile is individually valid under its annuity measure, with its specified annuity and forward, a nonnegative finite rate and a finite first moment. Extend to negative strikes by intrinsic value.
+
+\sub{A criterion in observable premiums}
+For each back strike $k\ge0$, define the function
+\[
+ H_k(t)=t\left[Z\left(\frac{1+k}{t}-1\right)
+              -X\left(\frac{2+k}{t}-2\right)\right],\qquad H_k(0)=0 .
+\]
+Its \emph{positive variation} is the sum of its upward movements, maximized over finite partitions,
+\[
+ \varp(H_k)=\sup_{0=t_0<\cdots<t_n<\infty}
+                 \sum_{i=1}^n [H_k(t_i)-H_k(t_{i-1})]^+ .
+\]
+\note{\textbf{Theorem 1.} A common arbitrage-free discrete-time bond model for all three smiles exists if and only if
+\[
+                         Y(k)\ \ge\ \varp(H_k)\quad\text{for every } k\ge0 .
+\]
+The right side uses only the two earlier smiles. If the front and long smiles admit any nonnegative-rate completion, the entire lower boundary can be attained in one model.}
+
+\textbf{Why the original triangle is insufficient.} At $t=1$, $H_k(1)=Z(k)-X(k)$. The upward move from zero to this point gives (1). For large $t$, the function is constant at $D_2-(1+k)D_3=Y(k)-P_Y(k)$. The move from $1$ to the final value gives (2). Intermediate thresholds give cross-strike tests. Several disjoint increases may exceed the largest increase measured from either endpoint.
+
+\sub{One common unit of account}
+At time 1 put $p=P(1,2)$, $q=P(1,3)$ and at time 2 put $W=P(2,3)$. Normalize the date-1 state prices by the portfolio paying $1+p$ at date 1. Its initial value is $N=D_1+D_2$. Under this probability measure define
+\[
+ U=\frac{p}{1+p},\quad V=\frac{p+q}{1+p},\qquad
+ \frac{X(j)}{N}=\E[(1-(2+j)U)^+],\quad
+ \frac{Z(j)}{N}=\E[(1-(1+j)V)^+] .
+\]
+The complete smiles identify both marginal laws by ordinary option inversion. Their means are $D_2/N$ and $(D_2+D_3)/N$. In particular $0<U\le1/2$ and $0<V\le1$.
+
+\newpage
+\sect{05}{Proof of the three-smile theorem}
+\textbf{Necessity.} The time-2 forward measure on date-1 information reweights the common measure by $NU/D_2$. Under this forward measure the time-1 conditional mean of $W$ is $q/p=V/U-1$. The back smile gives $Y(k)=D_2\E^{2}[(1-(1+k)W)^+]$. Jensen's inequality therefore implies
+\[
+ Y(k)\ge N\E[((2+k)U-(1+k)V)^+]. \tag{4}
+\]
+For $A_k=(2+k)U$, $B_k=(1+k)V$, integrate indicators to obtain
+\[
+ \E[(A_k-B_k)^+]=\int_0^\infty\Pr(B_k\le t<A_k)\,dt
+ \ \ge\ \int_0^\infty [F_{B_k}(t)-F_{A_k}(t)]^+\,dt .
+\]
+Equality holds for every $k$ at once by coupling $U$ and $V$ as increasing quantiles of one uniform random variable. Indeed, the two lower level sets at each threshold are then nested. Also
+\[
+ H_k(t)=N\E[(t-B_k)^+-(t-A_k)^+].
+\]
+Its derivative almost everywhere is $N(F_{B_k}-F_{A_k})$. The last integral multiplied by $N$ is exactly the positive variation. This proves the lower bound without any smoothness requirement on the smiles.
+
+\textbf{Sufficiency.} Take that same increasing-quantile coupling. Define a probability $\mu$ by the density $NU/D_2$ and put $W_*=V/U-1$. Its $\mu$-mean is $D_3/D_2$. The criterion becomes
+\[
+  \E_\mu[(1-(1+k)W_*)^+]\le \E^{2}[(1-(1+k)W)^+]\qquad(k\ge0).
+\]
+Writing $t=1/(1+k)$ gives put inequalities on $0<t\le1$. As $k$ grows, $Y(k)$ tends to zero, forcing $W_*>0$ almost surely. At $t=1$ the common mean and $W\le1$ force $W_*\le1$. The inequalities now hold for every real $t$, so $W_*$ is below $W$ in convex order.
+
+By Strassen's theorem [3], draw $W$ from a kernel conditional on $W_*$ with mean $W_*$ and the required marginal. Keep this kernel independent of additional date-1 information given $W_*$. Set $p=U/(1-U)$, $q=pW_*$. Give each date-1 event state-price mass by integrating $N(1-U)$ against the common measure. The total is $D_1$, and pricing $p,q$ gives $D_2,D_3$. At date 1 discount by $p$ and use the kernel to reach date 2, then discount by $W$ to date 3. This is a positive pricing tree matching all three smiles. For continuous laws interpret the tree as probability kernels.
+
+Finally, using $W=W_*$ instead realizes the lower boundary at all strikes while preserving the first two smiles and the initial curve. \hfill$\square$
+\newpage
+\sect{06}{An exact finite-panel repair}
+A desk observes finitely many quotes with bid-ask spreads. Treating an interpolated smile as an exact observation can create a spurious inconsistency. There is an alternative test that uses only quoted prices.
+
+Take $n$ annual dates, a single curve, unit coupons, no lags and fixed initial discounts $D_0=1,D_1,\dots,D_n$. Suppose one-step discount prices lie in a specified interval $[\ell,u]$ with $0<\ell\le u<\infty$. The upper bound can exceed one. Convert receiver premiums to payer equivalents by parity. Label each option $i$ by exercise $s_i$, end $e_i$, strike $K_i$ and bid-ask interval $[b_i,a_i]$.
+
+\sub{The linear programme}
+At each date branch on the in-the-money pattern for all quotes expiring then, retaining all past patterns. For each underlying, only a prefix of strikes in increasing order can be in the money. Include the empty prefix. Equality may be assigned either sign. Give each history $h$ a nonnegative time-zero state-price mass $m_h$. Define $M_h(j)$ as the sum of masses at date $j$ descending from $h$, including $M_h(s)=m_h$ at its own date $s$.
+
+Require total mass $D_j$ at each date and
+\[
+ \ell m_h\le M_h(s+1)\le u m_h.
+\]
+For every quote expiring at $s$ and history there, the state-price weighted swap value is
+\[
+       G_{hi}=m_h-M_h(e_i)-K_i\sum_{j=s+1}^{e_i}M_h(j).
+\]
+Impose $G_{hi}\ge0$ on active histories and $G_{hi}\le0$ otherwise. Write $I_i$ for its active histories. Minimize the common widening $\epsilon\ge0$ subject to
+\[
+       b_i-\epsilon\ \le\ \sum_{h\in I_i}G_{hi}\ \le\ a_i+\epsilon .
+\]
+
+\textbf{Theorem 2.} A zero optimum is equivalent to the existence of a model within the quote and discount bounds. A positive optimum is the minimum uniform outward adjustment of the premium intervals in units of present value per unit notional.
+
+\textbf{Proof.} In any admissible model aggregate discounted state prices by sign history. Bond pricing by iterated conditioning gives the descendant sums. The sign is fixed on each history, so taking the positive part commutes with this aggregation. Conversely, discard nodes of zero mass, whose descendants also have zero mass. At each remaining node take the one-step discount as $M_h(s+1)/m_h$ and the child probabilities as child masses divided by $M_h(s+1)$. Induction gives bond prices $M_h(j)/m_h$. The signs now imply precisely the fitted option premiums. The same equivalence holds at each widening, proving optimality. \hfill$\square$
+
+\newpage
+\sect{07}{Numerical checks and implementation}
+The accompanying \texttt{swaption\_check.py} constructs the linear programme using sparse matrices. It also reprices options directly from the resulting tree without using the assigned signs. Both examples use seven strikes for each of three payer smiles,
+\[
+                 2.5\%,\ 3.5\%,\ 4\%,\ 4.5\%,\ 5.5\%,\ 6.5\%,\ 7.5\%.
+\]
+The initial bid and ask coincide. One basis point here means $10^{-4}$ of notional in premium. All changes below are in premium units.
+
+\begin{center}
+\begin{tabular}{@{}lrr@{}}
+\toprule
+Test & Example 1 & Example 2\\
+\midrule
+Published checks at every strike & Pass & Pass\\
+Reverse same-strike test & Fail & Pass\\
+Initial three-leg credit (USD) & 155,155.67 & 60,055.80\\
+Minimum widening per quote, $[.5,1]$ (bp) & 5.171856 & 2.116959\\
+Minimum widening per quote, $[.1,2]$ (bp) & 5.171856 & 2.116959\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The example 1 credit implies an analytic lower bound of $15.51556673/3$ bp on the uniform repair, because three unit legs can each move by at most $\epsilon$. The fitted 21-quote tree attains this bound. In example 2 the full panel imposes a stronger restriction than the three displayed positions alone. The two one-step discount intervals give identical results to the precision shown. More restrictive bounds can increase the repair.
+
+\sub{Independent tests}
+Each 21-quote tree has 1,089 nodes including the root. Repricing residuals were below $10^{-10}$ per unit. A second test uses 20 seeded, finite-support pairs of increasing quantiles. At six back strikes each, the positive variation computed at all kinks equals the quantile integral and the price from a constructed boundary model. For three pairs the tree accepts the boundary and rejects a deliberately underpriced back option. The front and long test panels include interior quotes to enforce linearity between successive kinks.
+
+\sub{Reproduction and scope}
+Run \texttt{python swaption\_check.py} with Python 3.10 or later, NumPy and SciPy. To use quotes, run \texttt{python swaption\_check.py panel.json --out tree.json}. Input units and fields are documented in the script. The output includes the fitted prices and the parent index and state-price mass for each node.
+
+The tree can grow exponentially in the number of strips and dates. Use local subsets to find certificates. A failure in a subset rules out the full model under the same assumptions. Passing every small subset alone does not certify a larger book. Neither theorem covers par-yield cash settlement or stochastic multi-curve basis without modification.
+
+\newpage
+\sect{08}{A reproducible QuantLib example}
+In QuantLib 1.44, supply six consistent normal quotes to the \texttt{SwaptionVolatilityMatrix} class. It interpolates volatility bilinearly [7]. Use the \texttt{BachelierSwaptionEngine} class to price physical swaptions. The failure arises from applying this interpolation without a joint check. The library makes no guarantee of joint consistency.
+
+\sub{Build the input quotes from one economy}
+Put $F=.04$, $d=1/(1+F)$, and set the first discount price to $d$. At each annual date $i$ the next discount price is $p_i=d\pm\delta_i$, with independent equiprobable signs under the money-market measure. Use $(\delta_1,\ldots,\delta_5)=(.012,.005,.002,.002,.002)$. All rates are positive. Independence gives $D_i=d^i$ and $P(i,i+n)=p_i d^{n-1}$. The at-the-money payer swap mark simplifies to
+\[
+ 1-p_i d^{n-1}-F p_i\sum_{j=0}^{n-1}d^j=1-(1+F)p_i .
+\]
+Thus the true premium $c_i=d^i(1+F)\delta_i/2$ is independent of tenor $n$. The annualized normal quote is $\sigma_{i,n}=\sqrt{2\pi/i}\,c_i/A_{i,n}$, with $A_{i,n}=\sum_{j=1}^n d^{i+j}$. Supply only tenors 1 and 3, for expiries 1, 2 and 3. The script independently enumerates the tree.
+
+\begin{center}
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Expiry & 1Y swap (input) & 2Y swap (interpolated) & 3Y swap (input)\\
+\midrule
+1Y & 600,000.00 & 792,356.98 & 600,000.00\\
+2Y & 240,384.62 & 317,450.71 & 240,384.62\\
+3Y & 92,455.62 & 122,096.43 & 92,455.62\\
+\bottomrule
+\end{tabular}\\[-2pt]
+{\small USD premiums on USD 100 million. Every input is reproduced.}
+\end{center}
+Averaging the two endpoint volatilities multiplies the true middle premium by
+\[
+ \frac{A_{i,2}}{2}\left(\frac{1}{A_{i,1}}+\frac{1}{A_{i,3}}\right)
+ =\frac{1+d}{2}\left(1+\frac{1}{1+d+d^2}\right)=1.32059496 .
+\]
+All five observable same-strike upper triangles pass at the money. Yet the 1Y into 2Y payer costs USD 99,901.36 more than the 1Y into 3Y payer plus the 3Y into 1Y receiver. This particular experiment concerns ATM nodes only. The all-strike examples are separate.
+
+\sub{The sharp correction}
+Holding all six inputs fixed, (1) and (2) put the missing premium between USD 507,544.38 and USD 692,455.62. Theorem 2's programme attains both endpoints numerically under both discount intervals on page 8. In normal volatility units the range is 70.1510 to 95.7088 bp. The matrix gives 109.5168 bp. Inserting the model price of USD 600,000 (82.9299 bp) and the analogous other two middle nodes restores one joint model. The true price is not uniquely identified by the inputs.
+
+\newpage
+\sect{09}{Interpretation and sources}
+\sub{What a validation team can use}
+For matching physical swaps, compare the bid on the front payer with the ask on the long payer plus the ask on the back receiver. Check the published direction separately. Under aligned one-curve financing, also scan (3) using actual quote strikes and notionals. Include exercise rules, margin, financing, closeout and transaction costs before making any execution assessment.
+
+For complete three-smile inputs, evaluate the positive variation over increasingly fine threshold partitions, including the endpoints of the constant tail. A finite partition is a lower bound. A violation is decisive in the model. Passing a coarse partition is inconclusive. For sparse inputs, the finite programme tests joint existence directly without committing to a particular smile interpolation.
+
+\sub{What is established}
+The target is the sufficiency assertion in Proposition 1 of [1]. Its three restrictions miss an explicit hedge. In particular, checking the stated inequalities more densely cannot fix the logical problem. A smooth constrained interpolator may still be useful, and the empirical frequency of violations under the corrected tests would have to be measured anew.
+
+Johnson and Nonas [2] describe a necessary condition. The counterexamples do not challenge that direction. The Black formula is used to produce familiar, individually valid premiums. Its use in physical swaption pricing is documented in [4]. I found no evidence that banks generally rely on the particular three-condition certificate in [1]. No priority claim is made for the bounds or for the consistency results.
+
+\sub{References and related work}
+\small
+[1] A. Cousin, A. Deleplace and A. Misko (2022). \go{https://doi.org/10.3390/risks10120232}{Gaussian Process Regression for Swaption Cube Construction under No-Arbitrage Constraints}. \emph{Risks} 10(12), 232. See Section 2, Proposition 1 and the argument immediately below it.
+
+[2] S. Johnson and B. Nonas (2009). \go{https://doi.org/10.1002/wilj.11}{Arbitrage-free construction of the swaption cube}. \emph{Wilmott Journal} 1, 137--143.
+
+[3] L. Leskela and M. Vihola (2017). \go{https://doi.org/10.3150/16-BEJ827}{Conditional convex orders and measurable martingale couplings}. \emph{Bernoulli} 23, 2784--2807. The proof here needs only the classical one-dimensional Strassen theorem.
+
+[4] OpenGamma Strata. \go{https://strata.opengamma.io/apidocs/com/opengamma/strata/pricer/swaption/BlackSwaptionPhysicalProductPricer.html}{BlackSwaptionPhysicalProductPricer}. Public documentation of the physical Black pricer.
+
+[5] F. Longstaff, P. Santa-Clara and E. Schwartz (2001). \go{https://doi.org/10.1111/0022-1082.00399}{The relative valuation of caps and swaptions}. \emph{Journal of Finance} 56, 2067--2109. A related empirical question about consistency across products under a specified model.
+
+[6] S. Huang. \go{https://kspectra.ai/papers/quote-completion-quadratic-tail-boundary/}{Quote Completion at the Quadratic Tail Boundary for Joint Rates Panels} (2026). Related online research on feasibility for joint interest rate quotes and the role of unbounded exposures. The finite programme here explicitly bounds one-step discount prices.
+
+[7] QuantLib, \go{https://codebrowser.dev/quantlib/quantlib/ql/termstructures/volatility/swaption/swaptionvolmatrix.cpp.html}{SwaptionVolatilityMatrix implementation}, interpolation setup. To run the independent engine example, install \texttt{QuantLib==1.44} and run \texttt{python quantlib\_reproduction.py}. The function \texttt{atm\_band()} in \texttt{swaption\_check.py} solves both endpoint programmes.
+\end{document}

@@ -1,0 +1,380 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,geometry,microtype,fancyhdr,xcolor,hyperref}
+\geometry{left=25mm,right=25mm,top=24mm,bottom=23mm,headheight=15pt,headsep=12pt}
+\definecolor{ink}{HTML}{122D43}
+\definecolor{sea}{HTML}{006E68}
+\definecolor{muted}{HTML}{475C69}
+\definecolor{pale}{HTML}{E9F4F2}
+\hypersetup{colorlinks=true,linkcolor=sea,urlcolor=sea,pdftitle={Which interest-rate derivatives can coexist?},pdfauthor={Research note}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\bfseries\color{sea}FIXED INCOME \quad / \quad ASSET PRICING}
+\fancyhead[R]{\small\sffamily\color{muted}13 DECEMBER 2026}
+\fancyfoot[L]{\small\sffamily\color{muted}Joint pricing on a finite calendar}
+\fancyfoot[R]{\small\sffamily\color{sea}\thepage}
+\renewcommand{\headrulewidth}{0.35pt}
+\renewcommand{\footrulewidth}{0.3pt}
+\setlength{\parskip}{5pt}
+\setlength{\parindent}{0pt}
+\renewcommand{\arraystretch}{1.17}
+\newcommand{\sect}[2]{\pdfbookmark[1]{#2}{pg#1}{\sffamily\bfseries\color{sea}\small #1\par}\vspace{2pt}{\LARGE\bfseries #2\par}\vspace{5pt}}
+\newcommand{\sub}[1]{\par\vspace{4pt}{\large\bfseries\color{ink}#1\par}}
+\newcommand{\note}[1]{\par\medskip\begingroup\setlength{\fboxsep}{9pt}\noindent\colorbox{pale}{\parbox{\dimexpr\linewidth-18pt}{#1}}\par\endgroup\medskip}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\pos}[1]{\left(#1\right)^+}
+\newcommand{\varp}{\mathop{\rm Var}\nolimits^+}
+\newcommand{\bp}{\mathrm{bp}}
+\newcommand{\go}[2]{\href{#1}{\textsf{#2}}}
+\newcommand{\D}{\displaystyle}
+\raggedbottom
+\newcommand{\pv}{\mathop{\rm PV}\nolimits}
+\newcommand{\fig}[1]{\textsf{\bfseries\color{sea}#1}}
+\newcommand{\head}[2]{\newpage\sect{#1}{#2}}
+\newcommand{\conv}{\mathop{\rm conv}\nolimits}
+\newcommand{\supp}{\mathop{\rm supp}\nolimits}
+\begin{document}
+\color{ink}
+\pdfbookmark[1]{The question and the answer}{start}
+{\sffamily\bfseries\color{sea}RESEARCH NOTE \quad / \quad JOINT CALIBRATION\par}
+\vspace{5pt}
+{\fontsize{26}{30}\selectfont\bfseries Which interest-rate derivatives\\can coexist?\par}
+\vspace{5pt}
+{\large A test from option premiums, a counterexample and a construction\par}
+\medskip
+
+Suppose twelve swaptions trade on one discount curve. Remove any one quote and the other eleven fit a model with strictly positive rates. Can all twelve be inconsistent? Yes. A seven-date example below fails by 12 basis points of premium. Moving each quote by one basis point restores consistency. Both statements have exact certificates.
+
+\note{\textbf{Main result.} On a finite calendar, a finite book of physical European and Bermudan swaptions, bond options, simple in-advance caplets and portfolios of these instruments admits one common pricing model exactly when a finite system of linear conditions with a support requirement is feasible. Only the curve, contract terms and quoted premium intervals enter. Rates may be negative. No rate grid, volatility interpolation or exogenous rate cap is required.}
+
+\sub{What the results establish}
+\begin{tabular}{@{}p{.17\linewidth}p{.77\linewidth}@{}}
+\toprule
+Pages & Result\\ \midrule
+2--3 & An independent two-payer disproof of a published equivalence and a proof of the earlier three-smile criterion, extended to signed rates.\\
+4--6 & A constructive characterization for finite panels, a test in price inequalities and the extension to complete smiles.\\
+7--9 & A twelve-quote obstruction, its dynamic hedge, exact minimality and the failure of every fixed bound on the number of quotes tested at once.\\
+10--11 & A general recursion for other contracts and the application of the tests to actual contract specifications.\\
+12--13 & Exact numerical certificates, reproducibility and sources.\\
+\bottomrule
+\end{tabular}
+
+\sub{Meaning of consistency}
+There must be a filtered economy with strictly positive finite one-step discount prices, a single positive pricing system, and simultaneous model premiums inside all stated intervals. The information structure is free. A model may reveal more than the current curve. A choice of physical probabilities, a utility representation and uniqueness of the pricing measure are unnecessary.
+
+The results concern a common frictionless value in each interval. Trading with spreads at every future date, restricted access to financing, or imposing a specific filtration changes the question. All numerical prices in this note are synthetic.
+
+\head{01}{Checking the published claim}
+Cousin, Deleplace and Misko [1, Proposition 1] assert an equivalence. Their conditions are nonnegative premiums, the appropriate convexity and monotonicity in strike, and $Z(K)\le X(K)+Y(K)$ for every split. Here $X,Y,Z$ are payer prices on the front, back and whole swap. The argument there supports necessity. Johnson and Nonas [2] give a complementary-tenor restriction.
+
+\sub{A disproof using one expiry and two payer options}
+Use one curve, annual payments, no lag and the right to enter the underlying at its option expiry. Let $p=P(1,2)>0$ and $q=P(1,3)>0$. For $k\ge0$,
+\[
+ \underbrace{[1-(1+k)p-(2+k)q]^+}_{\text{years 1 to 3, strike }1+k}
+ \ \le\ \underbrace{[1-(1+k)p]^+}_{\text{years 1 to 2, strike }k}.
+\]
+Both exercise values are at year 1. Thus $Z(1+k)\le X(k)$ even if rates can be negative. It is enough to compare current marks at that exercise date. With physical delivery, the extra unit received at year 2 can be rolled for the last floating period. This example needs neither a second exercise date nor a quoted receiver.
+
+Set $F=.04$, $D_j=(1+F)^{-j}$. Define two one-period annuity-measure rate laws. The first puts equal mass on $3.5\%$ and $4.5\%$. The second puts mass $29/30$ at zero and $1/30$ at $120\%$. Both means are $F$. Set
+\[
+ X(K)=D_2\E[(R_1-K)^+],\qquad Y(K)=D_3\E[(R_2-K)^+],
+ \qquad Z(K)=X(K)+Y(K).
+\]
+These are definitions of separate smiles. No joint economy is assumed. Each is individually valid, including the long smile whose law is the annuity-weighted mixture. Parity gives valid receivers. The published triangle holds with equality at every strike.
+\begin{center}
+\begin{tabular}{@{}lr@{}}
+\toprule
+Payer premium on USD 100 million & USD\\ \midrule
+Front swap at $4\%$ & $231{,}139.05$\\
+Whole swap at $104\%$ & $474{,}131.39$\\
+\textbf{Violation of dominance} & $\mathbf{242{,}992.34}$\\ \bottomrule
+\end{tabular}
+\end{center}
+The large strike makes the dominance proof immediate. Page 7 uses only $4\%$ strikes.
+
+For comparison, the earlier mixed hedge $X(K)\le Z(K)+P_Y(K)$ follows from $x^+\le (x+y)^++(-y)^+$ applied at the first exercise date. Here $x,y$ are the front and forward back swap marks. The continuation price of the back receiver is at least $(-y)^+$ by Jensen. Payer-receiver parity makes the published receiver triangle identical to the published payer triangle. Neither yields this mixed hedge.
+
+To extend to every annual split, assign each other elementary period its deterministic forward law. Sum elementary call premiums over each interval. At expiry zero use intrinsic value. Every positive-expiry split is additive. At expiry zero, convexity gives the required inequality. For continuous endpoints replace the sum by integration against $-dD_t/F$, with the two laws on $(1,2]$ and $(2,3]$. The annual coupons agree exactly. The extension uses this explicit additive accrual convention.
+
+\head{02}{The three-smile theorem survives}
+Take three consecutive annual dates and the same payoff conventions. Let $D_1,D_2,D_3>0$ be arbitrary. Each smile is a call transform of an integrable swap rate under its own annuity measure, with the prescribed annuity and forward. With positive bonds all three rates exceed $-1$. Use complete smiles over real strikes. With nonnegative one-step rates require nonnegative rate marginals and a nonincreasing initial discount curve starting at one. Then negative strikes follow from intrinsic value.
+
+\textbf{Theorem 1.} For $k>-1$ write
+\[
+ H_k(t)=t\{Z((1+k)/t-1)-X((2+k)/t-2)\},\quad H_k(0)=0.
+\]
+The three smiles have a common model if and only if $Y(k)\ge\varp(H_k)$ at every such $k$. Here $\varp$ is the supremum over finite increasing partitions starting at zero of the sum of positive increments. With nonnegative rates it suffices to use $k\ge0$.
+
+\textbf{Proof.} Tilt date-1 state prices by $1+p$ and normalize by $N=D_1+D_2$. Under this probability set $U=p/(1+p)$ and $V=(p+q)/(1+p)$. Their marginal laws are identified from
+\[
+ X(j)/N=\E[(1-(2+j)U)^+],\quad Z(j)/N=\E[(1-(1+j)V)^+].
+\]
+Indeed, tilt the front rate law by $D_2(2+R)/N$ and map to $1/(2+R)$. Tilt the long law by $(D_2+D_3)(1+R)/N$ and map to $1/(1+R)$. The means are $D_2/N$ and $(D_2+D_3)/N$.
+
+Under the date-2 forward measure the date-1 density is $NU/D_2$ and $W=P(2,3)$ has conditional mean $V/U-1$. Its law is identified by $Y(k)=D_2\E^2[(1-(1+k)W)^+]$. Jensen yields $Y(k)\ge N\E[(A-B)^+]$, with $A=(2+k)U$, $B=(1+k)V$. For any coupling,
+\[
+ \E[(A-B)^+]=\int_0^\infty\Pr(B\le t<A)\,dt
+ \ge \int_0^\infty [F_B(t)-F_A(t)]^+dt=\varp(H_k)/N.
+\]
+The last equality uses $H_k(t)=N\E[(t-B)^+-(t-A)^+]$. The common increasing-quantile coupling makes the events nested and attains equality for every $k$ at once.
+
+Under that coupling tilt by $NU/D_2$ and define $W_*=V/U-1$. It has the mean of $W$. The test compares put prices on $W_*$ and $W$ at all strikes $1/(1+k)>0$. As $k\to\infty$ the original unscaled bound forces $W_*>0$ almost surely. With nonnegative rates the test at $k=0$ and equality of means give $W_*\le1$, so strikes up to one suffice. Thus $W_*\preceq_{\rm cx}W$. Strassen [3] gives a kernel from $W_*$ to $W$ of conditional mean $W_*$. Give date 1 mass $N(1-U)$ times the common probability, set $p=U/(1-U)$ and $q=pW_*$. Discount by $p$ along this kernel and by $W$ thereafter. This prices all three smiles and the curve. Choosing $W=W_*$ attains the entire lower boundary for the two early smiles. \hfill$\square$
+\head{03}{A finite test for a whole book}
+Let $0=t_0<\cdots<t_n$, $D_j=P(0,t_j)$, $D_0=1$. Dates below are indices on this calendar. At date $i$ let $P_i(j)$ be the price of one unit at $j$, with $P_i(i)=1$. Today's information is trivial. All exercise dates are strictly future. Use one curve and unrestricted frictionless bond trading.
+
+\sub{Encode each contract}
+An elementary right $r$ can be exercised at a finite set of dates. Its exercise mark is $\sum_{j\ge i}c^r_{ij}P_i(j)$ for known coefficients, and exercise terminates that right. The alternative is to continue, with zero on lapse after the last opportunity. Quotes may be signed linear combinations of rights. Strike, day count, notional and payment schedule are part of the coefficients.
+
+\begin{center}
+\begin{tabular}{@{}p{.33\linewidth}p{.61\linewidth}@{}}
+\toprule
+Claim & Mark before taking the positive part\\ \midrule
+Payer on $[s,e]$, $i\le s$ & $P_i(s)-P_i(e)-K\sum_j \alpha_j P_i(j)$\\
+Simple caplet, reset $i$ & $1-(1+\alpha K)P_i(j)$, paid at $j$\\
+Bond call or put & $\pm(\sum_j c_jP_i(j)-K)$\\
+Bermudan payer & Payer mark for the remaining swap at each exercise\\
+\bottomrule
+\end{tabular}
+\end{center}
+A caplet line is its reset-date value before flooring. Receivers and floors reverse signs. Caps can enter at their aggregate price. The swap line assumes a telescoping floating leg and matched dates. A contract with a different cash convention must be encoded separately.
+
+\sub{One tree, indexed only by decisions}
+At each date branch on every exercise or continue pattern for rights exercisable then, retaining all previous labels. Record decisions even after a hypothetical earlier exercise. The labels are choices for all hypothetical continuations. They do not prescribe the information flow in an original model.
+
+Each history $h$ at $i$ has a variable $m_h\ge0$. Write $M_h(j)$ for the sum of the date-$j$ masses descending from $h$, with $M_h(i)=m_h$. Require
+\[
+ \sum_{h\text{ at }i}m_h=D_i,\qquad
+ \boxed{m_h>0\ \Longleftrightarrow\ M_h(i+1)>0}\quad(i<n). \tag{1}
+\]
+For nonnegative rates also impose $M_h(i+1)\le m_h$. Other desired bounds on one-step discounts give linear inequalities. No such bounds are needed for (1).
+
+At each node compute weighted values backwards. Let $B_h^r=\sum_{g\text{ child of }h} V_g^r$ and $G_h^r=\sum_{j\ge i}c^r_{ij}M_h(j)$. Outside exercise dates take $V_h^r=B_h^r$. At an exercise label require $G_h^r\ge B_h^r$ and set $V_h^r=G_h^r$. At a continue label reverse the inequality and use $B_h^r$. Terminal continuation is zero. For quote $a$ with weights $w_{ar}$ impose $b_a\le\sum_r w_{ar}V^r_{\rm root}\le a_a$.
+
+\head{04}{Why the test is exact}
+\textbf{Theorem 2.} A finite panel in the contract class on page 4 has a common arbitrage-free model if and only if its decision tree satisfies the stated constraints. In particular there is a finite witness even when the original model uses continuous shocks and unbounded positive one-step discounts.
+
+\textbf{Necessity.} In any fitting model compute the optimal decisions of each right by backward induction, breaking ties measurably. Group states by the decision history. For a node $h$ let $m_h$ be the time-zero price of one dollar delivered at its date on that event. Positivity gives (1). By iterated pricing, the value today of $P_i(j)$ on $h$ is $M_h(j)$. The aggregated continuation value is the sum of child values. On each event the same branch attains the maximum, so aggregation preserves its value. This proves every constraint, even for a portfolio containing multiple stopping rights.
+
+\textbf{Sufficiency.} Delete zero-mass nodes. At surviving $h$ take the one-step discount and cash-account transition probabilities
+\[
+ d_h=M_h(i+1)/m_h,\qquad Q(g\mid h)=m_g/M_h(i+1).
+\]
+They are positive, with probabilities summing to one. Induction gives $P_h(j)=M_h(j)/m_h$. Dividing each weighted comparison by $m_h$ recovers its optimal stopping recursion. All prices therefore come from a common strictly positive pricing system. \hfill$\square$
+
+\sub{An equivalent criterion solely in quoted prices}
+Fix a candidate surviving subtree $S$ containing the root and with at least one child per nonterminal node. Eliminate the value recursions. Write $Em=D$ for the curve, $Gm\le0$ for exercise and any discount restrictions, and $Am$ for model premiums on $S$. Omitted nodes have zero mass. For a bid vector $b$ and ask vector $a$, consider
+\[
+ \max_{\eta,m}\{\eta:Em=D,\ Gm\le0,\ b\le Am\le a,\ m\ge0,\ m\ge\eta{\bf1}\}.
+\]
+The maximum must be positive for some $S$. Equivalently, on some $S$,
+\[
+ D^\top r + a^\top u-b^\top v>0
+\]
+for every $r$ free, $u,v,w\ge0$, $\lambda\ge0$, $\mathbf{1}^\top\lambda=1$ satisfying
+\[
+ E^\top r + A^\top(u-v)+G^\top w\ge\lambda .
+\]
+This is linear programming duality. The dual set is nonempty because the curve rows cover every node. A feasible primal is bounded, and infeasibility makes the dual unbounded below. All test vectors depend only on the contract definitions. This form eliminates the unknown model at the expense of many tests.
+
+\sub{A faster support check}
+Solve the weak system without (1). In its relative interior, every nonnegative coordinate that can be positive is positive. If either side of (1) is forced to vanish, set the other to zero and repeat. Each new restriction is mandatory for every genuine solution. After finitely many steps the system is empty or a relative-interior point works. One can find the possible supports by maximizing each mass and averaging the witnesses.
+\head{05}{Complete surfaces and missing boundaries}
+\sub{Why a closed price polytope can give a false answer}
+Let $D_1=.96$, $D_2=.912$, and $0<P_1(2)\le1$. The payoff $[1-2P_1(2)]^+$ is bounded by $1-P_1(2)$, strictly when $P_1(2)<1$. Its price must be strictly below $.048$. A weak system can reach $.048$ by assigning probability $.05$ to zero and $.95$ to one under the date-1 forward measure. Replacing zero with a small positive value and adjusting the probability approaches the same premium. The infimum repair is zero but no model attains the quote. This is why strict support matters.
+
+\sub{A criterion for infinitely many quotes on the same grid}
+Consider any collection of the page 4 contracts. For each adjacent pair of dates $i,i+1$, $i>0$, form two auxiliary prices at integers $L\ge1$,
+\[
+ C_i(L)=\pv_i\{[1-LP_i(i+1)]^+\},\qquad
+ R_i(L)=\pv_i\{[P_i(i+1)-L]^+\}.
+\]
+Here $\pv_i$ denotes the time-zero price of a date-$i$ payoff. These are a payer caplet and a scaled receiver caplet on a simple rate. The second uses strike $(1/L-1)/\alpha$ and notional $L$. Nonnegative rates make $R_i(L)=0$.
+
+\textbf{Theorem 3.} If these wing quotes are given exactly, a common positive model exists if and only if both sequences tend to zero at every date and every finite selection passes the weak linear system of page 4, omitting (1). For absent wings require that there exist common nonnegative upper bounds on these auxiliary prices tending to zero, included as asks in every finite test that uses them. With prescribed $0<\ell\le d\le u<\infty$ the wing condition can be dropped entirely if the bounds are imposed throughout.
+
+\textbf{Proof.} Necessity follows by dominated convergence and aggregation. For sufficiency introduce a variable in $[0,D_i]$ for each date-$i$ cylinder mass in state-price units, indexed by a finite list of current and past decisions. Impose consistency under refinement, the curve, quote and branch conditions. Each is closed and involves finitely many cylinders, taking all dates of any right used. Each finite group holds in the weak tree for the union of those rights. Compactness of the product of the mass intervals yields simultaneous masses. Consistent finite marginals on binary coordinates give measures $\mu_i$ on the histories through $i$.
+
+For every date-$i$ event $A$, the wing constraints imply
+\[
+ \mu_i(A)\le L\mu_{i+1}(A)+C_i(L),\qquad
+ \mu_{i+1}(A)\le L\mu_i(A)+R_i(L).
+\]
+They hold first on cylinders by refining with the relevant wing decision, then on the generated sigma field by a monotone class argument. Taking limits on null events gives equivalence of consecutive measures on past information. Upper bounds work identically. On the full history space take probability $\mu_n/D_n$. Each $\mu_i$ has a strictly positive density on its filtration relative to this probability. Price by conditional expectation of future density times payoff divided by current density. The cylinder inequalities imply each chosen branch is optimal almost surely for each right, by backward induction. This recovers all quotes. \hfill$\square$
+
+\head{06}{Twelve prices that cannot coexist}
+Let $S_{ij}(t)$ be the date-$t$ mark of a payer swap from $i$ to $j$ at a common strike. Use schedules and floating conventions that give $S_{ij}+S_{jk}=S_{ik}$ before the first start. Let $C_{ij}$ and $P_{ij}$ be today's physical payer and receiver premiums expiring at $i$. Work with
+\[
+ q_{ij}=(C_{ij}+P_{ij})/2=C_{ij}-S_{ij}(0)/2.
+\]
+The initial swap mark makes this observable from a single payer premium. At the money $q_{ij}=C_{ij}$. Define $d^t_{ij}=\pv_t(|S_{ij}(t)|)/2$ for $t\le i<j$. By conditional Jensen, $d^t_{ij}$ increases weakly up to $d^i_{ij}=q_{ij}$. The reverse triangle applied at $r<t$ implies
+\[
+          |q_{rj}-q_{ri}|\le d^r_{ij}\le d^t_{ij}\le q_{ij}. \tag{2}
+\]
+\sub{A five-point restriction at date 3}
+At date 3 the marks on dates $3,\ldots,7$ are differences of five real numbers in each state, for instance $x_i=S_{i7}(3)$ with $x_7=0$. Write $A=\{3,4,5\}$ and $B=\{6,7\}$. For five real numbers the sum of within-group absolute differences is no larger than the sum across groups [4]. To see this integrate over thresholds. If $a$ members of $A$ and $b$ of $B$ are above a threshold, the excess across the groups is $(a-b)(a-b-1)\ge0$.
+
+Price the inequality at date zero. Use (2) for the two unobserved within-group distances $d^3_{45},d^3_{67}$ with earlier dates 1 and 2. This gives
+\[
+ \boxed{q_{34}+q_{35}+q_{15}+q_{27}
+ \ \le\ q_{14}+q_{26}+\sum_{i=3}^5\sum_{j=6}^7q_{ij}.} \tag{3}
+\]
+\sub{A strictly positive-rate curve and only ATM quotes}
+Set annual $D_i=1.04^{-i}$, so every swap is at par at $4\%$. Each number below is a present-value basis point of notional. Indices denote start and end years, not tenor.
+\begin{center}
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Quoted pairs & Number & Each & Total\\ \midrule
+$34,\ 35,\ 15,\ 27$ & 4 & 22 & 88\\
+$14,\ 26$ & 2 & 2 & 4\\
+$36,\ 37,\ 46,\ 47,\ 56,\ 57$ & 6 & 12 & 72\\ \bottomrule
+\end{tabular}
+\end{center}
+The quotes require $88\le76$. Even allowing rates of either sign cannot repair this contradiction. Subtracting the two anchor prices from both sides gives the equivalent comparison $84\le72$. The gap is USD 120,000 for USD 100 million per pair before costs.
+
+\head{07}{A hedge and exact minimality}
+\sub{How the inequality can be traded in the ideal economy}
+Buy the right side of (3) and sell the left side, each as a half-straddle. A payer less half the underlying forward swap has this payoff at expiry. Assume the swap mark can be realized frictionlessly by offsetting the underlying at prevailing prices.
+
+At date 1 the net liability on pairs 15 and 14 is at most $|S_{45}(1)|/2$. Sell the position $\operatorname{sign}(S_{45}(1))$ times half of swap 45 to raise this amount. At date 2 do the same for 27 and 26 using swap 67. Neither bridge pays before date 3. Their combined closeout cost then is at most $(|S_{45}(3)|+|S_{67}(3)|)/2$.
+
+At date 3 include the liabilities on 34 and 35. By the five-point inequality all four are covered by half the sum of the six across-group absolute marks. For each later half-straddle raise its half absolute mark at date 3 by selling the corresponding signed half swap. Its payoff at its expiry covers the closeout cost. The date-3 half-straddles pay directly. This is a semi-static hedge with dynamic swap positions. In a market with trading costs the initial option credit is only the starting point for an execution check.
+
+\sub{How to prove that deleting any one price works}
+For a subset $S$ of the seven dates define $\delta_S(i,j)=|\mathbf{1}_S(i)-\mathbf{1}_S(j)|$. A representation $q_{ij}=\sum_S w_S\delta_S(i,j)$ with small nonnegative weights suffices for a positive-rate model. Here $w_S$ and $q$ use raw premium units. Put $W=\sum w_S$. At date 1 reveal a cut $S$ and sign $\sigma=\pm1$ with reference mass $\rho=w_S/(2W)$ per sign. Define $b_i$ recursively by
+\[
+ b_i+F\sum_{k=1}^i b_k=1+\sigma\,2W\mathbf{1}_S(i),\qquad i=1,\ldots,7 .
+\]
+Assign state price $\rho b_i$ at date $i$. The sum across states is $D_i$. After date 1 set $P_i(j)=b_j/b_i$ within state. At the root use discount $D_1$ and probabilities $\rho b_1/D_1$. The weighted swap mark is $\rho\sigma\,2W(\mathbf{1}_S(i)-\mathbf{1}_S(j))$. Summing its positive part gives exactly $q_{ij}$.
+
+The certificates on page 12 satisfy $W\le .006$ and have $b_i>b_{i+1}>0$ in each state. Thus every eleven-price selection admits a positive-rate model. Every smaller selection inherits one. This proves inclusion-minimality of the twelve quotes.
+
+\note{\textbf{Sharp uniform repair.} If each price moves by at most $\epsilon$ premium bp, the gap in (3) falls by at most $12\epsilon$. Hence $\epsilon\ge1$. Page 12 constructs a joint model for prices $21$, $3$ and $13$ in the three groups respectively. The minimum is exactly one premium bp.}
+\head{08}{No fixed number of quotes suffices}
+\textbf{Theorem 4.} For every integer $L\ge1$ there is a finite calendar, a flat positive curve and strictly positive ATM payer premiums such that every subbook containing at most $L$ quotes has a model with strictly positive rates. The full book has no common model, even if negative rates are permitted. The calendar and the unquoted contracts may be known when testing a subbook.
+
+\sub{Construction}
+Take $m=2L$. There are $2m+1$ later annual dates, each with a distinct label. Partition the labels into groups of sizes $m+1$ and $m$. Prepend $2m+1$ earlier dates, one copy of each label. All swaps have the same par strike $F>0$. Quote every pair of distinct dates. In arbitrary premium units, before a common rescaling, use
+\[
+ p_{ij}=\epsilon+
+ \begin{cases}
+ 0 &\text{same label},\\
+ 1 &\text{different labels, same group},\\
+ 1-1/m &\text{different groups},
+ \end{cases}
+ \qquad 0<\epsilon<1/[m(m+1)] .
+\]
+
+\sub{Every small selection fits}
+At most $2L=m$ labels appear in $L$ quotes. Pad each group represented in the selection with dummy labels to size $m$. Select half of each group uniformly, independently across groups, and put both dates of each selected label on one side of a cut. Two distinct labels in one group are separated with probability $m/[2(m-1)]$. Two in different groups are separated with probability $1/2$. Copies are never separated.
+
+Multiply the average cut by $2(m-1)/m$ and add a singleton cut of weight $\epsilon/2$ for each date. This gives the required distances on the selected quotes. All unused labels can be assigned arbitrarily before adding the singletons. Multiply the whole book by a sufficiently small positive constant. The construction on page 8 then gives strictly decreasing positive state-price curves since at zero scale they equal the strictly decreasing initial curve. There are finitely many cuts and selections, so one scale works for all.
+
+\sub{The full book fails}
+At the first later date compare all later labels. For each pair within a group use the earlier copy of one label as the anchor in (2). Its distance to its own later label is $\epsilon$ and to the other is $1+\epsilon$. Each within distance is therefore at least one in the units above. Every across distance is at most $1-1/m+\epsilon$.
+
+The threshold proof on page 7 works unchanged for groups of sizes $m+1,m$. Thus the sum within must not exceed the sum across. But the within sum is at least $m^2$ and the across sum at most
+\[
+ m(m+1)(1-1/m+\epsilon)=m^2-1+m(m+1)\epsilon<m^2 .
+\]
+The contradiction is invariant to rescaling. \hfill$\square$
+
+The theorem rules out certification by checking the joint feasibility of all subbooks of a fixed size. It leaves open algorithms that process many quotes together or propagate shared constraints across dates.
+
+\head{09}{A recursion for more general derivatives}
+The linear test uses the form of the exercise marks. A broader characterization is possible even when the marks are nonlinear. The cost is computational.
+
+\sub{Market specification}
+Take a finite calendar, finitely many primitives and finitely many contracts. A history $h$ records the allowed curve, fixing and contract variables to date. The choice of possible successor states can encode deterministic update rules, payment lags and previous fixings. It must allow independent continuation choices after each branch. Use standard Borel states, a trivial initial information set, unrestricted extra information, integrable discounted cash flows and a common strictly positive pricing system. Include all relevant primitive assets, with their dividends, and a one-step bond of price $d_i(h)>0$.
+
+Let $s_i(h)$ be the vector of ex-dividend primitive prices and $g_{i+1}(h')$ the vector of corresponding next values including dividends. Let $v$ collect all contract values just before any current payments or decisions. At a node, the deterministic rule $v=\Phi_i(h,z)$ combines continuation present values $z$ with current cash flows and exercise. Examples are $v^r=c^r+z^r$ for a coupon and $v^r=\max\{G^r,z^r\}$ for an exercise right. Include auxiliary contract values for any contingent continuation required.
+
+\sub{Theorem 5. A common convex hull at each node}
+Start with the terminal set $\mathcal V_n(h)$ given by final payoffs. Recursively put $v$ in $\mathcal V_i(h)$ exactly when there is a $z$ with $v=\Phi_i(h,z)$ and
+\[
+ \boxed{\frac{(s_i(h),z)}{d_i(h)}
+ \ \in\ \conv\{(g_{i+1}(h'),v'):\ h'\text{ allowed after }h,\
+                          v'\in\mathcal V_{i+1}(h')\}.}
+\]
+The observed vector of prices or its bid-ask box must intersect the initial set, applying any quoted linear combinations. Include the entire outstanding discount curve at the root. Use the ordinary convex hull. Taking its closure can admit unattainable prices.
+
+\textbf{Proof.} In a model the same conditional law must price all components. Its integrable barycenter lies in the ordinary convex hull of its full-measure support set. Indeed, a point in the relative interior of the closed hull is in the hull. On a supporting hyperplane equality of the mean forces support on that hyperplane, and induction reduces dimension. Apply this argument to successive conditional distributions, retaining continuation values together with states. Conversely any convex combination defines probabilities on successors. Attach their witnessing subtrees, keeping a branch label if two identical primitive states have distinct continuation values. The pricing equations and $\Phi_i$ then hold by induction. \hfill$\square$
+
+With $d$ coordinates in the hull, at most $d+1$ successors per node suffice by Caratheodory's theorem. This is related to martingale cubature [5]. For semialgebraic state and payoff rules the finite tree is an existential system of polynomial equalities and inequalities after handling denominators. The answer can be computationally expensive even when it is exact.
+
+\head{10}{What a desk can infer}
+\sub{Settlement, basis and exercise}
+The price test requires the full economics of the claims. Physical and cash-settled swaptions have different contractual payoffs [8]. In particular a par-yield cash annuity cannot be replaced by the traded fixed-leg annuity. The date of exercise can precede swap start. If the floating leg telescopes, the first bond in the exercise value is then the start bond. The simple three-smile proof on page 3 uses exercise at the start and two unit coupons.
+
+The seven-date inequality only uses additive marks, no payments before the comparison dates and realizable physical option values. This part can survive stochastic basis when the swap schedules actually concatenate. The constructive models in this note use one curve. Already fixed coupons, payment lags, compounding in arrears and separate forecasting curves require their own equations.
+
+\sub{One multi-curve extension of the linear test}
+Suppose a simple floating index $L$ fixes at $r$ and pays $\alpha L$ at $j>r$ under a common discount agreement. Its value before fixing is the value of a traded or consistently valued coupon claim. At each date-$r$ node introduce a signed variable $z_h$ for the weighted value of that coupon, zero if $m_h=0$. Then a caplet has weighted positive-part argument
+\[
+                 z_h-\alpha K M_h(j).
+\]
+At earlier nodes the coupon mark in state-price units is the sum of the corresponding descendant $z_h$. Use these marks in physical swaption exercise and in the initial forward and swap quotes. Impose any given interval bounds on $L$ by bounding $z_h$ relative to $\alpha M_h(j)$. On a surviving fixing node define $L_h=z_h/(\alpha M_h(j))$. This proves sufficiency. Aggregating the original discounted coupon payments proves necessity exactly as on page 5. All exposures to the same fixing and payment must share the variable. This extension covers free simple fixings with exposures valued no later than fixing. Restrictions linking the index to a compounded path, or new options on already fixed coupons, require additional treatment.
+
+\sub{How to use observed premiums}
+Use synchronized bid and ask premiums, consistent units and the applicable discount and forward curves. Option volatilities must first be converted using their quotation conventions. At a single strike $K$, insert the bids on the left and asks on the right of (3), after the same parity conversion for a known swap mark. If the inequality fails, even the most favorable choice of option marks in those intervals is inconsistent. This concerns initial option spreads only.
+
+For a general book, omit the interval on an unquoted instrument and optimize its premium over the same feasible variables. In the bounded case with a positive lower discount bound the extrema are attained. Otherwise test endpoint membership separately. Once a feasible curve and premiums are found, fitting a preferred dynamic model remains a separate task.
+
+\head{11}{Certificates in exact arithmetic}
+Each row gives a separate joint model using the construction on page 8. In the table, $S(w)$ denotes a cut with the listed digits on one side and weight $w$ in premium basis points. Thus $37(4)$ contributes 4 bp to a pair if exactly one endpoint lies in $\{3,7\}$. The first row fits the repaired prices. Each other row fits the original prices after removing just the indicated pair. Empty cuts are omitted.
+
+\begingroup\small\renewcommand{\arraystretch}{1.26}
+\begin{tabular}{@{}p{.13\linewidth}p{.83\linewidth}@{}}
+\toprule
+Book & Cuts and weights in bp\\ \midrule
+Repair & $3(1)$ $5(4)$ $23(3)$ $37(4)$ $57(2.5)$ $236(4)$ $256(2.5)$ $357(2.5)$ $2356(2.5)$ $23567(4)$ $234567(3)$\\
+Omit 34 & $37(1)$ $57(9)$ $256(10)$ $257(1)$ $457(1)$ $2467(1)$ $3567(1)$\\
+Omit 35 & $3(1)$ $357(10)$ $2356(10)$ $2367(1)$ $2567(1)$ $3467(1)$ $34567(1)$\\
+Omit 15 & $5(1)$ $23(1)$ $37(9)$ $57(1)$ $236(9)$ $256(1)$ $356(1)$ $357(1)$ $23567(1)$ $234567(2)$\\
+Omit 27 & $2(1)$ $3(10)$ $5(10)$ $7(1)$ $24(1)$ $256(1)$ $357(1)$ $457(1)$ $23567(9)$\\
+Omit 14 & $5(2)$ $37(9)$ $47(1)$ $57(1)$ $457(8)$ $3457(1)$ $3567(2)$ $24567(2)$ $234567(6)$\\
+Omit 26 & $3(9)$ $25(9)$ $36(1)$ $57(1)$ $237(2)$ $2356(1)$ $3457(1)$ $3567(9)$ $34567(1)$\\
+Omit 36 & $3(4)$ $5(2)$ $23(2)$ $37(2)$ $236(2)$ $256(7)$ $357(8)$ $2356(1)$ $2567(1)$ $23567(1)$ $24567(2)$\\
+Omit 37 & $3(11)$ $5(2)$ $7(2)$ $26(1)$ $57(8)$ $236(1)$ $2356(8)$ $3567(2)$ $234567(2)$\\
+Omit 46 & $3(2)$ $25(2)$ $26(1)$ $37(2)$ $57(1)$ $236(6)$ $256(7)$ $457(2)$ $2356(1)$ $23567(9)$\\
+Omit 47 & $26(1)$ $37(11)$ $57(8)$ $257(2)$ $2346(1)$ $23456(1)$ $23567(11)$\\
+Omit 56 & $5(9)$ $7(1)$ $56(1)$ $236(9)$ $237(1)$ $357(10)$ $457(2)$\\
+Omit 57 & $5(11)$ $23(1)$ $37(10)$ $47(1)$ $267(1)$ $2356(9)$ $3567(1)$ $234567(1)$\\
+\bottomrule
+\end{tabular}\endgroup
+\sub{A check by hand}
+For pair $34$ in the repair row, digit 4 appears only in the last cut, which also contains digit 3. The other cuts containing 3 contribute $1+3+4+4+2.5+2.5+4=21$ bp. For pair $14$ only the last cut separates the dates, giving 3 bp. The program also prices the exercise cash flows from scratch for every row.
+\sub{Independent calculation}
+A separate floating-point state-price program for the twelve quotes with one-step discounts in $[.5,1]$ returned a minimum uniform adjustment of $1.000000000000609$ bp and zero for each deletion. Its full decision tree had 13,589 nodes. The analytic lower bound and rational constructions establish exactness independently of numerical solver tolerances.
+\head{12}{Replication and sources}
+\sub{Running the code}
+With Python 3.10 or later, use the following commands in the same directory. The exact solver was tested with the Python package \texttt{z3-solver} version 5.5.0.0.
+\begin{verbatim}
+python -m pip install z3-solver
+python rates_panel.py --out certificates.json
+python rates_panel.py --example > book.json
+python rates_panel.py book.json --out tree.json
+\end{verbatim}
+The audit checks the two-payer example, the 32 possible five-point cuts, twelve deletion models, the one-bp repair, strict support and a signed-rate example. It also checks a cap, a European and a Bermudan jointly, then rejects a contradictory price. For the three-smile identity, 240 exact comparisons cover both signs of rates. Each compares positive variation with all 24 assignments of four equally weighted atoms, the attained lower price and an additional martingale spread. All comparisons use rational arithmetic. Different valid cut representations may be returned.
+
+The JSON interface covers the finite bond-linear contracts of page 4. Supply exact decimal strings or fractions. A fitted tree gives parent indices and time-zero state-price masses. Remove zero-mass nodes and use the formula on page 5. The number of decision patterns can grow exponentially. The example with twelve quotes is verified by compact exact witnesses. The code does not automate the infinite tests, multi-curve extension or nonlinear recursion.
+
+\sub{Relation to the literature}
+The necessity of complementary-tenor checks, convex order, cut inequalities and finite martingale cubature have antecedents [2--5]. Robust fixed-income pricing and feasibility across rates panels are active research areas [6,7]. The rate-specific arguments here include the explicit decision tree with strict support, the conversion of five-point geometry into prices across expiries, and the proof that no fixed subbook size suffices. These are mathematical arguments. No claim of publication priority or actual market mispricing is made.
+
+\small
+[1] A. Cousin, A. Deleplace and A. Misko (2022). \go{https://doi.org/10.3390/risks10120232}{Gaussian Process Regression for Swaption Cube Construction under No-Arbitrage Constraints}. \emph{Risks} 10, 232. Section 2, Proposition 1.
+
+[2] S. Johnson and B. Nonas (2009). \go{https://doi.org/10.1002/wilj.11}{Arbitrage-free construction of the swaption cube}. \emph{Wilmott Journal} 1, 137--143.
+
+[3] L. Leskela and M. Vihola (2017). \go{https://doi.org/10.3150/16-BEJ827}{Conditional convex orders and measurable martingale couplings}. \emph{Bernoulli} 23, 2784--2807. See the Strassen theorem.
+
+[4] M. Deza and M. Laurent (1997). \go{https://doi.org/10.1007/978-3-642-04295-9}{Geometry of Cuts and Metrics}. Springer. See hypermetric and pentagonal inequalities.
+
+[5] M. Beiglbock and M. Nutz. \go{https://www.math.columbia.edu/~mnutz/docs/martingaleIneqs.pdf}{Martingale Inequalities and Deterministic Counterparts}. Theorem 5.1.
+
+[6] B. Acciaio, M. Beiglbock and G. Pammer (2021). \go{https://doi.org/10.1111/mafi.12328}{Weak transport for non-convex costs and model-independence in a fixed-income market}. \emph{Mathematical Finance} 31, 1423--1453.
+
+[7] S. Huang (2026). \go{https://kspectra.ai/papers/quote-completion-quadratic-tail-boundary/}{Quote Completion at the Quadratic Tail Boundary for Joint Rates Panels}. Online working paper. Theorems 5.2 and 6.15 are particularly relevant.
+
+[8] ISDA. \go{https://www.isda.org/a/KcigE/ISDA-2021-Definitions-Consolidated-Confirmation-Templates-COLOUR-CODED.pdf}{2021 Definitions, consolidated confirmation templates}. See swaption exercise and settlement elections.
+\end{document}
