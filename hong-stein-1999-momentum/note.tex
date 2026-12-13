@@ -1,0 +1,391 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=25mm,top=25mm,bottom=24mm,headheight=15pt,headsep=12pt,footskip=26pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,fancyhdr,xcolor,hyperref}
+\definecolor{ink}{HTML}{152D42}
+\definecolor{teal}{HTML}{006F70}
+\definecolor{muted}{HTML}{466074}
+\definecolor{wash}{HTML}{EAF5F3}
+\hypersetup{hypertexnames=false,colorlinks=true,urlcolor=teal,linkcolor=teal,pdftitle={When does a momentum equilibrium exist?},pdfauthor={Research note}}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\sffamily\footnotesize\bfseries\color{teal} ASSET PRICING \quad / \quad RESEARCH NOTE}
+\fancyhead[R]{\sffamily\footnotesize\color{muted} Hong and Stein (1999)}
+\fancyfoot[L]{\sffamily\footnotesize\color{muted} MOMENTUM AND EQUILIBRIUM EXISTENCE}
+\fancyfoot[R]{\sffamily\small\bfseries\color{teal}\thepage}
+\renewcommand{\headrulewidth}{0.35pt}
+\setlength{\parskip}{5pt}
+\setlength{\parindent}{0pt}
+\setlength{\abovedisplayskip}{6pt}
+\setlength{\belowdisplayskip}{6pt}
+\setlength{\abovedisplayshortskip}{4pt}
+\setlength{\belowdisplayshortskip}{4pt}
+\newcommand{\hd}[2]{\clearpage{\sffamily\bfseries\color{teal}\small #1\par}\vspace{1pt}{\sffamily\bfseries\color{ink}\LARGE #2\par}\vspace{4pt}}
+\newcommand{\sub}[1]{\par\medskip{\sffamily\bfseries\large\color{teal}#1\par}\nobreak}
+\newcommand{\boxtext}[1]{\par\smallskip\begingroup\setlength{\fboxsep}{9pt}\noindent\colorbox{wash}{\begin{minipage}{\dimexpr\linewidth-2\fboxsep\relax}\color{ink}#1\end{minipage}}\par\endgroup\smallskip}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\Cov}{\operatorname{Cov}}
+\newcommand{\sinc}{\operatorname{sinc}}
+\newcommand{\re}{\operatorname{Re}}
+\newcommand{\dd}{\,d}
+\renewcommand{\arraystretch}{1.18}
+\raggedbottom
+\begin{document}
+\color{ink}
+{\sffamily\bfseries\color{teal}\small RESEARCH QUESTION \quad / \quad 13 DECEMBER 2026\par}
+\vspace{6pt}
+{\sffamily\bfseries\fontsize{25}{29}\selectfont When does a momentum\\equilibrium exist?\par}
+\vspace{5pt}
+{\large A divisibility condition in the Hong and Stein model\par}
+\vspace{8pt}
+
+Suppose a momentum trader holds a position for one period. When fundamental news takes five periods to diffuse, a stationary equilibrium exists for any finite positive risk tolerance. At six periods, equilibrium disappears above a finite cutoff. At seven periods, it exists again for every finite risk tolerance.
+
+\sub{The question left by the paper}
+Hong and Stein (1999, pp.~2152--2153 and 2171--2172) establish existence for sufficiently small risk tolerance. Footnote 18 reports numerical difficulties when both risk tolerance and the diffusion length are large. For which holding horizons and diffusion lengths does their baseline model admit an equilibrium at \emph{every} finite positive risk tolerance?
+
+\boxtext{\textbf{Answer.} Let $j\ge1$ be the holding horizon and $z\ge3$ the number of equal diffusion periods. Under the strict root test of Appendix A, the condition is exactly
+\[
+                    2(j+2)\nmid z .
+\]
+If $z$ is a multiple of $2(j+2)$, the set of admissible positive risk tolerances is bounded. Section 2 gives the exact test for any particular risk tolerance.}
+
+\sub{The smallest exception}
+The table uses unit dividend shock variance and the paper's normalization of newswatcher demand. The final column sets aggregate risk tolerance $\gamma=1$. Exact polynomial root isolation gives the counts and the displayed coefficients are rounded.
+\begin{center}
+\begin{tabular}{@{}ccccl@{}}
+\toprule
+$j$ & $z$ & Admissible $\gamma$ & Roots at $\gamma=1$ & Momentum slope $\phi$\\
+\midrule
+1 & 5 & $(0,\infty)$ & 1 & $0.8174054110$\\
+1 & 6 & $(0,7/12)$ & 0 & No strict equilibrium\\
+1 & 7 & $(0,\infty)$ & 1 & $0.8325292267$\\
+\bottomrule
+\end{tabular}
+\end{center}
+The critical price cycle lasts $2(j+2)$ periods. Equal diffusion over an integer number of cycles removes that frequency from the news process. Ordinarily it is precisely this frequency that makes trend following unprofitable as feedback approaches instability.
+
+\smallskip
+{\small\color{muted}The theorem concerns the baseline linear model with one lagged price change as the signal. Section 7 also proves uniqueness for the paper's main calibration. General uniqueness remains a separate question. Sections 8 and 9 explain why the treatment of unit roots matters and what happens if diffusion weights change slightly.\par}
+
+\hd{01 \quad / \quad MODEL}{The equilibrium equation}
+Write $R_t=P_t-P_{t-1}$. In Hong and Stein's steady state, the momentum order is $\phi R_{t-1}$, up to a constant. A cohort that enters at $t$ exits at $t+j$. Differencing their equation (5) and relabeling the innovations by the date when diffusion begins gives
+\begin{equation}
+ R_t=\frac{\sigma}{z}\sum_{k=0}^{z-1}\epsilon_{t-k}
+       +\phi(R_{t-1}-R_{t-j-1}),\qquad
+ \epsilon_t\ \text{iid }N(0,1).
+ \tag{1}
+\end{equation}
+Here $\sigma^2>0$ is the variance of the original dividend innovation. The newswatcher price impact equals one. The supply constant drops out. For integer $j\ge1$, set
+\[
+ n=j+2,\quad M_\ell(w)=\sum_{k=0}^{\ell-1}w^k,\quad
+ A_\phi(w)=1-\phi w+\phi w^{n-1}.
+\]
+A \emph{strict} solution requires $A_\phi$ to have all roots outside the closed unit disk, as in the paper's equation (A9). This is stronger than stationarity after common factors have been canceled. Normalize $r_t=zR_t/\sigma$. Its transfer function from $\epsilon$ is $M_z/A_\phi$.
+
+\sub{Why the first payoff lag is two}
+In normalized units the forecasting signal and payoff are
+\[
+ X=r_{t-1}, \qquad Y=\sum_{k=1}^j r_{t+k}.
+\]
+The price change at $t$ is already in the entry price. Define
+\[
+ a_k=\Cov(r_t,r_{t-k}),\quad a=a_0,\quad
+ c=\sum_{k=2}^{j+1}a_k,\qquad
+ v=ja+2\sum_{k=1}^{j-1}(j-k)a_k .
+\]
+Then $c=\Cov(X,Y)$, $v=\Var(Y)$ and $D=av-c^2>0$. In particular, the last shock $\epsilon_{t+j}$ has unit loading in $Y$ and is independent of $X$. By Gaussian regression, the conditional variance in original units is $(\sigma^2/z^2)D/a$. CARA demand in their equation (7) therefore gives
+\begin{equation}
+          \phi D=g c,\qquad g=\gamma z^2/\sigma^2 .
+          \tag{2}
+\end{equation}
+This normalization matters for the cutoff. For example, scaling $\sigma^2$ by four multiplies all finite cutoffs for $\gamma$ by four.
+
+\sub{Two short diffusion lengths}
+For $z=1,2$ the signal has zero covariance with the payoff at $\phi=0$, so zero trading solves (2) at every $\gamma$. For $z\ge3$,
+\[
+                  c(0)=\sum_{k=2}^{j+1}(z-k)_+>0 .
+\]
+The rest of the note takes $z\ge3$. All variances and covariances below are in normalized units unless otherwise stated.
+
+\hd{02 \quad / \quad THEOREM}{An exact existence test}
+Let $\theta=\pi/n$, $\beta=1/(2\cos\theta)$ and $\zeta=e^{i\theta}$. Define
+\[
+       G(\phi)=\frac{\sigma^2}{z^2}\frac{\phi D(\phi)}{c(\phi)}
+                \qquad \text{when }c(\phi)>0.
+\]
+\textbf{Theorem.} Under (1), (2) and the strict root test, every equilibrium has $0<\phi<\beta$. If $2n\nmid z$, a solution exists for each $0<\gamma<\infty$. If $2n\mid z$, then $c$ stays positive and $G$ extends continuously to $[0,\beta]$, with $G(0)=0$. Define
+\[
+ \Gamma_{j,z}=\max\{G(u)\mid u=\beta\ \text{or}\ 0<u<\beta,\ G'(u)=0\}.
+ \tag{3}
+\]
+This is a finite, strictly positive maximum over a finite set. A solution exists for every $0<\gamma<\Gamma_{j,z}$, and none exists for $\gamma>\Gamma_{j,z}$. At equality there is one if and only if an interior candidate attains the maximum.
+
+\sub{Proof of the stability interval}
+Put $B(w)=w-w^{n-1}$. A unit root requires $B(e^{it})$ to be real and nonzero. Since $B(e^{it})=-2i e^{int/2}\sin((n-2)t/2)$, necessarily $w^n=-1$, and then $B(w)=2\cos t$. The first crossing as $\phi$ increases from zero is at $\beta$, through $\zeta,\bar\zeta$.
+
+No later crossing restores stability. At every crossing,
+\[
+ \re\frac{w B'(w)}{B(w)}
+ =\re\left(1-\frac{(n-2)w^{n-2}}{1-w^{n-2}}\right)=\frac n2 .
+\]
+All such roots are simple. Differentiating $\phi B(w)=1$ along either real ray gives
+\[
+ \frac{d\log |w|}{d\log|\phi|}=-\re\frac{B(w)}{w B'(w)}<0.
+\]
+All crossings go inward. Stability holds near zero by $|\phi B(w)|<1$ on the disk for $|\phi|<1/2$. The full interval is $(-q_*,\beta)$, with $q_*=1/2$ for odd $n$ and $q_*=\beta$ for even $n$. Section 4 excludes nonpositive fixed points.
+
+\sub{Proof when the critical frequency receives news}
+The spectral representation of the autocovariances gives
+\[
+ c(\phi)=\int_{-\pi}^{\pi}K(t)\left|\frac{M_z(e^{it})}{A_\phi(e^{it})}\right|^2
+      \frac{dt}{2\pi},\qquad K(t)=\sum_{k=2}^{n-1}\cos(kt).
+\]
+Pairing $k$ with $n-k$ in the sum starting at one gives zero at $t=\theta$. Dropping the first lag therefore leaves $K(\pm\theta)=-\cos\theta<0$. Since $\zeta$ has order $2n$, $2n\nmid z$ is equivalent to $M_z(\zeta)\ne0$. As $\phi\uparrow\beta$, mass near each critical frequency diverges, since $|A_\phi(e^{it})|\le C(\beta-\phi+|t-\theta|)$ near $\theta$, and likewise at $-\theta$. Away from the two neighborhoods the integrand stays bounded. Hence $c\to-\infty$. The continuous residual $\phi D-gc$ starts negative and is positive at the first zero of $c$. This proves existence.
+
+\boxtext{\textbf{Economic mechanism.} The signal is observed one period before entry. On the critical cycle, a trader who buys after a positive signal will, on average, lose over the holding period. As feedback strengthens, that cycle eventually offsets the profit from slowly diffusing news.}
+
+\hd{03 \quad / \quad THE EXCEPTION}{When news averages over whole cycles}
+Suppose $z=2nm$ for a positive integer $m$. On $|w|=1$ the identity
+\[
+      A_\phi(w)+w^n\overline{A_\phi(w)}=1+w^n
+\]
+implies $|1+w^n|\le 2|A_\phi(w)|$. Since
+$M_z=(1+w^n)M_n(w)M_m(w^{2n})$, we have
+\begin{equation}
+ \left|\frac{M_z(w)}{A_\phi(w)}\right|^2
+ \le4 |M_n(w)M_m(w^{2n})|^2,\qquad a\le 2z .
+ \tag{4}
+\end{equation}
+The integrated bound follows from the $nm$ distinct unit coefficients in the product. Dominated convergence gives the limit of every covariance at $\beta$. Its value is computed by canceling the two common roots. The reduced filter retains unit impact, so $D(\beta)>0$.
+
+\sub{Completion of the theorem}
+Cancellation alone only bounds variances. We must also exclude a zero of the forecasting covariance before the boundary. Sections 5 and 6 prove
+\begin{equation}
+            c(\phi)\ge \frac{jz}{100}, \qquad 0\le\phi\le\beta .
+ \tag{5}
+\end{equation}
+As $v\le j^2 a$, this even gives $\Gamma_{j,z}\le400\beta j\sigma^2/z$. Continuity and the intermediate value theorem yield the interval in the theorem. Section 4 shows that $G$ is rational and nonconstant, so its interior critical points form a finite set. This proves (3), including the equality case.
+
+\textbf{Risk neutrality.} An unconstrained risk-neutral trader is willing to hold a finite prescribed position if the conditional expected payoff is zero, equivalent here to $c=0$. The argument in Section 2 produces such a slope when $2n\nmid z$. Equation (5) and Section 4 exclude one when $2n\mid z$. Thus the same divisibility test also classifies risk-neutral existence under the strict root rule.
+
+\sub{A cutoff in closed form}
+For $j=1,z=6$, the moment recursion on the next page gives
+\[
+ a=v=6+2\phi+2\phi^2,\qquad c=4-\phi^3+\phi^4,\qquad
+ G=\frac{\sigma^2\phi}{36}\left(\frac{a^2}{c}-c\right).
+\]
+Here $\beta=1$. To see strict monotonicity, put $r=a/c$. On $[0,1]$ one has $1<r<3$ since $a\in[6,10]$ and $c\ge4-27/256$. Also $a'\ge2$ and $c'\le1$. Consequently
+\[
+       (a^2/c-c)'=2ra'-(r^2+1)c'\ge4r-r^2-1>0 .
+\]
+The limiting values are $a=10$ and $c=4$. Thus the strict equilibrium is unique exactly when
+\[
+                    0<\gamma<\frac{7}{12}\sigma^2 .
+\]
+At equality only the boundary value $\phi=1$ fits, so it fails the strict test. Section 8 treats the alternative convention.
+
+\hd{04 \quad / \quad EXACT COMPUTATION}{Signs and finite polynomial tests}
+Let $h_i$ be the causal impulse coefficients of $1/A_\phi$, set $b_t=0$ for $t\le0$, and define $b_t=\sum_{i=0}^{t-1}(t-i)h_i$ for $t>0$. Then
+\[
+ b_t=t+\phi(b_{t-1}-b_{t-j-1}) \quad(t>0).
+\]
+If $u_t=M_z(L)\epsilon_t$ with $L$ the lag operator, then $\Cov(u_t,r_{t-k})=b_{z-k}$ for $k\ge0$. This follows by counting overlaps in the two moving sums. Taking covariances in (1) gives
+\begin{equation}
+ a_k=b_{z-k}+\phi(a_{|k-1|}-a_{j+1-k}),\quad 0\le k\le j+1 .
+ \tag{6}
+\end{equation}
+The system is nonsingular in the strict interval. For a homogeneous solution form the symmetric Toeplitz matrix $T=(a_{|i-k|})_{i,k=0}^j$. It satisfies $T=FTF^\top$, where $F$ has first row $(\phi,0,\ldots,0,-\phi)$ and unit subdiagonal. The upper left entry on the right is $2\phi^2(a_0-a_j)=a_0$ by the homogeneous equations for $a_0,a_1,a_{j+1}$. Stability gives $F^k\to0$, hence $T=0$ and $a_{j+1}=0$. All moments are therefore rational functions of $\phi$.
+
+\sub{Why a contrarian solution cannot fill a gap}
+Sum (6) from $k=2$ to $j+1$ to obtain
+\[
+ c=\sum_{k=2}^{j+1} b_{z-k}+\phi(a_j-a_0).
+\]
+For $\phi=-q\le0$ the last term is nonnegative. We show $b_t>0$ for every $t>0$. If $t<n$, the first $t$ coefficients of $1/A_\phi$ are $(-q)^i$ and the partial geometric sums are positive since $q<1$.
+
+For $t\ge n$ choose $Z=2n\lceil t/(2n)\rceil$. Let $s_k$ be the impulse coefficients of $M_Z/A_\phi$, zero for $k<0$. For $0\le k<t$, $s_k=\sum_{i=0}^k h_i$. Equation (4) holds at negative stable slopes too. The recursion and Cauchy--Schwarz give
+\[
+ b_t=t-q\sum_{k=t-j-1}^{t-2}s_k\ \ge\ t-q\sqrt{2Zj}.
+\]
+Here $Z\le2t$, and $4q^2j<n$. For odd $n$ the latter follows from $q<1/2$. For even $n$ use $q<\beta$ and $n\sin^2(\pi/n)\le2$, with equality at $n=4$ and the bound $\pi^2/n<2$ for $n\ge6$. Hence $b_t>0$, so $c>0$ for $z\ge3$ and (2) excludes $\phi\le0$.
+
+\sub{How to count solutions}
+Clear denominators in (2) after cancellation. Isolate its real polynomial roots together with the roots of $Q_{n-1}$, where $Q_0=Q_1=1$ and $Q_k=Q_{k-1}-\phi^2 Q_{k-2}$. The first positive zero of $Q_{n-1}$ is $\beta$ by the sine recursion $Q_k=\phi^k\sin((k+1)t)/\sin t$ at $2\phi\cos t=1$. Keep only roots inside $(0,\beta)$. Apply the same test to $G'$ for (3).
+
+\hd{05 \quad / \quad COVARIANCE BOUND}{A positive forecast at every stable slope}
+We prove (5). Take $z=2nm$, $0\le\phi<\beta$ and write
+\[
+ H(t)=|M_n(e^{it})|^2,\qquad
+ T(t)=\frac{|1+e^{int}|^2}{|A_\phi(e^{it})|^2}.
+\]
+By (4), $0\le T\le4$. For $0\le t\le\pi/n$ we also have
+\[
+ |A_\phi(e^{it})|^2
+ =1+4\phi\sin(jt/2)\bigl(\phi\sin(jt/2)-\sin(nt/2)\bigr)\le1
+\]
+because $0\le jt/2\le nt/2\le\pi/2$ and $\phi\le1$. Thus $T(t)\ge4\cos^2(nt/2)$ throughout this central interval.
+
+\sub{Group frequencies that share the same news multiplier}
+For $0\le t\le\pi/(2n)$ put $t_\ell=t+\ell\pi/n$ for $\ell=0,\ldots,2n-1$ and
+\[
+ S(t)=\sum_{\ell=0}^{2n-1}K(t_\ell)T(t_\ell)H(t_\ell).
+\]
+All terms share $|M_m(e^{2int})|^2$. The sum of the $H(t_\ell)$ is $2n^2$, since only the constant Fourier coefficient survives. As $K\ge-j$, the crude lower bound is $S\ge-8jn^2$. We improve the terms at the two angles closest to zero, with absolute angles $t$ and $\pi/n-t$ modulo $2\pi$.
+
+For either angle write $y=\pi x/n$ with $x\in[0,1]$. Jensen's inequality gives
+\[
+ \frac{K(y)}{j}\ge \cos(2\pi x/3)=d(x).
+\]
+Indeed, $s\mapsto\cos(\pi x\sqrt{s})$ is convex and decreasing on $[0,1]$ since $\sin u-u\cos u\ge0$ on $[0,\pi]$. The squared arguments satisfy
+\[
+ \frac49-\frac1{n-2}\sum_{k=2}^{n-1}\frac{k^2}{n^2}
+       =\frac{(n-3)(2n+3)}{18n^2}\ge0 .
+\]
+Also $H(y)\ge n^2\sinc^2(\pi x/2)$, with $\sinc u=\sin(u)/u$ and $\sinc 0=1$. Relative to $-4jH(y)$, the improvement is at least $4jn^2 f(x)$, where
+\[
+ f(x)=\sinc^2(\pi x/2)\left[1+\min(d(x),0)
+                 +\cos^2(\pi x/2)\max(d(x),0)\right].
+\]
+For a negative lower bound on $K$ use $T\le4$, and for a positive one use the central lower bound on $T$. The bracket is nonnegative in both cases.
+
+Section 6 proves $f(x)\ge 2(1-x)+x/100$. The two arguments are $x$ and $1-x$, so $S(t)\ge4jn^2/100$. Evenness covers negative $t$. Therefore
+\[
+ c=\int_{-\pi/(2n)}^{\pi/(2n)} S(t)|M_m(e^{2int})|^2\,\frac{dt}{2\pi}
+ \ \ge\ \frac{4jn^2}{100}\frac{m}{2n}=\frac{jz}{100}.
+\]
+Continuity gives the endpoint. \hfill$\square$
+
+\hd{06 \quad / \quad A FINITE CERTIFICATE}{The scalar inequality}
+The following rational calculation completes the proof for every $j$ and every multiple $z$ simultaneously. The loose constant $1/100$ keeps the verification short.
+
+\sub{A polynomial lower bound}
+Set $u=11x/7$, $v=44x/21$, and define the polynomials
+\[
+ S_6(u)=1-\frac{u^2}{6}+\frac{u^4}{120}-\frac{u^6}{5040},
+ \qquad
+ C_6(u)=1-\frac{u^2}{2}+\frac{u^4}{24}-\frac{u^6}{720}.
+\]
+The bound $\pi<22/7$, monotonicity of cosine and sinc on $[0,\pi]$, and the alternating Taylor remainder give
+\[
+ \sinc(\pi x/2)\ge S_6(u)>0,\qquad
+ \cos(\pi x/2)\ge C_6(u),\qquad d(x)\ge C_6(v).
+\]
+Here the first inequality uses $u\le11/7$. The tails after degree six decrease in absolute value for all arguments used here. On $[0,3/4]$, $C_6(u)>0$ and $d(x)\ge0$. If $C_6(v)$ is negative there, replacing the nonnegative product by a negative one remains a lower bound. On $[3/4,1]$, $1+C_6(v)>0$ since $C_6$ decreases on this range and $C_6(44/21)>-1$.
+
+It follows that $f(x)-2(1-x)$ is bounded below by $xP(x)$ on the first interval and $Q(x)$ on the second, with
+\[
+ P(x)=\frac{S_6(u)^2(1+C_6(v)C_6(u)^2)-2(1-x)}{x},
+ \qquad
+ Q(x)=S_6(u)^2(1+C_6(v))-2(1-x).
+\]
+The numerator of $P$ vanishes at zero. The division is exact.
+
+\sub{Verification with rational arithmetic}
+For each row below, write $p(l+(h-l)t)=\sum_{k=0}^D p_k t^k$. A polynomial on $[0,1]$ is a convex combination of its Bernstein coefficients, with weights $\binom{D}{i}t^i(1-t)^{D-i}$. The coefficients are
+\[
+             B_i=\sum_{k=0}^i p_k\frac{\binom{i}{k}}{\binom{D}{k}},
+             \qquad i=0,\dots,D .
+\]
+\begin{center}
+\begin{tabular}{@{}ccccc@{}}
+\toprule
+$p$ & $[l,h]$ & $D$ & Index of minimum & Certified lower bound\\
+\midrule
+$P$ & $[0,1/2]$ & 29 & 29 & $25/1000$\\
+$P$ & $[1/2,3/4]$ & 29 & 6 & $11/1000$\\
+$Q$ & $[3/4,1]$ & 18 & 3 & $110/1000$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Direct substitution gives the strict lower bounds in the table. Thus $P>1/100$ on the first two intervals and $Q>x/100$ on the last. The function \texttt{verify\_minorant} in the accompanying Python file reproduces all 79 rational comparisons. No sampling of $x$, $j$ or $z$ enters the proof. \hfill$\square$
+
+\hd{07 \quad / \quad APPLICATION}{Uniqueness at the published calibration}
+The existence theorem does not require global monotonicity of $G$. For a fixed pair of horizons, (6) also lets us certify uniqueness for the entire range of risk tolerances at once.
+
+\sub{A sign test over a continuum of risk tolerances}
+For each row below, let $N_c$ and $N_{G'}$ be the reduced polynomial numerators of $c$ and $G'$. The positive scaling $\sigma^2/z^2$ can be dropped. The table gives \emph{all} their roots in $(0,\beta)$, rounded to eight decimals. Each listed root is simple. The exact root counts and ordering use simultaneous rational isolation of the two numerators and $Q_{n-1}$.
+
+\begin{center}
+\begin{tabular}{@{}rrcccr@{}}
+\toprule
+$j$ & $z$ & Degrees & Zero of $c$ & Zero of $G'$ & $\phi$ at baseline\\
+\midrule
+6  &12 & 14, 46 & 0.52024115 & 0.53174619 & 0.44548643\\
+12 &12 & 16, 54 & 0.46085886 & 0.48724427 & 0.26053216\\
+18 &12 & 20, 70 & 0.45480909 & 0.48066369 & 0.20151943\\
+\midrule
+12 &27 & 31, 99 & 0.51262940 & 0.51275436 & 0.51035467\\
+12 &28 & 26, 78 & None & None & None\\
+12 &29 & 33, 105 & 0.51262969 & 0.51275486 & 0.51057348\\
+\bottomrule
+\end{tabular}
+\end{center}
+The last column uses $\gamma=1/3$ and $\sigma=1/2$. For each row with a zero $u$ of $c$, that zero precedes the only zero of $G'$. Since $G'(0)>0$, $G$ increases strictly from zero to infinity on $(0,u)$. Beyond $u$, $c<0$ rules out a positive slope. This proves uniqueness for \emph{every} finite positive $\gamma$ for each of these five rows.
+
+For $j=12,z=28$, both $c$ and $G'$ are strictly positive throughout the open interval. The cutoff is $G(\beta)\simeq0.4194330990\,\sigma^2$. The equilibrium is unique below it and absent at or above it. At the baseline variance the cutoff is approximately $0.10485827$.
+
+\sub{Independent check against the paper}
+For $j=z=12$, the calculation gives $\phi=0.2605321575$ and $\operatorname{sd}(R_t)=\sigma\sqrt{a}/z=0.2027593395$ at the baseline. These round to $0.2605$ and $0.2028$, respectively, in Table AII. The accompanying script checks all six columns of those two rows.
+
+\boxtext{\textbf{Reproduction.} Run \texttt{python hong\_stein.py} with SymPy installed. The script verifies the polynomial inequalities in Section 6, isolates the roots above and reproduces the examples. For a single case, run \texttt{python hong\_stein.py -{}-j 12 -{}-z 28 -{}-gamma 1/3 -{}-sigma2 1/4}. The last input is the variance.}
+
+\hd{08 \quad / \quad THE BOUNDARY}{What does stationarity require?}
+The published appendix tests the roots of the unreduced autoregressive polynomial. At a common unit root, a stationary return process can exist even though that test fails. The distinction changes the answer in an economically informative way.
+
+\sub{Fundamental shocks alone}
+When $2n\mid z$, the critical pair cancels in $M_z/A_\beta$. All other roots of $A_\beta$ lie strictly outside the unit circle. The reduced filter defines a causal stationary solution driven solely by dividend shocks. Its equilibrium condition is exactly $\gamma=G(\beta)$. If one allows this fundamental solution, the admissible interval becomes $(0,\Gamma_{j,z}]$.
+
+For $j=1,z=6$, for example,
+\[
+ \frac{1+w+\cdots+w^5}{1-w+w^2}
+        =1+2w+2w^2+w^3 .
+\]
+The reduced process has $a=10$ and $c=4$. Thus $7\sigma^2/12$ is included under this convention. For $2n\nmid z$ the critical poles remain, so the fundamental solution has infinite variance at the boundary.
+
+There are no further causal solutions driven by a square-summable linear filter of the dividend shocks alone. Beyond either stability endpoint an interior pole cannot cancel, as all zeros of $M_z$ are on the circle. At the negative endpoint, if cancellation occurs, the sign argument of Section 4 still gives $c>0$. Indeed $b_t\ge0$ by continuity and $a_0-a_j>0$ because the newest shock has positive variance. This rules out a negative fixed point.
+
+\sub{If an independent random cycle is admitted}
+This is a separate extension of the baseline information structure. To the normalized reduced return at $\beta$ add
+\[
+ Z_t=U\cos(t\theta)+V\sin(t\theta),\qquad U,V\ \text{iid }N(0,s),
+\]
+with amplitudes independent of all news. The process is stationary Gaussian with covariance $s\cos(k\theta)$ and satisfies $A_\beta(L)Z_t=0$. The additional price component can be taken to be $\beta\sum_{i=1}^j Z_{t-i}$ in normalized units, whose first difference is $Z_t$. Keep the same single forecasting signal.
+
+Write $a_*,v_*,c_*$ for the reduced moments. Set $d=\cos\theta$ and $h=|M_j(\zeta)|^2=\cot^2(\theta/2)$. Moments become $a_*+s$, $v_*+hs$ and $c_*-ds$. Equation (2) becomes
+\begin{equation}
+ \beta\left[(a_*+s)(v_*+hs)-(c_*-ds)^2\right]=g(c_*-ds).
+ \tag{7}
+\end{equation}
+For $\gamma\ge G(\beta)$ there is a unique $s\in[0,c_*/d)$ solving (7). The left side increases strictly since $h>d^2$ and $c_*>0$. The right side falls to zero. At $s=0$ the left side is weakly smaller. Thus this enlarged class supports every positive risk tolerance, using strict solutions below $G(\beta)$.
+
+\boxtext{\textbf{Example.} At $j=1,z=6,\gamma=\sigma^2=1$, (7) reduces to $3s^2/4+42s-60=0$. The positive root is $12\sqrt{6}-28$. This additional random cycle is outside the paper's strict root test.}
+
+\hd{09 \quad / \quad ROBUSTNESS}{Small changes in the timing of news}
+The cutoff requires exact cancellation. To see the economic consequence, keep (2) and replace $M_z$ in (1) by $W_\eta=M_z+\eta H$, where $H$ is a fixed real polynomial, $H(1)=0$ and $H(\zeta)\ne0$. For example, $H(w)=1-w$ shifts weight between the first two dates. This is a perturbation of the return equation, with the newswatcher price impact held fixed. Take $2n\mid z$ and $\gamma>\Gamma_{j,z}$.
+
+\sub{A limiting result}
+For every sufficiently small nonzero $\eta$, a strict equilibrium exists. Along \emph{any} sequence of positive strict solutions $\phi_\eta$,
+\[
+          1-\phi_\eta/\beta\ \sim\
+             \frac{2|H(\zeta)|^2}{n s}\eta^2 ,
+ \tag{8}
+\]
+where $s>0$ solves (7). The return covariances at each fixed lag converge to those of the reduced process plus the random cycle in Section 8.
+
+\textbf{Proof.} At zero feedback the covariance remains positive by continuity. At the critical frequency $W_\eta(\zeta)\ne0$, so the divergence argument in Section 2 proves existence. Compactness and continuity on every $[0,\beta-\delta]$ force $\phi_\eta\to\beta$, since otherwise a strict solution would exist at $\eta=0$.
+
+Put $e=1-\phi/\beta$ and $Q=\zeta B'(\zeta)/B(\zeta)$, with $\re Q=n/2$. Near $\theta$,
+\[
+ A_\phi(e^{i(\theta+t)})=e-iQt+O(t^2+e|t|).
+\]
+Its modulus is bounded below by a positive constant times $e+|t|$ locally. Rescale $t=eu$ at each critical frequency. For each fixed $k$, dominated convergence, using a multiple of $(1+u^2)^{-1}$, gives
+\[
+ e\int_{-\pi}^{\pi}\cos(kt)\left|\frac{H(e^{it})}{A_\phi(e^{it})}\right|^2
+ \frac{dt}{2\pi}\longrightarrow \frac{2}{n}|H(\zeta)|^2\cos(k\theta),
+\]
+since $\int_{\mathbb R}|1-iQu|^{-2}du=\pi/\re Q$. The unperturbed filter is uniformly bounded by (4), so the integrated cross term is $O(|\eta|\log(1/e))$. If $\eta^2/e$ diverged along a subsequence, this cross term would be $o(\eta^2/e)$ and $c$ would become negative, contradicting (2). Thus $\eta^2/e$ is bounded and the cross term tends to zero. Each subsequential limit contributes variance $s=(2/n)|H(\zeta)|^2\lim\eta^2/e$ and lag covariance $s\cos(k\theta)$. Uniqueness in (7) proves (8). \hfill$\square$
+
+\sub{References and scope}
+{\small Hong, H., and J. C. Stein (1999). \href{https://doi.org/10.1111/0022-1082.00184}{A Unified Theory of Underreaction, Momentum Trading, and Overreaction in Asset Markets}. \emph{Journal of Finance} 54, 2143--2184. See equations (5)--(7), footnote 18 and Appendix A, especially (A2), (A9) and Lemma A.2.\par
+Barrera, G., W. Barrera, and J. P. Navarrete (2025). \href{https://doi.org/10.1007/s10884-023-10331-w}{The Stability Region for Schur Stable Trinomials with General Complex Coefficients}. \emph{Journal of Dynamics and Differential Equations} 37, 1807--1833. The polynomial stability question belongs to this broader literature. The equilibrium test also requires the endogenous forecast covariance and CARA demand.\par}
+\end{document}
