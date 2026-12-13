@@ -9,7 +9,9 @@
 
 Take the competitive model on page 2. Let residual payoff risk shrink to zero at fixed positive information cost. Write X for per capita supply, T for the informed group's signed net trade and A for the event that the common signal comes from its absolutely continuous component. Allow the remaining probability to lie on countably many points. Along every equilibrium in the stated class,
 
-$$ \lambda\to 0,\qquad P\to\Theta,\qquad T\xrightarrow{L^2}\mathbf{1}_{A}(X-\mathbb{E}X). $$
+$$
+\lambda\to 0,\qquad P\to\Theta,\qquad T\xrightarrow{L^2}\mathbf{1}_{A}(X-\mathbb{E}X).
+$$
 
 If the continuous weight is p, the variance of net trade tends to p times supply variance. Expected absolute net trade tends to p times the mean absolute supply innovation. The result also covers non-Gaussian supply. It concerns trade between the two groups after netting out endowments.
 
@@ -30,7 +32,9 @@ If the continuous weight is p, the variance of net trade tends to p times supply
 
 A unit mass of competitive investors can buy the same signal Θ for c > 0 before trading. Utility is −exp(−aW), with a > 0. The safe gross return is one. Normalize initial wealth to zero and model X as outside net supply, unobserved by investors. Wealth before information costs is q(V − P) for position q. Positions are unrestricted. The risky payoff is
 
-$$ V=b\Theta+\sigma Z,\qquad Z\sim N(0,1),\qquad b=b(\sigma)>0,\qquad b(\sigma)\to1. $$
+$$
+V=b\Theta+\sigma Z,\qquad Z\sim N(0,1),\qquad b=b(\sigma)>0,\qquad b(\sigma)\to1.
+$$
 
 Θ, X and Z are independent. Θ is nonconstant and has finite exponential moments of every order. Supply has a bounded, positive, continuous, strictly log-concave density g on the real line and a finite exponential moment of |X| near zero. Take b continuous, with b = 1 as the baseline. To hold payoff variance fixed one may use b = √(1 − σ²/Var(Θ)) for small σ. Fixing variance need not fix the full payoff law.
 
@@ -38,11 +42,15 @@ $$ V=b\Theta+\sigma Z,\qquad Z\sim N(0,1),\qquad b=b(\sigma)>0,\qquad b(\sigma)\
 
 For informed share 0 < λ ≤ 1 the informed position is I = (bΘ − P)/(aσ²). Let U be the uninformed position. Market clearing, λI + (1 − λ)U = X, implies that the following statistic is observable from the price.
 
-$$ \delta=\frac{a\sigma^2}{b\lambda},\qquad Y=\Theta-\delta X,\qquad P=b\{Y+(1-\lambda)\delta U\}. $$
+$$
+\delta=\frac{a\sigma^2}{b\lambda},\qquad Y=\Theta-\delta X,\qquad P=b\{Y+(1-\lambda)\delta U\}.
+$$
 
 Seek a price conveying exactly Y. Differentiating the uninformed investor's conditional exponential loss and imposing clearing give
 
-$$ U=\frac{\mathbb{E}[X\exp(-ab\delta UX)\mid Y]}{\mathbb{E}[\exp(-ab\delta UX)\mid Y]},\qquad T=\lambda(I-X)=(1-\lambda)(X-U). $$
+$$
+U=\frac{\mathbb{E}[X\exp(-ab\delta UX)\mid Y]}{\mathbb{E}[\exp(-ab\delta UX)\mid Y]},\qquad T=\lambda(I-X)=(1-\lambda)(X-U).
+$$
 
 The right side decreases in U, with derivative −abδ times a tilted variance. At zero it equals m = E[X | Y], so the unique root lies between 0 and m. All tilts exist since X = (Θ − y)/δ given Y = y and the likelihood is bounded. Strict convexity suffices for optimality.
 
@@ -59,7 +67,9 @@ Put H = y + δU. Then H = M(y,U), the mean of t under the prior for Θ weighted 
 
 Write Lᵢ and Lᵤ for the ex ante exponential losses before the information fee. Integrate out the normal residual. Each loss is positive and at most one because zero investment is feasible.
 
-$$ L_I=\mathbb{E}\exp\left[-\frac{(b\Theta-P)^2}{2\sigma^2}\right],\qquad L_U=\mathbb{E}\exp\left[-aU(b\Theta-P)+\frac{a^2\sigma^2 U^2}{2}\right]. $$
+$$
+L_I=\mathbb{E}\exp\left[-\frac{(b\Theta-P)^2}{2\sigma^2}\right],\qquad L_U=\mathbb{E}\exp\left[-aU(b\Theta-P)+\frac{a^2\sigma^2 U^2}{2}\right].
+$$
 
 Entry requires Lᵢ / Lᵤ = ρ = exp(−ac) at an interior share. At zero entry the ratio must be at least ρ, and at full entry at most ρ. We use the no-information price at λ = 0, where U = X and P = bM∞(X) − aσ²X. Here M∞(x) is the prior mean tilted by exp(−abxΘ). This price is strictly decreasing in supply.
 
@@ -84,11 +94,15 @@ If δ has a positive finite subsequential limit, P tends to H(Y) at that limit b
 
 For any prior allowed on page 2, U − m → 0 in mean square as δ → 0. To see this, fix K and work on |m| ≤ K, so |U| ≤ K. In the tilted mean on page 2, the denominator is at least exp(−abδK²) by Jensen's inequality. Subtract m inside the numerator and use |exp(t) − 1| ≤ |t| exp(|t|). This gives
 
-$$ |U-m|\le ab\delta K e^{ab\delta K^2}\,\mathbb{E}[(|X|+K)|X|e^{ab\delta K|X|}\mid Y]. $$
+$$
+|U-m|\le ab\delta K e^{ab\delta K^2}\,\mathbb{E}[(|X|+K)|X|e^{ab\delta K|X|}\mid Y].
+$$
 
 The conditional expectation has bounded first moment for fixed K and small δ. The complement has uniformly small probability as K grows, by conditional Jensen. Convergence in probability upgrades to mean square since |U − m| ≤ |m| and E[m⁴] ≤ E[X⁴]. Thus
 
-$$ T=X-\mathbb{E}[X\mid Y]+o_{L^2}(1),\qquad \mathrm{Var}(T)=\frac{\mathbb{E}\,\mathrm{Var}(\Theta\mid Y)}{\delta^2}+o(1). $$
+$$
+T=X-\mathbb{E}[X\mid Y]+o_{L^2}(1),\qquad \mathrm{Var}(T)=\frac{\mathbb{E}\,\mathrm{Var}(\Theta\mid Y)}{\delta^2}+o(1).
+$$
 
 The variance identity uses Θ = Y + δX. This is the step that connects a portfolio choice problem to a statistical estimation problem.
 
@@ -96,7 +110,9 @@ The variance identity uses Θ = Y + δX. This is the step that connects a portfo
 
 Let μ = E[X] and write W = μ + (X − μ)1{Θ is an atom}. We show that m → W in mean square. First, E[X − W | Y] tends to zero. If f denotes the continuous part's density, integrating to p, its conditional projection has first absolute moment bounded by
 
-$$ \int |x-\mu|g(x)\int |f(y+\delta x)-f(y)|\,dy\,dx\ \longrightarrow\ 0. $$
+$$
+\int |x-\mu|g(x)\int |f(y+\delta x)-f(y)|\,dy\,dx\ \longrightarrow\ 0.
+$$
 
 Indeed, multiply the conditional mean by the density of Y and integrate its absolute value. Subtracting f(y) inside the integral over x costs zero. Translation continuity in L¹ and the bound 2p on the inner integral give the limit. Conditional Jensen bounds fourth moments and gives convergence in L².
 
@@ -113,7 +129,9 @@ Keep the notation on page 2. Let w = 1 − p be the total atomic mass and ρ = e
 
 If w < ρ, then λ/σ → a/k₀, where k₀ is the unique positive solution of
 
-$$ w+(1-w)\mathbb{E}\exp\left[-\tfrac12 k_0^2(X-\mu)^2\right]=\rho. $$
+$$
+w+(1-w)\mathbb{E}\exp\left[-\tfrac12 k_0^2(X-\mu)^2\right]=\rho.
+$$
 
 For finite subsequential limits of k this follows from page 4, since X − U converges to 1{A}(X − μ). If k diverged, the loss would vanish on A because X has a density. The remaining contribution would be at most w, too small. The left side falls strictly from one to w. In particular, a purely continuous signal and standard normal X give k₀ = √(exp(2ac) − 1), the Gaussian benchmark even for a nonnormal signal. If w ≥ ρ, no finite k works, so λ/σ → 0.
 
@@ -121,11 +139,15 @@ For finite subsequential limits of k this follows from page 4, since X − U con
 
 Suppose 0 < w < 1 is concentrated at t and the remaining mass has a bounded density f, including its weight 1 − w, continuous and positive at t. In an atom realization let X = x. Along this realization y = t − δx. The tilted-mean equation gives
 
-$$ \frac{x-U}{\delta}=\frac{\int(x-z)g(z)e^{-ab\delta Uz} f(t+\delta(z-x))\,dz}{w g(x)e^{-ab\delta Ux}+\delta\int g(z)e^{-ab\delta Uz} f(t+\delta(z-x))\,dz}. $$
+$$
+\frac{x-U}{\delta}=\frac{\int(x-z)g(z)e^{-ab\delta Uz} f(t+\delta(z-x))\,dz}{w g(x)e^{-ab\delta Ux}+\delta\int g(z)e^{-ab\delta Uz} f(t+\delta(z-x))\,dz}.
+$$
 
 For fixed x the untilted version implies m → x, so U stays bounded. Dominated convergence gives the limit B(x) = f(t)(x − μ)/(w g(x)). For w ≥ ρ the continuous contribution to the loss vanishes because k diverges. Consequently if w > ρ,
 
-$$ \frac{b\delta^2}{\sigma}\to h,\qquad w\,\mathbb{E}\exp[-h^2 B(X)^2/2]=\rho,\qquad \frac{\lambda}{\sigma^{3/2}}\to\frac{a}{\sqrt h}. $$
+$$
+\frac{b\delta^2}{\sigma}\to h,\qquad w\,\mathbb{E}\exp[-h^2 B(X)^2/2]=\rho,\qquad \frac{\lambda}{\sigma^{3/2}}\to\frac{a}{\sqrt h}.
+$$
 
 Indeed the first ratio cannot diverge because B(X) is nonzero almost surely. Each finite limit must solve the displayed equation, which has exactly one positive root. At w = ρ the equation requires h = 0, so λ/σ → 0 but λ divided by σ to the power 3/2 tends to infinity. Page 9 gives an exact rate for a Gaussian mixture at this boundary.
 
@@ -138,11 +160,15 @@ Indeed the first ratio cannot diverge because B(X) is nonzero almost surely. Eac
 
 Let X be standard normal and Θ take two values at distance Δ > 0 with fixed positive probabilities. Let Φ be the standard normal distribution function. Then
 
-$$ \lambda=\frac{a\sigma^2}{b\Delta}\left[\sqrt{2\log(1/\sigma)}+\Phi^{-1}(\rho)+o(1)\right]. $$
+$$
+\lambda=\frac{a\sigma^2}{b\Delta}\left[\sqrt{2\log(1/\sigma)}+\Phi^{-1}(\rho)+o(1)\right].
+$$
 
 **Proof.** In state i let s = ±1 point toward the other value, r = Δ/δ and πᵢ the prior probability of i. In the tilted posterior defining H, the log odds of the other state against i are
 
-$$ \ell=\log(\pi_j/\pi_i)-r^2/2-srX-abUs\Delta. $$
+$$
+\ell=\log(\pi_j/\pi_i)-r^2/2-srX-abUs\Delta.
+$$
 
 The wrong-state weight q = exp(ℓ)/(1 + exp(ℓ)) tends to zero in probability since U is tight and r → ∞. Exactly, bΘ − P = aσ²X − b(1 − λ)sΔq. Put z = [r²/2 − log(1/σ)]/r. Then log(q/σ)/r = −z − sX plus a term vanishing in probability. On any subsequence with z tending to an extended real limit z₀, the loss exp(−D²/2) tends in probability to the indicator of z₀ + sX > 0. Equality has probability zero. Boundedness and symmetry give limiting loss Φ(z₀), which must equal ρ. Thus z → Φ⁻¹(ρ). Solving the quadratic for r and substituting λ = aσ²r/(bΔ) proves the formula.
 
@@ -150,7 +176,9 @@ The wrong-state weight q = exp(ℓ)/(1 + exp(ℓ)) tends to zero in probability 
 
 For standard normal supply put γ = 1/δ². The second line of Step 3 gives, for any allowed signal, including a singular continuous one,
 
-$$ \mathrm{Var}(T)=\gamma\,\mathrm{mmse}(\Theta\mid\sqrt{\gamma}\Theta+G)+o(1),\qquad G\sim N(0,1) $$
+$$
+\mathrm{Var}(T)=\gamma\,\mathrm{mmse}(\Theta\mid\sqrt{\gamma}\Theta+G)+o(1),\qquad G\sim N(0,1)
+$$
 
 with independent G and minimum mean squared prediction error denoted by mmse. Wu and Verdú (2011, Theorem 15) identify the statistical limit for discrete and continuous mixtures. Theorem A also identifies the limiting random trade and the role of equilibrium entry.
 
@@ -169,11 +197,15 @@ Set b = 1, aσ² = 1/2, Θ normal with standard deviation 8 and mean zero, and X
 
 An outside observer chooses d in [−1,1] after seeing price and receives d cos(πΘ). At λ = 1/3 the scale is 3/2. The feasible action d = −cos(πY) gives, by symmetry and independence,
 
-$$ -\mathbb{E}[\cos(\pi Y)\cos(\pi\Theta)]\ \geq\ \frac{\exp[-(0.15\pi)^2/2]}{3\pi}>0.0949. $$
+$$
+-\mathbb{E}[\cos(\pi Y)\cos(\pi\Theta)]\ \geq\ \frac{\exp[-(0.15\pi)^2/2]}{3\pi}>0.0949.
+$$
 
 Here the uniform characteristic function at 3π/2 is −2/(3π), and the expected squared cosine is at least 1/2. At λ = 1/2 the scale is one. Even observing Θ − B before adding Gaussian noise gives optimal value at most
 
-$$ \int\left|\frac12\int_{-1}^{1}\cos(\pi(y+v))f(y+v)\,dv\right|dy\ \leq\ \frac{\|f'\|_1}{2}=\frac{\sqrt{2/\pi}}{16}<0.0499. $$
+$$
+\int\left|\frac12\int_{-1}^{1}\cos(\pi(y+v))f(y+v)\,dv\right|dy\ \leq\ \frac{\|f'\|_1}{2}=\frac{\sqrt{2/\pi}}{16}<0.0499.
+$$
 
 Here f is the signal density. Subtract f(y) inside the inner integral since a full cosine period averages to zero. The L¹ distance between f and its translate is at most |v| times the L¹ norm of its derivative. Adding independent noise cannot help. This strict reversal disproves the general Blackwell claim at fixed shares. The same reversal holds for d cos(πV) since residual risk multiplies both values by exp(−π²σ²/2).
 
@@ -188,7 +220,9 @@ For any real strike t, the best decision to accept a payoff Θ − t uses an upp
 
 **Characterization.** For a full real location parameter, a price with noise scale h Blackwell dominates one with scale k > h precisely when kX has the same distribution as hX plus an independent remainder. Consequently Conjecture 1 holds at every pair of positive informed shares exactly when X is self-decomposable, meaning that for every 0 < r < 1 one can write
 
-$$ X\ \overset{d}{=}\ rX'+D_r,\qquad X'\sim X,\qquad X'\ \mathrm{independent\ of}\ D_r. $$
+$$
+X\ \overset{d}{=}\ rX'+D_r,\qquad X'\sim X,\qquad X'\ \mathrm{independent\ of}\ D_r.
+$$
 
 This applies to the experiment indexed by all real signal values. It also applies under a prior with strictly positive density if a garbling is required only almost everywhere. Both output laws are continuous in the state in total variation by continuity of translated densities, so equality extends to every state. The necessity claim is not imposed on a finite signal support.
 
@@ -213,23 +247,31 @@ If supply X = μ + sN shrinks toward μ, U → μ in L² uniformly in λ > 0 wit
 
 With standard normal X, take Θ to be zero with probability w and drawn from a centered normal with standard deviation τ > 0 otherwise. Put p = 1 − w. When w = ρ = exp(−ac), the boundary left by page 5 has the following exact rate.
 
-$$ \lambda \ \sim\ a\tau^{-1/3}\sigma^{4/3}. $$
+$$
+\lambda \ \sim\ a\tau^{-1/3}\sigma^{4/3}.
+$$
 
 **Proof.** Use k = bδ/σ → ∞ and h = kδ → 0 from page 5. Recall that D = k(X − U) + aσU. Because exp(−D²/2) has bounded derivative and U has bounded first moment, dropping aσU costs O(σ) = o(h) in the loss. The uninformed loss is 1 + O(δ) by Jensen's inequality, Cauchy-Schwarz and the price identity on page 3. This error too is o(h).
 
 **Continuous draws.** Conditional on Y and the normal component, X has mean m₁ = −δY/(τ² + δ²) and variance v = τ²/(τ² + δ²). Completing the square gives the conditional informed loss after the omission above,
 
-$$ (1+k^2v)^{-1/2}\exp\left[-\frac{k^2(m_1-U)^2}{2(1+k^2v)}\right]. $$
+$$
+(1+k^2v)^{-1/2}\exp\left[-\frac{k^2(m_1-U)^2}{2(1+k^2v)}\right].
+$$
 
 Multiplied by k, this is bounded for small δ and tends in probability to one on continuous draws since U → 0 there. The component's mean loss is therefore asymptotic to 1/k.
 
 **Atomic draws.** Given Θ = 0 and X = x, we have Y = −δx. Write R for the tilted posterior odds of the continuous component versus the atom and C = p/(wτ). The Gaussian tilt gives
 
-$$ R=\frac{p\delta}{w\sqrt{\tau^2+\delta^2}}\exp\left[\frac{vx^2}{2}+ab\delta Uvx+\frac{v(ab\delta U)^2}{2}\right],\qquad x-U=\frac{R}{1+R}v(x+ab\delta U). $$
+$$
+R=\frac{p\delta}{w\sqrt{\tau^2+\delta^2}}\exp\left[\frac{vx^2}{2}+ab\delta Uvx+\frac{v(ab\delta U)^2}{2}\right],\qquad x-U=\frac{R}{1+R}v(x+ab\delta U).
+$$
 
 By symmetry take x ≥ 0, so 0 ≤ U ≤ x. On x ≤ √(4 log(1/h)), uniformly R = (1 + o(1))Cδ exp(x²/2), since δ < h eventually. The omitted normal tail is o(h). Substitute z = hx exp(x²/2) into the integral for the atomic loss deficit, one minus its conditional mean. With φ the standard normal density,
 
-$$ \frac{2\phi(x)\,dx}{h}=\sqrt{2/\pi}\,\frac{x^2}{1+x^2}\,\frac{dz}{z^2}. $$
+$$
+\frac{2\phi(x)\,dx}{h}=\sqrt{2/\pi}\,\frac{x^2}{1+x^2}\,\frac{dz}{z^2}.
+$$
 
 For fixed z > 0, x → ∞, R → 0 and k(x − U) → Cz. On the truncated range |k(x − U)| is bounded by a constant times z, so the transformed integrand is bounded by a constant times min(1,z²)/z². Dominated convergence gives the deficit divided by h as √(2/π) times the integral of [1 − exp(−C²z²/2)]/z² over positive z, equal to C by integration by parts.
 
@@ -250,7 +292,9 @@ For fixed z > 0, x → ∞, R → 0 and k(x − U) → Cz. On the truncated rang
 
 **5. Noise, information and welfare.** With fixed entry more Gaussian supply noise degrades the price experiment. The utility implication can fail because noise also creates opportunities to trade. Take a = b = σ = 1, Θ standard normal, X normal with mean zero and variance s², λ = 1/2. Then δ = 2, Var(V | Y) = (1 + 8s²)/(1 + 4s²) and U = m(1 + 4s²)/(1 + 6s²) by the Gaussian tilt. As Var(m) = 4s⁴/(1 + 4s²), the optimized utility is
 
-$$ -L_U=-\mathbb{E}e^{-\mathrm{Var}(V\mid Y)U^2/2}=-\left[1+\frac{4s^4(1+8s^2)}{(1+6s^2)^2}\right]^{-1/2}. $$
+$$
+-L_U=-\mathbb{E}e^{-\mathrm{Var}(V\mid Y)U^2/2}=-\left[1+\frac{4s^4(1+8s^2)}{(1+6s^2)^2}\right]^{-1/2}.
+$$
 
 It rises from −0.759 to −0.478 as s goes from one to two. This checks the utility clause for investors with zero initial risky positions. GS's separate interior Gaussian result that entry rises and informativeness stays constant as noise rises is unaffected.
 
