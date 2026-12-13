@@ -1,6 +1,8 @@
 # llm-proofs
 
-A small collection of finance and economics proofs I am working through while experimenting with how to teach finance with LLMs. Each folder includes a full derivation, Python verification, and a standalone Lean 4 (`Verify.lean`) check of the core algebraic lemmas and certificates.
+A small collection of finance and economics proofs I am working through while experimenting with how to teach finance with LLMs. The topics were chosen almost at random by me. Some come from old notes I have where I don’t understand some results, some from me trying to understand the paper etc…
+
+Each folder includes a full derivation, Python verification, and a Lean 4 (`Verify.lean`) check.
 
 ## Contents
 
