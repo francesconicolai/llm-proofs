@@ -1,6 +1,6 @@
 # llm-proofs
 
-A small collection of finance and economics proofs I am working through while experimenting with how to teach finance with LLMs. The topics were chosen almost at random by me. Some come from old notes I have where I don’t understand some results, some from me trying to understand the paper etc…
+A small collection of finance and economics proofs I am working through while experimenting with how to teach finance with LLMs. The topics were chosen almost at random by me. Some come from old notes I have where I don’t understand some results, some from me trying to understand the paper etc… Sometimes I read it carefully, sometimes less carefully. Use it at your own risk and peril...
 
 Each folder includes a full derivation, Python verification, and a Lean 4 (`Verify.lean`) check.
 
