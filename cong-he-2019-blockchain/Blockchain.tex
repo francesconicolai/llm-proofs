@@ -1,0 +1,375 @@
+% Self-contained source. Run pdflatex Blockchain.tex twice.
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=25mm,top=26mm,bottom=25mm,headheight=15pt,headsep=10mm,footskip=13mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,xcolor,titlesec,fancyhdr,microtype}
+\definecolor{ink}{HTML}{182B42}
+\definecolor{sea}{HTML}{006C67}
+\definecolor{soft}{HTML}{EDF5F3}
+\definecolor{dimmed}{HTML}{475E72}
+\usepackage[colorlinks=true,linkcolor=sea,urlcolor=sea,pdfauthor={Research note},pdftitle={When does a blockchain sustain collusion?}]{hyperref}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5.5pt plus 1pt minus 1pt}
+\setlength{\emergencystretch}{2em}
+\setlength{\abovedisplayskip}{7pt plus 1pt minus 2pt}
+\setlength{\belowdisplayskip}{7pt plus 1pt minus 2pt}
+\linespread{1.055}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\footnotesize\color{sea}\bfseries FINANCIAL MARKETS}
+\fancyhead[R]{\sffamily\footnotesize\color{dimmed}Blockchain and collusion \quad / \quad Research note}
+\fancyfoot[L]{\sffamily\footnotesize\color{dimmed}Research note \quad / \quad 14 December 2026}
+\fancyfoot[R]{\sffamily\small\bfseries\color{sea}\thepage}
+\renewcommand{\headrulewidth}{0.35pt}
+\titleformat{\section}{\sffamily\Large\bfseries\color{ink}}{\textcolor{sea}{\thesection}}{0.65em}{}
+\titlespacing*{\section}{0pt}{0pt}{7pt}
+\titleformat{\subsection}{\sffamily\large\bfseries\color{sea}}{}{0pt}{}
+\titlespacing*{\subsection}{0pt}{9pt}{3pt}
+\newcommand{\lead}[1]{\textcolor{sea}{\sffamily\bfseries #1}\enspace}
+\newcommand{\eqbox}[1]{\par\begingroup\setlength{\fboxsep}{9pt}\noindent\colorbox{soft}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{#1}}\par\endgroup}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\step}[1]{\clearpage\section{#1}}
+\raggedbottom
+\begin{document}
+{\sffamily\bfseries\color{ink}\LARGE When does a blockchain sustain collusion?\par}
+{\large\color{dimmed}Public qualities, punishment profits and the cost of entry\par}
+\medskip
+A seller can be almost the best in the market and still receive a small share. Cong and He (2019, p.~1774) make that event observable before the seller prices. A cartel must deter an undercut in that event, even when the same seller would be content with its \emph{average} assignment given its own quality.
+
+\eqbox{\lead{Main result.} In the full-extraction trigger game, the most sustainable allocation minimizes the worst deviation gain. Give each lower-quality seller the smallest quota consistent with that gain and assign the remainder to the best. This solves the cutoff problem for any finite number of sellers. With strictly positive shares the optimum may be a limit.}
+
+\subsection{Three questions with different answers}
+\begin{tabular}{@{}p{.32\linewidth}p{.61\linewidth}@{}}
+\toprule
+Question & Answer under the specified implementations\\
+\midrule
+Can \emph{some} cartel form? & Yes, with sufficiently patient sellers and accurate monitoring. The two-seller example has infimum $0.82278221$, above the published test's feasible value $10/13$.\\[5pt]
+Can \emph{every} full-extraction rule survive? & Exactly when expected worst quality net of cost exceeds aggregate reversion profit. A counterexample violates this test.\\[5pt]
+Can one reproduce \emph{both} buyer surplus and welfare? & A construction works if entry reduces aggregate competitive profits. With a price floor a deviation guarantee can rule out replication under every punishment for some distributions.\\
+\bottomrule
+\end{tabular}
+
+\subsection{Reading guide}
+Sections 1--2 reconstruct verification and entry. Sections 3--6 derive the incentive test, solve the allocation problem and calculate the example. Sections 7--9 give replacements for Theorem 2.7 under explicit trading rules. Sections 10--12 cover imperfect verification, private quality and payoff uniqueness. Section 13 maps each numbered result to the derivation.
+
+The paper leaves some details of rationing, off-path beliefs and admissible losing offers unspecified. Each construction below says how those choices enter.
+
+\medskip
+\small\textbf{Source.} Lin William Cong and Zhiguo He, \emph{Blockchain Disruption and Smart Contracts}, Review of Financial Studies 32 (2019), 1754--1797, including Appendices A and B. \href{https://doi.org/10.1093/rfs/hhz007}{doi:10.1093/rfs/hhz007}. Page and equation numbers refer to this publication. This note is an independent analysis.\normalsize
+
+\step{Separate accuracy from variance}
+\lead{Equations (1)--(4), pp. 1765--1768.}
+A binary state $\omega$ equals one with probability $p$. A lottery picks validator $i$ with weight $w_i\ge0$, where $\sum_i w_i=1$, and outputs its report $z$. The validator gains $b_i$ from a wrong consensus and pays $h_i$ to lie. Lying raises the error probability by $w_i$ regardless of the other reports. Thus truth is optimal if $b_iw_i\le h_i$. Select truth at equality throughout, including in (3). With equal weights the indicator for lying is $\mathbf 1\{K<b_i/h_i\}$ for $h_i>0$.
+
+Let $r$ be the total weight of liars, constant across states. The error $D=\omega-z$ takes values $1,-1,0$ with probabilities $pr,(1-p)r,1-r$. Hence
+\[
+ \E D=(2p-1)r,\qquad \E D^2=r,\qquad
+ \Var D=\underbrace{4p(1-p)r^2}_{\Var(\E[D\mid\omega])}
+         +\underbrace{r(1-r)}_{\E[\Var(D\mid\omega)]}.
+\]
+Equation (4) retains only the first term. With equal weights, benefits 2 and costs $3/2,1/2$, one validator lies. At $p=1/2$ the variance is $1/2$ versus $1/4$ in (4).
+
+\lead{What is monotone?} Accuracy and mean squared error order channels by $r$. For $x<y$ the variance difference is $(y-x)[1-(2p-1)^2(x+y)]$. At $p=0.95$, reducing $r$ from 1 to $1/2$ raises variance from $0.19$ to $0.2975$. If $b_i\le B$, $h_i\ge H_0>0$ and $B\max_i w_i<H_0$, all reports are truthful. A growing headcount alone permits persistent concentration. For a nonlinear probability rule the incentive uses the change in that probability, e.g.\ $(x+w)^2-x^2$ for a squared rule at false mass $x$ in state zero.
+
+\subsection{Continuous reports in Appendix A}
+In (A1)--(A3), write $x_i=\omega+\eta_i$ and $b_i=B+\epsilon_i$. Completing the square in the report gives $y_i^*=x_i+hw_i b_i$, with loss $(y_i-y_i^*)^2/(2h)$ for $h>0$. The aggregate error is
+\[
+ \sum_i w_i\eta_i+hB\sum_iw_i^2+h\sum_iw_i^2\epsilon_i .
+\]
+For equal weights this is $\bar\eta+h(B+\bar\epsilon)/K$. Suppose noises are centered and pairwise uncorrelated within each family, with respective common variances $\sigma_K^2$ and $\sigma_\epsilon^2$. Assume also that $\bar\eta,B,\bar\epsilon$ are mutually uncorrelated. Then (A4)--(A6) give
+\[
+ \Var(z-\omega)=\sigma_K^2/K+h^2\Var(B)/K^2+h^2\sigma_\epsilon^2/K^3.
+\]
+Bounded $\sigma_K^2$ suffices for convergence. Monotonicity requires further control. A change from 1 at $K=2$ to 4 at $K=3$ raises the first term from $1/2$ to $4/3$.
+
+\step{Establish the competitive benchmark}
+\lead{Primitives.} A unit mass of buyers arrives independently each date with probability $\lambda\in(0,1]$. Each authentic seller delivers an item worth $q_i$ in expectation at cost $\mu\ge0$. Qualities are iid across sellers and dates, independent of demand, with a continuous strictly increasing CDF on $[\underline q,\bar q]\subseteq(0,1]$. Write $m_i=q_i-\mu\in[L,U]$ with $L>0$. Except in Sections 11--12, qualities are public before prices. Let $t$ and $s$ be the largest and second-largest margins among $n\ge2$ sellers.
+
+\lead{Bertrand selection.} All rivals quote cost. The best quotes $\mu+t-s$ and receives the ties at buyer surplus $s$. Raising price loses the sale, lowering it reduces revenue, and a rival cannot profit by supplying surplus above $s$. Thus conditional expected welfare, buyer surplus and aggregate seller profit are
+\[
+ W_n^B=\E t,\qquad C_n^B=\E s,\qquad J_n=\E(t-s).
+\]
+The symmetric ex ante profit per seller is $J_n/n$. Future flows from the next date in (5), (6), (8) and (9) multiply these expectations by $d\lambda/(1-d)$, where $0<d<1$. Adding an authentic draw weakly increases both order statistics pointwise and strictly increases each on an event of positive probability.
+
+\subsection{Propositions 2.1 and 2.4}
+Let $R=\max(q_A,q_B)$ and $q=q_C$. A traditional entrant perceived to be authentic with probability $\pi$ must offer $\pi q-p\ge R-\mu$ against a credible cost quote. With $p\ge\mu-\ell$ this requires $\pi q+\ell\ge R$. Thus first service is bounded below by the first active date meeting this test. Exclusion follows from $\pi\bar q+\ell<\underline q$. Equality permits ties. The posterior and credible cost competition matter.
+
+A cartel offering buyers zero surplus relaxes this obstacle. For example $\pi=0.4$, $q=1$, $\mu=0.25$ and $p=0.30$ leave the buyer $0.10$ at that posterior. Below we require an excluded outsider or a maintained belief and financing restriction that deter entry even then, e.g.\ $\pi\bar q<\mu$ with no losses and unchanged prior on such traditional offers.
+
+With verifiable delivery, payment zero on failure yields zero gross receipts for fraud. A positive fee deters mimicry. Given recognition of the separating offer, an authentic seller with $q>R$ wins at success price $\mu+q-R$ under the tie convention. At $(q,R,\mu)=(3/4,1/2,1/4)$ this is $1/2$. The price $2/3$ in the p.~1790 calculation would lose. The seller delivers with certainty.
+
+With entry before the draws, the probability of no first win over $k$ dates is $(1-\lambda/3)^k\to0$. Require the fee to be below the entrant's discounted gross profit, $\lambda J_3/[3(1-d)]$ for immediate competitive play. These are post-entry comparisons conditional on authenticity. Ex ante calculations must weight the two-seller branch and account for any real entry cost.
+
+\step{Implement monitoring and solve continuation values}
+\lead{Lemmas 2.2 and 2.6.} Consider anonymous measurable quotas $f_i(q)>0$ summing to one. Sellers offer price $q_i$ to all buyers. Demand is perfectly divisible, each seller can serve the whole market, and buyers trade at zero surplus. There is one offer per seller, no hidden channel, and sellers observe their own quantities. The quotas specify buyer tie-breaking. They impose no capacity limits on deviations.
+
+\eqbox{\lead{Implementation.} Among sellers offering the highest nonnegative utility, split demand in proportion to their prescribed quotas. If the winning set has quota mass $z<1$, each winner sees $f_i/z>f_i$ and every loser sees zero. If nobody trades all see zero. Thus on active dates all sellers agree on whether their quantities differ from their quotas. This includes the seller who steals the market.}
+
+On the blockchain everyone also observes activity (Assumption 2). Trigger reversion on active mismatches only. Traditionally any mismatch triggers reversion, including zero demand. A tie among all sellers at a common changed utility need not be detected, since no unilateral price deviation can create it. In reversion count calendar dates, ignore sales and play the competitive equilibrium of Section 2. This implements a common phase after every offer profile without observing rivals' prices. If only a binary own-sales indicator is available or buyers receive different offers, the construction needs further monitoring. Zero quotas also require care.
+
+\subsection{The recursion in (A7)--(A24)}
+Write $a=1-\lambda$ traditionally and $a=0$ on chain. Conditional on activity let $M=\E[f_i m_i]$, $N=J_n/n$ and $G=M-N$. Let $V$ and $Z$ be ex ante values in cooperation and at the start of a punishment lasting $T\ge1$ periods. Put $r=d^T$, or $r=0$ for permanent reversion. Independence gives
+\[
+ V=\lambda M+d[(1-a)V+aZ],\qquad
+ Z=\lambda N\frac{1-r}{1-d}+rV .
+\]
+Subtracting and solving gives
+\[
+ d(V-Z)=\frac{d\lambda(1-r)G}{1-d+ad(1-r)}.
+\]
+The denominator is positive. The same linear system works for any flow. Starting in cooperation, the normalized discounted weight on competitive periods is
+\[
+ \rho=\frac{ad(1-r)}{1-d+ad(1-r)} .
+\]
+Indeed substituting zero and one for $M,N$ gives $(1-d)V/\lambda=\rho$. Consequently normalized buyer surplus is $\rho C_n^B$ and welfare is $(1-\rho)nM+\rho W_n^B$. Punishment length can change both quantities, even when quotas stay fixed.
+
+\lead{Explicit transfers.} A separate, enforceable agreement can confiscate the full gain from covered deviations and so deter them weakly even without future punishment. This requires observability of the relevant sales and enforceable transfers. Efficient routing by itself says nothing about whether buyers pay competitive prices.
+
+\step{Test deviations after observing the entire profile}
+At a realized profile seller $i$ can offer $q_i-\eps$ and take all active demand. The gain approaches $(1-f_i)m_i$. A higher price loses customers. With the transitions of Section 3 and
+\[
+ H=\mathop{\mathrm{ess\,sup}}_{q}\max_i (1-f_i(q))m_i,
+\]
+the exact condition for almost-sure optimality is
+\[
+ \boxed{\quad d\lambda(1-r)G\ \ge\ H[1-d+ad(1-r)] .\quad} \tag{IC}
+\]
+For optimality at every profile use a supremum or prescribe feasible behavior on null profiles. Inactive dates have identical consequences in the deviation comparison. If sellers price before learning activity, both active gains and active continuation losses acquire the same factor $\lambda$. A strict failure permits a strictly positive price cut on a positive-probability set.
+
+For sufficiency, the local comparison holds at every reached phase, including reversion. Iterating it bounds any $k$-period deviation plus the discounted prescribed continuation by today's value. Bounded continuation values make the terminal term vanish. Excessively loss-making deviations can be discarded. This explains the importance of synchronizing phases.
+
+\subsection{Propositions 2.3 and 2.5}
+For $G\le0$ no rule with $H>0$ passes. For $G>0$, permanent reversion requires
+\[
+ d\ge D_T(H,G)=\frac{H}{\lambda(H+G)}
+ \quad\text{or}\quad
+ d\ge D_B(H,G)=\frac{H}{H+\lambda G}
+\]
+in the traditional or blockchain regime, respectively. A threshold at least one gives no admissible discount. At $\lambda<1$ the blockchain cutoff is strictly lower for the same rule. At $\lambda=1$ the tests coincide.
+
+For finite $T$, set $S_T(d)=d+\cdots+d^T$. Division by $1-d$ gives
+\[
+ (\lambda G-aH) S_T(d)\ge H .
+\]
+A cutoff in $(0,1)$ exists exactly when $T(\lambda G-aH)>H$, and is then the unique root by strict monotonicity. Removing false alarms strictly lowers an existing traditional root if $\lambda<1$. When neither root exists there is no strict ranking of feasible discount sets. Some finite punishment works exactly when the permanent test holds strictly, since $S_T(d)\uparrow d/(1-d)$.
+
+\lead{Where averaging fails.} The printed gain $\bar H=\sup_x (1-\E[f_i\mid q_i=x])(x-\mu)$ averages over other qualities before testing the deviation. With consistent null-set conventions $\bar H\le H$. It yields a necessary test, and it can miss a deviation by a good seller who sees a still better rival.
+
+\step{Solve the quota problem for any number of sellers}
+Write $k=n-1$ and $h_0=kU/(k+1)$. On the positive-probability event that all margins exceed $U-\eps$, some share is at most $1/n$. Thus $H\ge h_0$ by passage to the limit. Use the closed simplex temporarily. For a cap $h\ge h_0$ the individual constraint is
+\[
+ f_i\ge b_h(m_i),\qquad b_h(x)=\max\{0,1-h/x\}\le 1/n .
+\]
+Give the $k$ lower sellers, with margins $x_j$, these lower bounds. The residual is at least $1/n$ and goes to the highest seller. Split residuals symmetrically at ties. This maximizes profit profile by profile since each extra unit sent to $j$ costs $t-x_j$. Subtracting the aggregate punishment profit gives the maximal per-seller excess rent
+\[
+ G(h)=\frac1n\E\left[s-\sum_{j=1}^k b_h(x_j)(t-x_j)\right].
+\]
+
+\eqbox{\lead{Optimal quota theorem.} $G(h)>0$ and $G(h)/h$ is strictly decreasing for $h_0\le h\le U$. Hence the two infimal cutoff formulas in Section 4 use $(H,G)=(h_0,G(h_0))$. The same ratio optimizes the finite-duration test.}
+
+\lead{Proof.} For each lower seller with $x>h_0$, $k(t-x)<x\le s$. For $x\le h_0$ its required share vanishes. Thus the sum subtracted above is strictly less than $s$. For caps $h_0\le a<b$, the inequality
+\[
+ b\, b_a(x)-a\, b_b(x)\le b-a
+\]
+holds by substitution when $x>b$, by $x\le b$ when $a<x\le b$, and trivially below $a$. Multiplying by $t-x$ gives strictly less than $(b-a)s/k$ in all cases, since the left side vanishes for $x\le a$. Sum and take expectations to obtain $bG(a)>aG(b)$. Both cutoff formulas decrease in the rent-to-gain ratio. \hfill$\square$
+
+\lead{Endpoints.} Mixing the optimizer with arbitrarily little equal sharing keeps the cap and approaches its rent. If $L<h_0$, a lower seller has $x<h_0$ with positive probability and strict interiority then forces a strict loss relative to the optimizer. No higher cap compensates. If $L\ge h_0$ the rule is positive almost surely. Use equal shares on null boundary profiles as needed. At an attainable endpoint below one permanent reversion works and finite punishment fails.
+
+\lead{Corollary 2.8.} Since $nG\le U$ and $H\ge h_0$, $H\ge(n-1)G$. For $\lambda\le(n-1)/n$ the traditional test fails at every $d<1$. For any finite $m\ge n$ the blockchain test passes above its own optimized cutoff. Include its lower endpoint only as just specified. The upper endpoint 1 is excluded.
+
+\step{Calculate the cutoff and test the published interval}
+Let $q=(1+u)/2$, $u$ uniform on $[0,1]$, $\mu=1/4$. Exclude outside entry in the two-seller comparison, for example with $\pi=1/8$ and the restrictions in Section 2. Give half of demand to the best and divide the other half equally among all sellers. A seller at percentile $u$ wins the first half with probability $u^{n-1}$. Using $\E q_{(j)}=(1+j/(n+1))/2$ for ascending ranks gives
+\[
+\begin{array}{c|cccccc}
+ n&\E[f_i\mid u]&M&N&G&\bar H&H\\\hline
+ 2&1/4+u/2&13/48&1/12&3/16&1/4&9/16\\
+ 3&1/6+u^2/2&3/16&1/24&7/48&\le5/12&5/8
+\end{array}
+\]
+For two, the interim gain is $1/4-(u-1/2)^2/4$. For three, $(5/6-u^2/2)(1/4+u/2)\le5/12$ for $u\le1/2$. Above $1/2$, bound $-u^3/4\le-u^2/8$ and maximize the resulting quadratic. The realized gain approaches $H$ when a near-top seller loses. On $3/4<u<7/8$ with a designated rival above $7/8$, a cut of $1/100$ yields more than $(1-1/(2n))5/8-1/100$. This event has probability $1/64$ given activity.
+
+\begin{center}
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+Regime at $\lambda=4/5$ & $n$ & $d$ & $T$ & $d(V-Z)$ & Gain exceeds\\
+\midrule
+Traditional &2&0.75&8&0.262966&0.4587\\
+Permissioned &2&0.75&8&0.404949&0.4587\\
+Public &3&0.80&12&0.434598&0.5108\\
+\bottomrule
+\end{tabular}
+\end{center}
+Each printed test passes. Each deviation is profitable. At this arrival rate the corrected permanent cutoffs for this rule are $15/16$, $15/19$ and $75/89$, respectively.
+
+\subsection{An interval that fails for every rule}
+Now use $\lambda=2/5$, two sellers. The printed blockchain test admits $10/13$ with the above rule. For any rule $M\le7/24$ and $M+\bar H\ge1/2$, so $\bar H/(G+\bar H)\ge1/2$ and the printed traditional cutoff is at least $5/4$. Yet $H\ge3/8$ and $G\le5/24$ imply $D_B\ge9/11>0.80$ for positive rents.
+
+For the sharp bound, the ordered margins $x<y$ have density 8. Integrating $8b_h(x)(y-x)$ over $y$ gives the efficiency loss. At $h_0=3/8$ it is
+\[
+ D=4\int_{3/8}^{3/4}(1-(3/8)/x)(3/4-x)^2\,dx
+ =153/256-(27/32)\log 2 .
+\]
+Thus $G_*=(5/12-D)/2=(27/64)\log 2-139/1536$. The exact permissioned region is
+\[
+ \boxed{\quad \frac{3/8}{3/8+(2/5)G_*}<d<1,\qquad
+ D_B^*\simeq0.822782212 .\quad}
+\]
+The traditional ratio is about $1.625$. The strict lower inequality follows from $L=1/4<h_0$.
+
+\step{Find the exact uniform threshold}
+\lead{Replacement for the first part of Theorem 2.7.}
+With three authentic sellers let $A_3=\E\min_i m_i$. Suppose permanent reversion is a credible stationary punishment yielding aggregate active profit $P$, symmetric ex ante. Use the Section 3 monitoring rule, $a=0$. A common discount factor $d<1$ supports every anonymous positive full-extraction rule exactly when both inequalities below hold.
+\[
+ \boxed{\quad A_3>P,\qquad d\ge \frac{3U}{3U+\lambda(A_3-P)} .\quad}
+\]
+Here $P=J_3$ under the paper's selection. The formula gives the exact uniform cutoff, even though individual assignments are strictly interior.
+
+\lead{Proof.} Aggregate profit is a weighted average of margins in each state. Hence $3G\ge A_3-P$ and $H\le U$, proving sufficiency by (IC). Conversely give the worst seller $1-2e$ and the others $e$, where $0<e<1/3$. Split ties symmetrically. For ordered margins $x\le y\le t$ total expected profit is $A_3+e\E[y+t-2x]$ and $H=(1-e)U$. A common discount must pass (IC) as $e\downarrow0$, giving
+\[
+ 3(1-d)U\le d\lambda(A_3-P).
+\]
+The left side is positive. This proves both necessity and the boundary claim. \hfill$\square$
+
+\subsection{An admissible distribution where the published test fails}
+Let the quality quantile be $Q(u)=(1+u+u^2)/4$, $\mu=9/40$ and $\pi=1/4$. Then $\pi\bar q<\mu<\underline q$. Integrating $Q$ against $3(1-u)^2,6u(1-u),3u^2$ yields ascending expected qualities $27/80,9/20,47/80$. Thus
+\[
+ A_3=9/80,\qquad J_3=11/80,\qquad G_e=(29e-2)/240.
+\]
+At $e=1/20$, $G_e=-11/4800$. Even the interim gain at the upper endpoint is $399/800$. The proposed punishment rewards a departure. Discarding negative rents does not fix uniformity. For any candidate $d<1$ in the discount domain take $e=(3-d)/29$. Then $G_e=(1-d)/240$ and the interim gain exceeds $1/3$, so even the interim test fails at $d$.
+
+\subsection{A surviving adverse outcome}
+For Section 6's uniform distribution, $A_3=3/8$, $J_3=1/8$. At $\lambda=4/5$ the uniform cutoff is $45/49$. With $e=1/10$ welfare is $33/80<5/12$, below even the expected worst two-seller margin. Buyers receive zero and $G=23/240$. At $d=19/20$, $(1-d)(27/40)<d\lambda G$. Competitive entry instead increases both buyer surplus and welfare.
+
+\step{Replicate buyer surplus and welfare together}
+Normalize discounted quantities starting today by $(1-d)/\lambda$. Consider the ex ante pair $(W,C)$ of welfare and buyer surplus, conditional on a fixed set of authentic sellers and before sunk fees. Let the target set comprise two-seller competition and sustainable traditional full-extraction trigger strategies of Sections 3--4. In cooperative periods total expected profit exceeds $J_2$ by (IC), and in competitive periods it equals $J_2$. Since phases precede current draws,
+\[
+ (W,C)=(1-\rho)(2M,0)+\rho(W_2^B,C_2^B),\qquad W-C\ge J_2 .
+\]
+Pure competition uses $\rho=1$. Separate bounds on each coordinate would lose the profit constraint.
+
+\eqbox{\lead{Conditional joint inclusion.} Allow a public lottery before prices, zero shares, a common flag for any active sales mismatch and phase-dependent buyer tie-breaking. With three-seller punishment profit $P<J_2$, every target pair is attainable whenever
+\[
+ d\ge \frac{3U}{3U+\lambda(J_2-P)} .
+\]
+The construction has nonnegative realized seller profits on its cooperative path.}
+
+\lead{Construction.} Each date independently select one of the three pairs uniformly. Draw a competitive date with probability $\rho$ independently. Otherwise copy the traditional quotas and full-extraction prices on the pair. On a competitive date the selected pair plays the two-seller benchmark. The excluded seller quotes its quality, receives no ties and is eligible in future lotteries. All prescribed buyer choices maximize utility, including the ties at zero.
+
+The selected qualities have the two-seller law. This matches both expected coordinates, and each seller earns $(W-C)/3$ per active date ex ante. Any profitable unilateral deviation changes sales. An assigned seller that raises price loses to the other offer or to exit. An excluded seller must win demand to gain. The common flag starts permanent reversion. Current gain is at most $U$ even after seeing the lottery and qualities. The discounted loss satisfies
+\[
+ \frac{d\lambda(W-C-P)}{3(1-d)}
+ \ge\frac{d\lambda(J_2-P)}{3(1-d)}\ge U .
+\]
+Section 4's iteration completes the proof. Three-seller competition attains strictly higher welfare than any target, so the inclusion is strict. \hfill$\square$
+
+\lead{Scope.} With uniform qualities, $\lambda=4/5$ and $P=J_3$, the sufficient bound is $135/137$. Activity alone cannot tell the excluded seller if the pair complied.
+
+\subsection{A second implementation with strictly positive shares}
+When signed offers and losses are feasible, omit the lottery and public flag. Since $A_3<W<W_3^B$ for every target, allocate a small positive share to the middle rank and interpolate between the extremes to attain $W$. Strict inequalities leave both weights positive. Charge $q_i-C$ with Section 3's tie rule. Buyers obtain $C$ identically. Since $0\le C\le U$, the gain from undercutting or exiting is at most $\max(0,m_i-C)-f_i(m_i-C)\le U$. The same continuation bound applies. This construction requires financing before a seller's first profitable sale.
+
+\step{Determine what alternative punishments can do}
+\lead{Failure under ordinary reversion.} For $Q(u)=(1+u^5)/2$, integration against the order-statistic densities gives
+\[
+ (\E q_{\max,2},\E q_{\min,2})=(9/14,11/21),\quad
+ (\E q_{\max,3},\E q_{\mathrm{mid},3})=(11/16,31/56).
+\]
+Thus $J_2=5/42<15/112=J_3$. At $\mu=1/4$, $A_3\ge1/4>J_3$, so Section 7 supports all full-extraction rules at high patience. Yet a stationary symmetric plan matching the two-seller competitive coordinates earns only $J_2/3$ per seller. In the positive-share construction of Section 8 any seller with a nonnegative margin can undercut slightly and take the market, and one with a negative margin can exit. In the lottery construction a selected runner-up on a competitive date can win at an arbitrarily small loss, and a selected cartel member can undercut profitably. Each switch triggers the more valuable continuation. Thus neither stationary construction works with ordinary reversion.
+
+\subsection{A lower bound against arbitrary continuation strategies}
+Suppose every offer has price at least $c$, $0\le c\le\mu$, trade is voluntary and each seller can serve all buyers. Write $q>r$ for the two highest qualities. A highest seller can demand $q-r+c-\eps$ whenever profitable and otherwise abstain. Its offer beats every rival whatever their history. Repeating this policy guarantees, summed over the sellers' separate deviation bounds,
+\[
+ W-C\ \ge\ P_c:=\E[(q-r-\mu+c)_+]\ \ge\ J_3-\mu+c .
+\]
+Indeed each seller can guarantee its own expected share on each future date irrespective of retaliation. Normalize, sum the three inequalities and send $\eps$ to zero. No stationarity of equilibrium behavior is needed. Here $W-C$ accounts for all seller profits, with no subsidies, hidden payments or changing participation. With the same fifth-power law, $\mu=1/200$ and $c=0$, $P_c\ge15/112-1/200>5/42$. Even an arbitrary history-dependent punishment cannot reproduce the two-seller competitive pair. Take $\pi=1/400$ to preserve exclusion.
+
+\lead{Attainability.} If below-cost losing quotes are feasible, the best quotes $\max\{\mu,q-r+c\}$, the runner-up quotes $r-B$ for $B=\min(q-\mu,r-c)$, and others quote cost. The best wins ties at $B$ and earns $(q-r-\mu+c)_+$. Rivals cannot profit by beating $B\ge r-\mu$. The winner cannot raise price. This stage equilibrium attains $P_c$ and can replace $P$ in Sections 7--8.
+
+\lead{Signed prices.} If arbitrary signed losing offers are credible, have everyone offer utility $q-\mu$ by charging $q_i-(q-\mu)$. The best wins ties at cost. No rival can win profitably. This gives $P=0$, restoring both sufficient constructions. It uses weakly dominated losing offers and requires financing them. Under this convention $A_3,J_2>0$, so substituting $\min(A_3,J_2)$ for $J_2$ in Section 8 gives a single sufficient threshold for both results. Neither this selection nor the preceding price floor follows from the activity signal.
+
+\step{Separate contract feasibility from optimization}
+\lead{Proposition 3.1, pp. 1783--1785.} Let $\psi$ be symmetric accuracy and $s,f$ the payments on recorded success and failure. Write $A=\psi s+(1-\psi)f$ for the authentic receipt and $D=(1-\psi)s+\psi f$ for the fraudulent receipt. Require $A>\mu$, $f\ge-\ell$ and $D<0$. For $1/2<\psi\le1$ and $\mu+2\ell>0$, such a contract exists exactly when
+\[
+ \psi>\frac{\mu+\ell}{\mu+2\ell}.
+\]
+Indeed $(1-\psi)A=\psi D-(2\psi-1)f<(2\psi-1)\ell$. Conversely choose $y>\mu$ sufficiently close to cost that $(1-\psi)y<(2\psi-1)\ell$. Taking $f=-\ell$ and $s=[y+(1-\psi)\ell]/\psi$ gives $A=y$ and $D<0$. Against an incumbent at cost also require $y\le\mu+q-R$ and sufficient discounted profit to cover entry. A strictly better quality leaves room.
+
+\lead{The strict inequality matters.} At any feasible point replace $s$ by $s-D$. The new fraudulent receipt is $\psi D<0$ and the authentic receipt increases. The displayed program on p.~1784 therefore has no maximizer. For $\psi<1$ the upper bound $(2\psi-1)\ell/(1-\psi)$ is a supremum. For $\psi=1$ receipts are unbounded without a demand constraint. An attainable buyer cap restores a maximum.
+
+When $\mu=0$ and $\ell>0$ the threshold is $1/2$. With $\ell=0$ strict separation fails even at perfect accuracy. A zero failure receipt and a fee instead deter mimicry as in Section 2. At $\psi=1/2$ both types receive the same amount. Below $1/2$ signed payments can exploit reversed information. At $\psi=1/4$, $(s,f)=(-1,1)$ gives $(A,D)=(1/2,-1/2)$.
+
+\subsection{Contact, detection and welfare}
+Unanimous success under $K$ independent votes of accuracy $\theta$ gives success sensitivity $\theta^K$ and failure specificity $1-(1-\theta)^K$. A symmetric channel requires justification. Majority voting uses the binomial upper tail plus the specified tie probability for even $K$.
+
+Independent per-transaction contact probability $z$ implies miss probability $(1-z)^k$ over $k$ transactions. This tends to zero for fixed $z>0$. For a common alarm that detects a profitable undercut with probability $\zeta$ and has no false positives, (IC) becomes $\zeta d\lambda(1-r)G\ge H(1-d)$. Independent private contacts alone do not implement this alarm. Excluding sellers from validation reduces collusion through this channel only if they lose the relevant information. Better accuracy expands separation opportunities on the informative half. A welfare ranking also needs a selection of competition versus collusion, as Section 7 illustrates.
+
+\lead{Selection.} At $\psi=1/2$ with no entry, two-seller competition in the uniform economy gives $(W,C)=(7/12,5/12)$. At perfect verification the three-seller cartel of Section 7 yields $(33/80,0)$. These are possible selections under their respective conditions. They give no prediction about which one market participants choose.
+
+\step{Construct the private-quality equilibria}
+\lead{Lemma 3.2.} In (A25)--(A26) every traditional seller type can imitate the same price and has the same cost. Their sets of optimal offers coincide. This alone does not imply a single maximizer. With two incumbents, no entry, price-independent beliefs at the prior mean and random ties, the symmetric pure pooling price is $\mu$. A higher trading price can be undercut, a loss can be avoided, and a no-trade price can be beaten profitably. Buyer surplus and welfare are $\E q-\mu$ per active period.
+
+Under weaker beliefs let qualities be uniform on $[1/2,1]$ and $\mu=1/4$. Both post $3/8$ and split demand. Buyers expect quality $3/4$ and obtain $3/8$. Off path assign quality $1/2$ to a changed price. Winning requires a price at most $1/8$. Each seller earns $1/16$ and no deviation improves it. Random allocation preserves welfare, but price and surplus differ. Calendar-period expectations multiply the active values by $\lambda$.
+
+Full separation also fails in pure symmetric strategies. All types earn the same rent by imitation. With positive rent the lowest buyer score must have an atom, since otherwise scores near the bottom win arbitrarily rarely at bounded trading prices. At that atom a common win probability and rent imply a common price. With zero rent, negative scores cannot have positive mass since a quote between cost and the lowest quality beats a negative rival profitably under any quality belief. Hence almost all offers have positive win probability and charge cost. Neither case reveals all qualities.
+
+\subsection{Proposition 3.3 and equation (11)}
+Consider three recognized authentic sellers with independent private qualities, CDF $F$ on $[\alpha,\beta]$, and risk-neutral parties. A satisfactory item yields one and a defective item zero. With respective payments $s,f$ and $f\le s$, buyer utility and seller profit upon trade are
+\[
+ B_q=q(1-s)-(1-q)f,\qquad S_q=q-\mu-B_q.
+\]
+Non-delivery is a separate contingency. Payment zero there deters fee-paying fraud. Permit negative defective-item payments. Quality-independent utility $b$ requires $(s,f)=(1-b,-b)$. This gives the seller payoff $q-\mu-b$ and buyers a cash bid $b$.
+
+Put $w(q)=F(q)^2$, $R(q)=\int_\alpha^q w(x)\,dx$. Use the CDF in (11) and (A27) throughout. The symmetric bid and satisfactory price are
+\[
+ b(q)=q-\mu-\frac{R(q)}{w(q)},\qquad p(q)=1-b(q),\qquad b(\alpha)=\alpha-\mu .
+\]
+For $q>\alpha$, $0<R(q)<(q-\alpha)w(q)$ proves continuity at the bottom. For $x<y$,
+\[
+ (y-x)w(x)<R(y)-R(x)<(y-x)w(y).
+\]
+The upper inequality and $w(y)>w(x)$ imply strictly increasing bids, hence decreasing prices. Mimicking type $t$ gives $R(t)+(q-t)w(t)$, strictly below $R(q)$ for $t\ne q$ by these inequalities. Continuity covers intermediate bids. Lower bids lose and higher bids pay more for the same sure win as the upper endpoint.
+
+For an unfamiliar quality-sensitive offer, choose a posterior concentrated on the endpoint minimizing buyer utility. Its perceived value $B$ is no greater than actual utility. If $B\ge0$, an insured bid $B$ gives the seller at least as much profit with identical trade probability. Negative bids lose. This proves existence under these beliefs.
+
+\step{Identify payoffs with general contracts}
+\lead{Scope.} In the recognized-authenticity game of Section 11 consider symmetric equilibria, including independent private mixing. Buyers use the posterior mean utility conditional on each offer, with equal ties and trade at zero. Assume integrable utilities, Bayesian calibration on path and the ability to submit any insured bid $b\ge0$ with that perceived value. This last property follows for known authentic sellers. If authenticity is uncertain, an enforceable non-delivery payment $-b$ can also guarantee it, subject to financing. Merely setting that payment to zero need not guarantee recognition off path.
+
+\lead{1. Reduce to cash bids.} Write $B$ for the score of a random offer, $U$ for its true buyer utility and $w$ for the win probability given the offer. Matching any nonnegative score by insurance gives $(B-U)w\ge0$ by optimality. For a negative score $w=0$. Since $w$ depends only on the offer, calibration gives $\E[(B-U)w]=0$, hence $U=B$ almost surely on winning offers.
+
+\lead{2. Eliminate losing mass and atoms.} If negative bids have mass $z>0$, any seller using one can earn positive profit by bidding $(q-\mu)/2$ when both rivals are negative, an event of probability $z^2$. Thus scores are nonnegative. Almost every realized bid has positive win probability since its weak lower tail has positive mass almost surely and ties trade. At an atom $b$ of mass $z$ with mass $x$ below, the win probability is $x^2+xz+z^2/3<(x+z)^2$. Sellers there earn nonnegative margins, with equality only for the null type $q=\mu+b$. A sufficiently small increase in the bid therefore profits some type, a contradiction.
+
+\lead{3. Identify ranks and rents.} For two optimal draws with qualities $q<t$, adding the cash imitation constraints gives $(t-q)(w_t-w_q)\ge0$. Equal positive win probabilities imply equal bids. Thus scores are ordered almost surely. Atomlessness and independent rivals imply $w_q=F(q)^2$ almost surely. For interim profit $v$ the same constraints give
+\[
+ (t-q)w_q\le v(t)-v(q)\le(t-q)w_t .
+\]
+On a full-measure dense set these inequalities give a unique Lipschitz extension, with bottom rent zero since $0\le v(q)\le(q-\mu)w_q$. Summing over partitions gives $v=R$ by continuity of $w$. Positive-win bids are pinned down by $v=(q-\mu-B)w_q$. Imitation of the \emph{actual} contract at $q$ gives a supporting line of slope $(s-f)w_q$ for $R$ at $q$. Since $R'=w$, $s-f=1$ almost everywhere. The direct buyer slope is $1-(s-f)$ and can have either sign under monotonicity alone.
+
+\lead{4. Corollary 3.4.} Integration by parts gives $b(q)+\mu=\int_\alpha^q x\,d(F^2)(x)/F(q)^2$, the expected highest rival quality given victory. Thus the winner has the highest quality, buyers receive the expected second margin, and aggregate expected seller profit is $J_3=3\int_\alpha^\beta F^2(1-F)\,dx$. The gap identity follows by integrating the difference of the second and top CDFs, $(3F^2-2F^3)-F^3$. The recipient on p.~1787 is reversed. These are expectations. Null types, impossible contingencies and off-path beliefs can still differ.
+
+\step{Map the repairs to the publication}
+\renewcommand{\arraystretch}{1.18}
+\begin{tabular}{@{}p{.23\linewidth}p{.61\linewidth}r@{}}
+\toprule
+Published result & Replacement or qualification & Section\\
+\midrule
+(1)--(4), (A1)--(A6) & Select ties consistently, include lottery variance and state the covariance assumptions. & 1\\
+Proposition 2.1 & First-service lower bound with a competitive cost offer. Recheck outsider entry under collusion. & 2\\
+Lemma 2.2 & Test all public profiles and specify the sales signal. & 3--4\\
+Proposition 2.3 & Optimize the corrected gain. Include false punishment in discounted welfare. & 3--6\\
+Proposition 2.4 & Use the success price conditional on certain delivery and check the entry fee. & 2\\
+Proposition 2.5 & Strict comparison requires feasible thresholds and genuine false alarms. & 4--6\\
+Lemma 2.6 & Apply the profile test to all three sellers. & 3--4, 6\\
+Theorem 2.7 & Separate a sharp uniform cutoff from joint payoff replication and the price-floor obstruction. & 7--9\\
+Corollary 2.8 & Sum the high-profile constraints and check whether the infimum is attained. & 5\\
+Proposition 3.1 & Replace maximization by feasibility or impose an attainable demand cap. & 10\\
+Lemma 3.2 & State posterior restrictions. Another pooling price can survive with pessimistic beliefs. & 11\\
+Proposition 3.3 & Construct a supporting assessment and identify symmetric payoffs almost surely under insured deviations. & 11--12\\
+Corollary 3.4 & Recover public-quality expectations conditional on the same authentic participants. & 12\\
+\bottomrule
+\end{tabular}
+
+\subsection{What the checks establish}
+The accompanying \texttt{Verify.lean} contains algebraic, order, integral, limiting and incentive arguments. Its theorem statements expose the inputs. For example, \texttt{optimal\_ratio} proves the strict profile comparison before averaging, \texttt{exact\_loss} evaluates the logarithmic integral, and \texttt{worst\_limit} proves the limiting necessary condition. The scripts check the theorem inventory and recompute the numerical examples.
+
+The economic constructions here supply the interpretation of iid order statistics, the information available to each seller, the implementation of common transitions, the choice of off-path posteriors and the reduction to a symmetric auction. The Lean file does not encode an entire stochastic game or every equilibrium assessment. The results do not settle every combination of price constraints, financing, beliefs and private signals.
+\end{document}
